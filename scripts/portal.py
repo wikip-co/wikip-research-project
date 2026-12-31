@@ -99,48 +99,48 @@ def work(build=False):
         subprocess.run([LAT, "check"], cwd=tmp, check=True)
         if not build:
             return
-        subprocess.run(
-            [
-                LAT,
-                "ui",
-                "build",
-                "static",
-                "out",
-                "--base",
-                f"/{BASE}/",
-                "--logo-text",
-                "Wikip Research",
-            ],
-            cwd=tmp,
-            check=True,
-        )
-        site = tmp / "out" / BASE
+        render(tmp, files, BASE, "Wikip Research")
+
+
+def render(tmp, files, base, logo):
+    subprocess.run(
+        [
+            LAT,
+            "ui",
+            "build",
+            "static",
+            "out",
+            "--base",
+            f"/{base}/",
+            "--logo-text",
+            logo,
+        ],
+        cwd=tmp,
+        check=True,
+    )
+    site = tmp / "out" / base
+    require(f"/{base}/@ui/" in (site / "index.html").read_text(), "wrong public prefix")
+    for f in site.rglob("*"):
+        require(not f.is_symlink(), f)
+        if f.is_file() and f.suffix in (".md", ".html", ".json"):
+            inspect_text(f.read_text(), f)
+    require(not (site / "@ui/data/source-files").exists(), "source files in export")
+    originals = {str(Path(k).relative_to("lat.md")) for k in files if k.endswith(".md")}
+    require(
+        {str(p.relative_to(site)) for p in site.rglob("*.md")} == originals,
+        "Unexpected documents",
+    )
+    for k, h in files.items():
+        if k.endswith(".png"):
+            published = site / "@ui/resources" / Path(k).relative_to("lat.md")
+            require(hashlib.sha256(published.read_bytes()).hexdigest() == h, k)
+    dest = ROOT / ".lat-build" / base
+    require(dest.parent.resolve() == dest.parent, "Invalid output directory")
+    if dest.exists():
         require(
-            f"/{BASE}/@ui/" in (site / "index.html").read_text(), "wrong public prefix"
+            not dest.is_symlink() and (dest / "@ui/data/manifest.json").is_file(),
+            "Unexpected output directory",
         )
-        for f in site.rglob("*"):
-            require(not f.is_symlink(), f)
-            if f.is_file() and f.suffix in (".md", ".html", ".json"):
-                inspect_text(f.read_text(), f)
-        require(not (site / "@ui/data/source-files").exists(), "source files in export")
-        originals = {
-            str(Path(k).relative_to("lat.md")) for k in files if k.endswith(".md")
-        }
-        require(
-            {str(p.relative_to(site)) for p in site.rglob("*.md")} == originals,
-            "Unexpected documents",
-        )
-        for k, h in files.items():
-            if k.endswith(".png"):
-                published = site / "@ui/resources" / Path(k).relative_to("lat.md")
-                require(hashlib.sha256(published.read_bytes()).hexdigest() == h, k)
-        dest = ROOT / ".lat-build" / BASE
-        require(dest.parent.resolve() == dest.parent, "Invalid output directory")
-        if dest.exists():
-            require(
-                not dest.is_symlink() and (dest / "@ui/data/manifest.json").is_file(),
-                "Unexpected output directory",
-            )
-            shutil.rmtree(dest)
-        shutil.copytree(site, dest)
-        print("Verified static build at", dest)
+        shutil.rmtree(dest)
+    shutil.copytree(site, dest)
+    print("Verified static build at", dest)
