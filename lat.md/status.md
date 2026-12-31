@@ -22,11 +22,11 @@ Compare both outlines. Collect additional reviewed subjects before changing page
 
 Owners include research-dashboard, research-pipeline.
 
-### Persistent statement store
+### Statement index recovery
 
-[[experiments/exp-0013|EXP-0013]] · offline parity verified.
+[[experiments/exp-0021|EXP-0021]] · offline restore and competing writes verified.
 
-Exercise rollback and concurrent edits on a disposable copy before considering a live migration.
+Keep the live desk authoritative. Test production-scale durability and plan reversible cutover only if the offline index proves useful.
 
 Owners include research-pipeline.
 
@@ -50,4 +50,4 @@ Review these before interpreting a result.
 
 These records explain the current priorities.
 
-[[decisions/adr-0013|ADR-0013]] · [[decisions/adr-0012|ADR-0012]] · [[experiments/exp-0019|EXP-0019]] · [[experiments/exp-0012|EXP-0012]] · [[experiments/exp-0013|EXP-0013]] · [[experiments/exp-0014|EXP-0014]]
+[[experiments/exp-0021|EXP-0021]] · [[experiments/exp-0020|EXP-0020]] · [[decisions/adr-0013|ADR-0013]] · [[decisions/adr-0012|ADR-0012]] · [[experiments/exp-0019|EXP-0019]] · [[experiments/exp-0012|EXP-0012]] · [[experiments/exp-0013|EXP-0013]] · [[experiments/exp-0014|EXP-0014]]

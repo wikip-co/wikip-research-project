@@ -10,7 +10,7 @@ Expand to independently judged full texts and multiple publishers before choosin
 
 ## Preserve decisions
 
-The [[experiments/exp-0013|isolated statement index]] passed replay and stale-save checks. Simulate interrupted imports and concurrent edits, verify rollback on a disposable copy and compare all latest choices again. Preserve the existing desk during this work.
+The [[experiments/exp-0013|isolated statement index]] passed replay and stale-save checks. The [[experiments/exp-0021|recovery test]] checked rollback, backup restore and competing edits. Preserve the existing desk until the index demonstrates an operational benefit and a reversible cutover is tested.
 
 ## Compose by subject
 

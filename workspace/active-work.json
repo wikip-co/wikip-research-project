@@ -2,6 +2,8 @@
   "as_of": "2026-12-31",
   "phase": "Masked editorial comparisons",
   "recent": [
+    "EXP-0021",
+    "EXP-0020",
     "ADR-0013",
     "ADR-0012",
     "EXP-0019",
@@ -29,12 +31,12 @@
       "next": "Compare both outlines. Collect additional reviewed subjects before changing page composition."
     },
     {
-      "record": "EXP-0013",
+      "record": "EXP-0021",
       "owners": [
         "research-pipeline"
       ],
-      "state": "offline parity verified",
-      "next": "Exercise rollback and concurrent edits on a disposable copy before considering a live migration."
+      "state": "offline restore and competing writes verified",
+      "next": "Keep the live desk authoritative. Test production-scale durability and plan reversible cutover only if the offline index proves useful."
     },
     {
       "record": "EXP-0007",

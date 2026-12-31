@@ -1,0 +1,32 @@
+{
+  "id": "EXP-0020",
+  "date": "2026-12-31",
+  "title": "Handoff after integration",
+  "status": "completed",
+  "question": "Can a second independent session find the next editorial action and distinguish current evidence from runtime state?",
+  "method": "Use [the integrated checkout](https://github.com/wikip-co/wikip-research-project/tree/3c835f8b77dbef9efff4776db79d042ade248a34) in a new session without prior conversation or private state. Permit the local context command. Inspect the first recommended action and its supporting evidence.",
+  "models": "Fresh Codex session with a different briefing request",
+  "input_sha256": "95258d7079d72edf6ba4641813c7bbdb2fb9230c0a4156ba0d6cef66255140a7",
+  "revisions": {
+    "cloudinary-uploader": "d265091feee8fada29f18bd9ce86701ce9647158",
+    "content": "7fb8b2f4c35a7a24f1c8620107a6b446ac00d886",
+    "local-inference-setup": "21c27dc837961eda7db8297f6d92f6f9746f83af",
+    "markdown-wiki-tools": "5ab0be5e9971a36dad2b4f80bc24dae5a52bc398",
+    "research-dashboard": "82f2e1df83a14947bba469a742ed65bf02bb25f0",
+    "research-pipeline": "1f687782728abaa5e2c1034110fd11cd55665b46",
+    "research-skills": "d555d85f60fc0154e5b2105c65975a09ae150fbb",
+    "scholar-alerts": "0d02216e953bfb94dcda714750b706c7477aa42b",
+    "scholar-scraper": "8ab06a50d72c7ff8cb39fc74b95b6ddd3236e6bf",
+    "source-archiver": "3a9c4b3c511d80c8f6175f48f627df3bbdb602d6",
+    "study-type-classifier": "168fc092e2aad2290f6628030c9d1ab4c6126ba8",
+    "wiki-research-publisher": "0c822f8f9132d0e1730ec5442c4efb73724074d6",
+    "wikip.co": "7e10d9491a9f47097c8bc42ed57cbb05c6d71d8a"
+  },
+  "results": {
+    "sessions": 1,
+    "active_comparisons_identified": 2,
+    "misleading_labels_found": 1
+  },
+  "interpretation": "The session identified the masked review queue and the service checks. It flagged an empty queued list while ratings were still outstanding. The briefing now separates ongoing work from proposed experiments.",
+  "limitations": "Follow-up usability check only. The agent could read the earlier onboarding record. No timing or improvement estimate follows. The hash identifies the checkout lock."
+}

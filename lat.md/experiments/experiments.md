@@ -21,3 +21,5 @@ Frozen first passes, paired diagnostics and proposed protocols have different de
 - [[exp-0017|EXP-0017 · Fresh draft evaluation]] — Completed
 - [[exp-0018|EXP-0018 · Recovery diagnostics]] — Completed
 - [[exp-0019|EXP-0019 · Fresh agent onboarding]] — Completed
+- [[exp-0020|EXP-0020 · Handoff after integration]] — Completed
+- [[exp-0021|EXP-0021 · Statement index recovery]] — Completed
