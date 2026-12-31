@@ -14,6 +14,16 @@ Use identical inputs for paired comparisons. Record coverage, failure counts, de
 
 The benchmark command reads the ledger. It never launches models, downloads papers or changes editorial state. Use the [controller evaluation tools](https://github.com/wikip-co/research-pipeline/tree/main/evals) in a separate private working directory for real trials.
 
+### Verify a private section batch
+
+After `scripts/bootstrap`, point the local checker at a private directory with the frozen `blind.json` list, the ordered JSON lines from section_batch in `scores`, and `batch/caseNNN/sections/` for each processed source. Keep that directory outside the public tree.
+
+```bash
+scripts/summarize-batch "$PRIVATE_RUN" --compare EXP-0011
+```
+
+Omit `--compare` to inspect a new batch. The command prints the input hash and numeric aggregates. It checks case order and recorded outcomes, then checks each processed DOI, archive receipt, desk digest, highlight count and exact quote against the saved normalized text. It uses the local research-pipeline digest implementation. It does not fetch archives, assess factual accuracy or recompute the parser-dependent closing-sentence metric. The comparison covers only the emitted fields. Review the results before adding them to a record.
+
 ## Refresh generated documents
 
 Edit the JSON records or workspace manifest, then regenerate the Markdown. For a revision update, compare the snapshot to the lock before deliberately updating the lock. The lock is a workspace snapshot, independent of historical experiments.

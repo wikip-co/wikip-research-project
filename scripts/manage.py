@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Local checkout, revision and search commands. No user service management."""
 
 import argparse

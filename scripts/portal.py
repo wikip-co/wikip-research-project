@@ -32,6 +32,30 @@ def inspect_text(s, label):
     require("{%" not in s, f"Unconverted template tag in {label}")
 
 
+def check_workspace():
+    # Guard the public Git tree too. The working directory holds private runs
+    # and independent Git checkouts alongside the handbook.
+    entries = subprocess.check_output(["git", "ls-files", "--stage", "-z"], cwd=ROOT)
+    for entry in entries.decode().rstrip("\0").split("\0"):
+        meta, key = entry.split("\t", 1)
+        mode, _, stage = meta.split()
+        require(
+            mode in ("100644", "100755") and stage == "0",
+            "Non-regular or conflicted Git entry",
+        )
+        require(
+            re.fullmatch(
+                r"(?:(?:README|SECURITY|AGENTS|CONTRIBUTING)\.md|package(?:-lock)?\.json|\.gitignore|"
+                r"(?:\.github|lat\.md|scripts|tests|diagrams)/.+|"
+                r"workspace/(?:public-files|repositories|revisions\.lock)\.json|records/(?:ADR|EXP)-[0-9]{4}\.json)",
+                key,
+            ),
+            "Unapproved workspace path",
+        )
+        if key.startswith(("records/", "workspace/")):
+            inspect_text((ROOT / key).read_text(), key)
+
+
 def inventory():
     files = {}
     for key in tracked():
@@ -68,6 +92,7 @@ def stage(tmp):
 
 
 def work(build=False):
+    check_workspace()
     with tempfile.TemporaryDirectory() as private:
         tmp = Path(private)
         files = stage(tmp)

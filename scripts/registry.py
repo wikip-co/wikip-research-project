@@ -44,6 +44,25 @@ def read_records():
             re.fullmatch("(EXP|ADR)-[0-9]{4}", k) and r["id"] == k,
             f"invalid record {k}",
         )
+        fields = {"id", "date", "title", "status"}
+        if k.startswith("ADR"):
+            fields.update(
+                ("decision", "tradeoff", "revisit", "components", "experiments")
+            )
+        else:
+            fields.update(
+                (
+                    "question",
+                    "method",
+                    "models",
+                    "input_sha256",
+                    "revisions",
+                    "results",
+                    "interpretation",
+                    "limitations",
+                )
+            )
+        require(r.keys() == fields, f"Unexpected or missing fields in {k}")
         import datetime
 
         datetime.date.fromisoformat(r["date"])

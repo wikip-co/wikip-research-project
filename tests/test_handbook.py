@@ -29,6 +29,18 @@ class Handbook(unittest.TestCase):
         with patch.object(registry.json, "loads", fake), self.assertRaises(ValueError):
             registry.read_records()
 
+    def test_git_boundary(self):
+        for entry in (
+            b"160000 hash 0\tscripts/nested",
+            b"120000 hash 0\tlat.md/link.md",
+            b"100644 hash 0\tlogs/private.json",
+        ):
+            with (
+                patch.object(portal.subprocess, "check_output", return_value=entry),
+                self.assertRaises(ValueError),
+            ):
+                portal.check_workspace()
+
     def test_private_text(self):
         with self.assertRaises(ValueError):
             portal.inspect_text("http://" + "localhost:9999", "fixture")
