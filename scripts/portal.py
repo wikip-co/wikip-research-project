@@ -45,9 +45,9 @@ def check_workspace():
         )
         require(
             re.fullmatch(
-                r"(?:(?:README|SECURITY|AGENTS|CONTRIBUTING)\.md|package(?:-lock)?\.json|\.gitignore|"
+                r"(?:(?:README|SECURITY|AGENTS|CONTRIBUTING|STATUS|HANDOFF|ROADMAP)\.md|package(?:-lock)?\.json|\.gitignore|"
                 r"(?:\.github|lat\.md|scripts|tests|diagrams)/.+|"
-                r"workspace/(?:public-files|repositories|revisions\.lock)\.json|records/(?:ADR|EXP)-[0-9]{4}\.json)",
+                r"workspace/(?:active-work|public-files|repositories|revisions\.lock)\.json|records/(?:ADR|EXP)-[0-9]{4}\.json)",
                 key,
             ),
             "Unapproved workspace path",

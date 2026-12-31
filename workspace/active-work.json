@@ -1,0 +1,61 @@
+{
+  "as_of": "2026-12-31",
+  "phase": "Masked editorial comparisons",
+  "recent": [
+    "ADR-0013",
+    "ADR-0012",
+    "EXP-0019",
+    "EXP-0012",
+    "EXP-0013",
+    "EXP-0014"
+  ],
+  "work": [
+    {
+      "record": "EXP-0012",
+      "owners": [
+        "research-dashboard",
+        "research-pipeline"
+      ],
+      "state": "awaiting editorial ratings",
+      "next": "Finish the masked wording comparisons and measure unchanged keeps per active hour alongside factual and scope corrections."
+    },
+    {
+      "record": "EXP-0014",
+      "owners": [
+        "research-dashboard",
+        "research-pipeline"
+      ],
+      "state": "one eligible multi-paper subject",
+      "next": "Compare both outlines. Collect additional reviewed subjects before changing page composition."
+    },
+    {
+      "record": "EXP-0013",
+      "owners": [
+        "research-pipeline"
+      ],
+      "state": "offline parity verified",
+      "next": "Exercise rollback and concurrent edits on a disposable copy before considering a live migration."
+    },
+    {
+      "record": "EXP-0007",
+      "owners": [
+        "research-dashboard",
+        "research-pipeline"
+      ],
+      "state": "passage judgments incomplete",
+      "next": "Complete independent judgments before changing retrieval defaults."
+    }
+  ],
+  "issues": [
+    "Exact source matches do not establish paraphrase fidelity.",
+    "Some abbreviated names still require context checks.",
+    "Input selection for the latest pilot was limited to one publisher."
+  ],
+  "entry_points": [
+    "HANDOFF.md",
+    "lat.md/operations.md",
+    "lat.md/repositories.md",
+    "lat.md/benchmarks.md",
+    "CONTRIBUTING.md"
+  ]
+}

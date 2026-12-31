@@ -13,10 +13,11 @@ Frozen first passes, paired diagnostics and proposed protocols have different de
 - [[exp-0009|EXP-0009 · First frozen statement batch]] — Completed
 - [[exp-0010|EXP-0010 · Matched section replay]] — Completed
 - [[exp-0011|EXP-0011 · Independent section follow-up]] — Completed
-- [[exp-0012|EXP-0012 · Minimal rewriting]] — Proposed
-- [[exp-0013|EXP-0013 · Persistent statement store]] — Proposed
-- [[exp-0014|EXP-0014 · Subject-level composition]] — Proposed
+- [[exp-0012|EXP-0012 · Minimal rewriting]] — Preliminary
+- [[exp-0013|EXP-0013 · Persistent statement store]] — Completed
+- [[exp-0014|EXP-0014 · Subject-level composition]] — Preliminary
 - [[exp-0015|EXP-0015 · Independent draft benchmark]] — Completed
 - [[exp-0016|EXP-0016 · Paired controller evaluation]] — Completed
 - [[exp-0017|EXP-0017 · Fresh draft evaluation]] — Completed
 - [[exp-0018|EXP-0018 · Recovery diagnostics]] — Completed
+- [[exp-0019|EXP-0019 · Fresh agent onboarding]] — Completed

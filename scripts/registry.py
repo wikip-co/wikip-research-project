@@ -255,6 +255,10 @@ def pages():
         "# Component directory",
         "Follow an entry point at the locked revision. Each gallery describes local commands, behavior and tests. Use [[architecture|system maps]] to trace handoffs.",
     ]
+    index = [
+        "# Component guides",
+        "Read a locked guide here or open the latest standalone site. Each snapshot links to its exact Git revision. The content repository stays in the [[repositories|component directory]].",
+    ]
     for name, r in repos.items():
         url = GH + name + "/tree/" + lock[name] + "/"
         gallery = ".github" if name == "content" else "docs"
@@ -266,7 +270,60 @@ def pages():
             r["check"],
             f"[{r['role']} entry]({GH}{name}/blob/{lock[name]}/{entry}) · [Diagrams]({url}{gallery}/diagrams) · [Latest source]({GH}{name})",
         ]
+        if name != "content":
+            slug = name.replace(".", "-")
+            directory.append(
+                f"[[components/{slug}|Integrated guide]] · [Standalone documentation](https://wikip-co.github.io/{name}/)"
+            )
+            group = [
+                f"## {name}",
+                r["summary"],
+                f"- [[{slug}|Overview]] — Responsibilities and source entry point.",
+                f"- [[{slug}-operation|Operation]] — Handoffs and troubleshooting.",
+                f"- [[{slug}-diagrams|Diagrams]] — Architecture, commands and states.",
+            ]
+            if name == "research-pipeline":
+                group.append(
+                    "- [[research-pipeline-statements|Statements]] — Extraction and ranking."
+                )
+            index += group[:2] + ["\n".join(group[2:])]
+    out["components/components.md"] = "\n\n".join(index) + "\n"
     out["repositories.md"] = "\n\n".join(directory) + "\n"
+    work = load("workspace/active-work.json")
+    require(all(k in records for k in work["recent"]), "Unknown recent record")
+    require(
+        all((ROOT / p).is_file() for p in work["entry_points"]),
+        "Unknown handoff document",
+    )
+    status = [
+        "# Current engineering work",
+        work["phase"] + " · " + work["as_of"],
+        "## Next actions",
+        "These priorities reflect recorded evidence. Check the live desk before assuming a review is still pending.",
+    ]
+    for item in work["work"]:
+        key = item["record"]
+        require(
+            key in records and set(item["owners"]) <= lock.keys(),
+            "Invalid work reference",
+        )
+        status.extend(
+            [
+                f"### {records[key]['title']}",
+                f"[[{ref(key)}|{key}]] · {item['state']}.",
+                item["next"],
+                "Owners include " + ", ".join(item["owners"]) + ".",
+            ]
+        )
+    status += [
+        "## Known limits",
+        "Review these before interpreting a result.",
+        "\n".join("- " + x for x in work["issues"]),
+        "## Recent decisions and experiments",
+        "These records explain the current priorities.",
+        links(work["recent"]),
+    ]
+    out["status.md"] = "\n\n".join(status) + "\n"
     return out
 
 

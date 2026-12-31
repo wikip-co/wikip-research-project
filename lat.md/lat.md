@@ -8,6 +8,8 @@ Follow an article from a Scholar alert to a proposed encyclopedia edit. Thirteen
 
 Start with the workflow, trace a result back to its experiment or inspect a component at the revision used for this handbook.
 
+- [[status|Current work]] — Recorded findings and outstanding editorial questions.
+- [[components|Component guides]] — Locked operating guides and galleries.
 - [[architecture|System maps]] — Six views of the whole research system.
 - [[repositories|Components]] — Source entry points, checks and galleries for all thirteen tools.
 - [[decisions|Decision register]] — Engineering choices, alternatives and triggers for reconsideration.
@@ -21,6 +23,6 @@ Start with the workflow, trace a result back to its experiment or inspect a comp
 
 ## Where to start
 
-The most recent independent sample produced 1,074 suggestions from 65 incoming papers. Every stored quotation matched its recorded source range. The accuracy of each paraphrase and the time required to edit fresh output remain open questions.
+The 65-paper independent sample produced 1,074 suggestions. Every stored quotation matched its recorded source range. The accuracy of each paraphrase and the time required to edit fresh output remain open questions.
 
 See [[experiments/exp-0011|the frozen follow-up]] before interpreting the later [[experiments/exp-0018|diagnostic replays]]. The [project repository](https://github.com/wikip-co/wikip-research-project) owns the public handbook. The running review desk and private evidence stay separate.

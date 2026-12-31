@@ -138,14 +138,34 @@ def main():
     p.add_argument("--checkout", type=Path)
     args = p.parse_args()
     if args.mode in {"assemble", "verify"}:
+        expected = set()
         for name in NAMES:
             result = collect(ROOT / name, name, lock[name], True)
+            require(expected.isdisjoint(result), "Component output collision")
+            expected.update(result)
             if args.mode == "assemble":
                 write(ROOT, result)
             else:
                 require(
                     all((ROOT / k).read_bytes() == v for k, v in result.items()), name
                 )
+        if args.mode == "verify":
+            managed = {
+                str(f.relative_to(ROOT))
+                for f in (ROOT / "lat.md/components").glob("*.md")
+                if f.name != "components.md"
+            }
+            managed.update(
+                str(f.relative_to(ROOT))
+                for name in NAMES
+                for f in (ROOT / "lat.md/assets").glob(
+                    name.replace(".", "-") + "-*.png"
+                )
+            )
+            require(
+                managed == expected,
+                "Unexpected component outputs. Review retired pages and diagrams.",
+            )
         return
     if not args.name:
         p.error("Select a repository")

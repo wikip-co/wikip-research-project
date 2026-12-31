@@ -1,5 +1,7 @@
 # Wikip research project
 
+[New session handoff](HANDOFF.md) · [Status](STATUS.md) · [Next steps](ROADMAP.md) · [Integrated component guides](https://wikip-co.github.io/wikip-research-project/components/components/)
+
 [Handbook](https://wikip-co.github.io/wikip-research-project/) · [System maps](https://wikip-co.github.io/wikip-research-project/architecture/) · [Decision register](https://wikip-co.github.io/wikip-research-project/decisions/decisions/) · [Experiment ledger](https://wikip-co.github.io/wikip-research-project/experiments/experiments/) · [Benchmarks](https://wikip-co.github.io/wikip-research-project/benchmarks/)
 
 The engineering record for the thirteen independent repositories that take scholarly sources through verification, private editing and a proposed change to wikip.co. Start with [the component directory](https://wikip-co.github.io/wikip-research-project/repositories/) and the [roadmap](https://wikip-co.github.io/wikip-research-project/roadmap/).
@@ -16,6 +18,8 @@ npm ci --ignore-scripts
 ./scripts/search "Why are there 25 highlights?"
 ./scripts/benchmark EXP-0011
 ./scripts/status
+./scripts/context
+./scripts/doctor
 ```
 
 The first query builds a local cache. The public site supports graph navigation. Search component graphs locally with the same CLI. Each query below runs in the selected checkout. Results from multiple graphs are grouped by repository.

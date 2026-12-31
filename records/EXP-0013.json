@@ -2,13 +2,28 @@
   "id": "EXP-0013",
   "date": "2026-12-31",
   "title": "Persistent statement store",
-  "status": "proposed",
+  "status": "completed",
   "question": "Can a separate statement index preserve every prior editorial choice?",
-  "method": "Import a copy of verified packets and decisions into a disposable SQLite database. Replay twice. Change one digest and attempt one stale save. Compare subject and topic lookups with the original export.",
-  "models": "none",
-  "input_sha256": null,
-  "revisions": {},
-  "results": {},
-  "interpretation": "Require identical latest choices, offsets and archive identity after both imports. Reject the changed source and stale save. Retain the original store until rollback is tested.",
-  "limitations": "Protocol only. Freeze a new sample, model settings and revision manifest before running."
+  "method": "Read a consistent private copy of the desk. Recheck source bindings, replay all events twice and compare the latest text, choices, versions, ranges and source IDs with an independent export.\n\nCompare case-folded subject and topic lookups. Attempt a changed digest import and a repeated save at an obsolete version. Exercise writes only in a disposable database.",
+  "models": "SQLite with the verified packet and edit history",
+  "input_sha256": "0a84484ad95f6eb9957fd11f8fc280f875db2f7019ef1bac92b54d03b79e7972",
+  "revisions": {
+    "research-pipeline": "1f687782728abaa5e2c1034110fd11cd55665b46",
+    "research-dashboard": "82f2e1df83a14947bba469a742ed65bf02bb25f0",
+    "research-pipeline/extraction": "1a98a69b4ce13fc8c5a68d2a61bca6834339516e",
+    "research-dashboard/source": "dbe97e10ea1a25ed2f17a74db099f8fbe374b6eb"
+  },
+  "results": {
+    "changed_digest_rejected": 1,
+    "events": 52,
+    "identical_imports": 2,
+    "keeps": 46,
+    "rows_verified": 370,
+    "sources": 11,
+    "stale_save_rejected": 1,
+    "subject_lookups": 115,
+    "topic_lookups": 359
+  },
+  "interpretation": "All 370 rows reconciled, including 46 current keeps. Both invalid updates were rejected. The index is suitable for offline comparisons. The desk remains authoritative.",
+  "limitations": "One snapshot with 52 saved events. A live migration still needs rollback, concurrent writer and recovery tests."
 }

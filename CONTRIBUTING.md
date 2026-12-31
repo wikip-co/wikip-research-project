@@ -44,3 +44,19 @@ Review the changed bytes, filenames and images before refreshing the allowlist. 
 Place [diagram-generator](https://github.com/anthonyrussano/diagram-generator/tree/6d75738) and [chart-generator](https://github.com/anthonyrussano/chart-generator/tree/cbd3184) beside this checkout or set DIAGRAM_GENERATOR and CHART_GENERATOR. Use a container engine, uv, rsvg-convert and the statechart prerequisites documented by the generator.
 
 Run `scripts/render-diagrams`. It writes fresh copies to a unique ignored directory and leaves the reviewed assets in place. Inspect the model report, graph labels and chart totals. Keep editable inputs, SVGs and the checked statechart report in diagrams. Place reviewed PNGs in lat.md/assets and refresh the publication manifest. PNG metadata and renderer identifiers can vary.
+
+## Update the component sites
+
+Each component owns its Lat documents, diagrams and `docs/public-files.json`. Keep the publication workflow pinned to the reviewed reusable workflow. The workflow checks out a specific builder revision and deploys only the validated static subtree on main. No local backend is part of Pages.
+
+1. Stage the changed guide or diagram in its own repository. Run Lat check in that checkout. Inspect all text, images and code links before approving the file list.
+2. From the parent run `python3 scripts/components.py manifest "$COMPONENT"`. This reads the staged Git tree. Inspect and stage the new manifest in the component. Commit the reviewed changes there.
+3. Run `python3 scripts/components.py build "$COMPONENT"` at the committed component revision. Inspect the standalone preview in .lat-build. Push the approved commit and verify the Pages deployment.
+4. Confirm all component trees are clean. Review `scripts/snapshot` and update workspace/revisions.lock.json deliberately. Run `python3 scripts/components.py assemble` and `python3 scripts/components.py verify` to import the locked guide copies and compare their bytes. Inspect removals explicitly if files were retired.
+5. Regenerate the directory and work pages with `python3 scripts/registry.py --write`. Follow the public manifest steps above. Compare the live version links with the recorded revisions.
+
+Keep the integrated guides generated. A standalone site follows its own main branch. The handbook remains at its recorded combination until the next reviewed import. The content repository has no Lat publishing workflow.
+
+## Hand off active work
+
+Set the date, phase, owners, next actions, open questions and relevant records in workspace/active-work.json. A recorded state describes the last evaluation. Run scripts/context to observe current branches and scripts/doctor to observe local dependencies. Both accept --json. Only --github contacts GitHub and only --private reads the private queue counts. Keep these outputs local.

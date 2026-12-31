@@ -2,13 +2,29 @@
   "id": "EXP-0014",
   "date": "2026-12-31",
   "title": "Subject-level composition",
-  "status": "proposed",
+  "status": "preliminary",
   "question": "Does consolidating related papers reduce editor work?",
-  "method": "Select several items with multiple independent papers. Compare per-article drafts against one grouped draft per item using the same evidence. Blind the reviewer to method.",
-  "models": "none",
-  "input_sha256": null,
-  "revisions": {},
-  "results": {},
-  "interpretation": "Compare effort per accepted contribution, unresolved contradictions, duplicate statements and independently traceable references. Keep every outcome linked to its source.",
-  "limitations": "Protocol only. Freeze a new sample, model settings and revision manifest before running."
+  "method": "Build two private layouts from the identical current keeps. Group by paper or by case-folded subject and topic. Require matching multisets of full evidence records, including repeated statements.\n\nRandomize the two eligible outlines and withhold method keys. A separate diagnostic includes pending suggestions solely to estimate future sample size.",
+  "models": "Deterministic grouping of verified desk records",
+  "input_sha256": "0a84484ad95f6eb9957fd11f8fc280f875db2f7019ef1bac92b54d03b79e7972",
+  "revisions": {
+    "research-pipeline": "1f687782728abaa5e2c1034110fd11cd55665b46",
+    "research-dashboard": "82f2e1df83a14947bba469a742ed65bf02bb25f0",
+    "research-pipeline/extraction": "1a98a69b4ce13fc8c5a68d2a61bca6834339516e",
+    "research-dashboard/source": "dbe97e10ea1a25ed2f17a74db099f8fbe374b6eb"
+  },
+  "results": {
+    "diagnostic_multi_source_statements": 60,
+    "diagnostic_multi_source_subjects": 2,
+    "diagnostic_papers": 11,
+    "diagnostic_statements": 366,
+    "diagnostic_subjects": 115,
+    "kept_multi_source_statements": 26,
+    "kept_multi_source_subjects": 1,
+    "kept_papers": 3,
+    "kept_statements": 46,
+    "kept_subjects": 12
+  },
+  "interpretation": "Only one kept subject spans multiple papers. Its 26 statements appear in both layouts with preserved sources. More reviewed multi-paper subjects are needed.",
+  "limitations": "Layout is visible even when method names are hidden. Neither editorial speed nor superiority is established. Pending suggestions are excluded from the live comparison."
 }

@@ -29,3 +29,11 @@ If a draft looks empty, inspect flattened headings, repeated table labels and ab
 ## Confirm delivery
 
 Verify the proposed diff and its independent approval. Confirm a merge in the content repository, then inspect the generated page and citations. Reconcile duplicate proposals against the published source and retain genuinely different contributions.
+
+## Check readiness without starting services
+
+Run `./scripts/context` to compare current branches with the revision lock and `./scripts/doctor` for the local environment. See the [session handoff](https://github.com/wikip-co/wikip-research-project/blob/main/HANDOFF.md) for optional checks.
+
+Doctor reads simple configuration assignments without executing a shell file. It checks CLI presence, directory and policy prerequisites, model weight cache, user unit state and loopback endpoints. It never starts a worker, submits a model request or reads mail. Command presence alone cannot establish authentication. A stopped on-demand service can be normal.
+
+The [[components/research-dashboard-operation|dashboard guide]] covers the virtual environment, state, private configuration and startup. Starting the desk initializes a database and a job worker. Use a disposable state directory for tests.
