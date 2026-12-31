@@ -1,0 +1,19 @@
+{
+  "id": "ADR-0011",
+  "title": "Inference scheduling",
+  "date": "2026-12-31",
+  "status": "accepted",
+  "decision": "Use decision scores for optional ordering. Preserve the queue on failure. Overlap only independent work on a tested model pair.",
+  "tradeoff": "Concurrent scoring may improve batch time and worsen individual response time. Dependent generation and support checks must preserve order.",
+  "revisit": "Repeat cold and warm readiness, contention and classification checks on any new hardware or backend.",
+  "experiments": [
+    "EXP-0002",
+    "EXP-0003",
+    "EXP-0004",
+    "EXP-0005"
+  ],
+  "components": [
+    "local-inference-setup",
+    "research-pipeline"
+  ]
+}

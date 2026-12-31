@@ -1,0 +1,14 @@
+{
+  "id": "EXP-0014",
+  "date": "2026-12-31",
+  "title": "Subject-level composition",
+  "status": "proposed",
+  "question": "Does consolidating related papers reduce editor work?",
+  "method": "Select several items with multiple independent papers. Compare per-article drafts against one grouped draft per item using the same evidence. Blind the reviewer to method.",
+  "models": "none",
+  "input_sha256": null,
+  "revisions": {},
+  "results": {},
+  "interpretation": "Compare effort per accepted contribution, unresolved contradictions, duplicate statements and independently traceable references. Keep every outcome linked to its source.",
+  "limitations": "Protocol only. Freeze a new sample, model settings and revision manifest before running."
+}

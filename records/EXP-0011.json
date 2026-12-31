@@ -1,0 +1,31 @@
+{
+  "id": "EXP-0011",
+  "date": "2026-12-31",
+  "title": "Independent section follow-up",
+  "status": "completed",
+  "question": "Does the revised pipeline cover full texts in a new sample?",
+  "method": "Freeze 65 additional DOI records from 16 hosts disjoint by normalized title, URL and DOI. Repeat the source-offset check.",
+  "models": "Qwen4",
+  "input_sha256": "098848243909cba38b68dbbe9f4901723435655f717427ae924f37b031bde0fe",
+  "revisions": {
+    "research-pipeline": "d5dc40285ca3ab6ab6f730d42c64b6e7c3699ec7"
+  },
+  "results": {
+    "incoming": 65,
+    "full": 17,
+    "abstract": 39,
+    "identity_review": 8,
+    "unavailable": 1,
+    "with_suggestions": 49,
+    "empty": 7,
+    "suggestions": 1074,
+    "highlights": 582,
+    "max_highlights": 25,
+    "quotes_matched": 1074,
+    "invalid_bindings": 8,
+    "closing_match": 42,
+    "seconds": 1591.12
+  },
+  "interpretation": "All 17 full texts and 32 abstracts produced suggestions. The seven empty abstracts deserve inspection.",
+  "limitations": "Different subject mix from the first batch. The boundary and fallback changes in the replay came later. Offsets cannot establish claim accuracy."
+}

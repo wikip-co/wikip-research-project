@@ -1,0 +1,150 @@
+{
+  "title": "research-system · Architecture",
+  "direction": "LR",
+  "graph_attr": {
+    "bgcolor": "#ffffff",
+    "pad": "0.24",
+    "ranksep": "0.42",
+    "nodesep": "0.24",
+    "fontname": "DejaVu Sans Bold",
+    "fontsize": "16",
+    "fontcolor": "#183652"
+  },
+  "node_attr": {
+    "fontname": "DejaVu Sans",
+    "fontsize": "12",
+    "fontcolor": "#19334d",
+    "penwidth": "1.25",
+    "margin": "0.15,0.11",
+    "height": "0.53"
+  },
+  "edge_attr": {
+    "arrowsize": "0.72",
+    "color": "#596f89",
+    "penwidth": "1.25"
+  },
+  "nodes": [
+    {
+      "id": "n0",
+      "label": "Scholar mail",
+      "attrs": {
+        "color": "#4076a3",
+        "fillcolor": "#e6f1fb",
+        "style": "rounded,filled"
+      }
+    },
+    {
+      "id": "n1",
+      "label": "URL",
+      "attrs": {
+        "color": "#4076a3",
+        "fillcolor": "#e6f1fb",
+        "style": "rounded,filled"
+      }
+    },
+    {
+      "id": "n2",
+      "label": "Alert queue",
+      "attrs": {
+        "color": "#7086a1",
+        "fillcolor": "#f3f6fa",
+        "style": "rounded,filled"
+      }
+    },
+    {
+      "id": "n3",
+      "label": "Research controller",
+      "attrs": {
+        "color": "#7086a1",
+        "fillcolor": "#f3f6fa",
+        "style": "rounded,filled"
+      }
+    },
+    {
+      "id": "n4",
+      "label": "Source capture",
+      "attrs": {
+        "color": "#208271",
+        "fillcolor": "#dbf5ed",
+        "style": "rounded,filled"
+      }
+    },
+    {
+      "id": "n5",
+      "label": "Local inference",
+      "attrs": {
+        "color": "#208271",
+        "fillcolor": "#dbf5ed",
+        "style": "rounded,filled"
+      }
+    },
+    {
+      "id": "n6",
+      "label": "Editorial desk",
+      "attrs": {
+        "color": "#208271",
+        "fillcolor": "#dbf5ed",
+        "style": "rounded,filled"
+      }
+    },
+    {
+      "id": "n7",
+      "label": "Content proposal",
+      "attrs": {
+        "color": "#7086a1",
+        "fillcolor": "#f3f6fa",
+        "style": "rounded,filled"
+      }
+    },
+    {
+      "id": "n8",
+      "label": "Site generation",
+      "attrs": {
+        "color": "#208271",
+        "fillcolor": "#dbf5ed",
+        "style": "rounded,filled"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "n0",
+      "to": "n2"
+    },
+    {
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "from": "n1",
+      "to": "n3"
+    },
+    {
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "from": "n3",
+      "to": "n5"
+    },
+    {
+      "from": "n3",
+      "to": "n6"
+    },
+    {
+      "from": "n3",
+      "to": "n7"
+    },
+    {
+      "from": "n7",
+      "to": "n8"
+    },
+    {
+      "from": "n6",
+      "to": "n7",
+      "label": "approved action",
+      "style": "dashed"
+    }
+  ],
+  "wrap_width": 35
+}

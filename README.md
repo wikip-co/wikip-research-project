@@ -1,0 +1,44 @@
+# Wikip research project
+
+[Handbook](https://wikip-co.github.io/wikip-research-project/) · [System maps](https://wikip-co.github.io/wikip-research-project/architecture/) · [Decision register](https://wikip-co.github.io/wikip-research-project/decisions/decisions/) · [Experiment ledger](https://wikip-co.github.io/wikip-research-project/experiments/experiments/) · [Benchmarks](https://wikip-co.github.io/wikip-research-project/benchmarks/)
+
+The engineering record for the thirteen independent repositories that take scholarly sources through verification, private editing and a proposed change to wikip.co. Start with [the component directory](https://wikip-co.github.io/wikip-research-project/repositories/) and the [roadmap](https://wikip-co.github.io/wikip-research-project/roadmap/).
+
+![System architecture](lat.md/assets/architecture.png)
+
+## Local use
+
+Use Python 3.11 or later, Git and Node 24. Run from a fresh clone of this repository. The pinned Lat CLI supports local semantic and lexical search. No model service or Lat UI server is required. Leave hosted embedding credentials unset to use local indexing.
+
+```bash
+npm ci --ignore-scripts
+./scripts/validate
+./scripts/search "Why are there 25 highlights?"
+./scripts/benchmark EXP-0011
+./scripts/status
+```
+
+The first query builds a local cache. The public site supports graph navigation. Search component graphs locally with the same CLI. Each query below runs in the selected checkout. Results from multiple graphs are grouped by repository.
+
+```bash
+./scripts/bootstrap
+./scripts/check-components
+./scripts/search --repo research-pipeline "empty abstract"
+./scripts/search --all "source identity"
+./scripts/snapshot
+```
+
+Bootstrap clones only missing repositories at detached locked commits. Existing clones stay on their current branches. It does not install services, credentials or the tools themselves. See the [pipeline setup](https://github.com/wikip-co/research-pipeline#quick-start) for that separate task. The content repository keeps its operational guide here because Markdown changes in that repository trigger website builds.
+
+## Build a preview
+
+```bash
+./scripts/build-docs
+python3 -m http.server 8877 --bind 127.0.0.1 --directory .lat-build
+```
+
+Open the project path `/wikip-research-project/` on the preview server. GitHub Actions verifies the public manifest, builds in a fresh directory and deploys only the generated project subtree. All public Markdown and images can be downloaded.
+
+## Contribute
+
+Read [the contribution guide](CONTRIBUTING.md) for reproducible records, graph updates and diagram generation. The [publication boundary](SECURITY.md) applies to all files and Git history. See [the source register](records/) for machine-readable results. Each tool retains its own licensing terms. This handbook does not grant rights to source articles or third-party assets.

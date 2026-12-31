@@ -1,0 +1,19 @@
+{
+  "id": "ADR-0003",
+  "title": "Evidence identity",
+  "date": "2026-12-31",
+  "status": "accepted",
+  "decision": "Use capture and registry data for citations. Verify source identity, coverage, digest and normalized quote range before review.",
+  "tradeoff": "Model-generated citations could reduce integration work but cannot guarantee provenance. Digest checks alone cannot validate a paraphrase.",
+  "revisit": "Recheck the contract whenever normalization, archival formats or citation resolution change.",
+  "experiments": [
+    "EXP-0009",
+    "EXP-0011",
+    "EXP-0018"
+  ],
+  "components": [
+    "source-archiver",
+    "scholar-scraper",
+    "research-pipeline"
+  ]
+}

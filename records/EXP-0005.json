@@ -1,0 +1,22 @@
+{
+  "id": "EXP-0005",
+  "date": "2026-12-15",
+  "title": "Cold load and storage",
+  "status": "completed",
+  "question": "How much physical reading accompanies model startup?",
+  "method": "Measure uncached service readiness and whole-device sector deltas before and after replacing compressed weight extents with verified uncompressed copies. Check three cold starts after the change.",
+  "models": "Nemotron BF16, Clef-2 and Qwen4",
+  "input_sha256": null,
+  "revisions": {},
+  "results": {
+    "nemotron_before_seconds": 178.29,
+    "nemotron_first_after_seconds": 15.2,
+    "nemotron_median_after_seconds": 16.14,
+    "before_read_ratio": 5.692,
+    "after_read_ratio": 1.048,
+    "pressure_10_gib_seconds": 28.29,
+    "clef_median_after_seconds": 18.64
+  },
+  "interpretation": "The first Nemotron read ratio approached one after the change. Measure page cache and physical reads before attributing startup delays to hardware.",
+  "limitations": "One host with 96 GiB reserved for graphics. Lazy mappings may skip bytes. Other processes can contribute device reads. The pressure case used a host allocation."
+}

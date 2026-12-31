@@ -1,0 +1,15 @@
+{
+  "id": "ADR-0009",
+  "title": "Optional hybrid retrieval",
+  "date": "2026-12-31",
+  "status": "accepted",
+  "decision": "Keep lexical search available. Offer rank fusion with biomedical embeddings as an optional passage finder.",
+  "tradeoff": "A dense-only default would require extra inference and scored lower at rank one. Fusion raised top-five overlap but trailed dense search at rank ten.",
+  "revisit": "Require blinded relevance and latency comparisons before making fusion the default.",
+  "experiments": [
+    "EXP-0007"
+  ],
+  "components": [
+    "research-pipeline"
+  ]
+}

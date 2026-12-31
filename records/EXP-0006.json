@@ -1,0 +1,26 @@
+{
+  "id": "EXP-0006",
+  "date": "2026-12-31",
+  "title": "Section boundaries",
+  "status": "completed",
+  "question": "How much material was hidden by flattened headings?",
+  "method": "Compare section recognition in the same 39 full papers. Count a section when it yields at least one eligible passage.",
+  "models": "none",
+  "input_sha256": "ad8cecf045f17e8f50b41890e400a1e3a83b1629c91537e9a03485f8ca64290a",
+  "revisions": {},
+  "results": {
+    "full": 39,
+    "oversized_before": 33,
+    "oversized_after": 0,
+    "introductions_before": 5,
+    "introductions_after": 37,
+    "discussions_before": 5,
+    "discussions_after": 34,
+    "conclusions_before": 5,
+    "conclusions_after": 34,
+    "passages_before": 2156,
+    "passages_after": 5269
+  },
+  "interpretation": "Inline headings restored many introductions and discussions. Check both heading boundaries and retained spans.",
+  "limitations": "A larger passage pool does not demonstrate recall against a human reference set."
+}

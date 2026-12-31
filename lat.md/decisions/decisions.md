@@ -1,0 +1,16 @@
+# Decisions
+
+Find the engineering rule, its cost and the evidence that would warrant changing it. Dates record when decisions entered this register.
+
+- [[adr-0001|ADR-0001 · Independent repositories]] — Accepted
+- [[adr-0002|ADR-0002 · Source-bound statements]] — Accepted
+- [[adr-0003|ADR-0003 · Evidence identity]] — Accepted
+- [[adr-0004|ADR-0004 · Abstract-only evidence]] — Accepted
+- [[adr-0005|ADR-0005 · Cited background]] — Accepted
+- [[adr-0006|ADR-0006 · Minimal rewriting]] — Accepted
+- [[adr-0007|ADR-0007 · Publication boundary]] — Accepted
+- [[adr-0008|ADR-0008 · Initial shortlist size]] — Accepted
+- [[adr-0009|ADR-0009 · Optional hybrid retrieval]] — Accepted
+- [[adr-0010|ADR-0010 · Editorial effort]] — Accepted
+- [[adr-0011|ADR-0011 · Inference scheduling]] — Accepted
+- [[adr-0012|ADR-0012 · Public engineering handbook]] — Accepted

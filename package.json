@@ -1,0 +1,1 @@
+{"name":"wikip-research-project","private":true,"scripts":{"check":"python3 scripts/validate","build":"python3 scripts/build-docs","search":"lat search"},"dependencies":{"lat.md":"0.13.14"}}

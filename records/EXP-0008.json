@@ -1,0 +1,20 @@
+{
+  "id": "EXP-0008",
+  "date": "2026-12-31",
+  "title": "Guided editorial calibration",
+  "status": "completed",
+  "question": "How often did the editor retain a highlighted proposal unchanged?",
+  "method": "Use the most recent decision on each highlight across three guided articles. Count repeated saves once for outcomes.",
+  "models": "none",
+  "input_sha256": null,
+  "revisions": {},
+  "results": {
+    "highlights": 50,
+    "kept_edited": 42,
+    "kept_unchanged": 4,
+    "skipped": 4,
+    "unrated_expanded": 168
+  },
+  "interpretation": "Retention was high and most statements needed rewriting. Prefer direct wording with attribution in a note.",
+  "limitations": "The editor reviewed assisted suggestions. No reliable active review intervals were recorded. Do not extrapolate to fresh output."
+}

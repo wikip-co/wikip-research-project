@@ -1,0 +1,22 @@
+# Experiments
+
+Frozen first passes, paired diagnostics and proposed protocols have different denominators. Follow each record to its observations and limitations.
+
+- [[exp-0001|EXP-0001 · First editorial trial]] — Completed
+- [[exp-0002|EXP-0002 · Clef title ordering]] — Completed
+- [[exp-0003|EXP-0003 · Decision model comparison]] — Completed
+- [[exp-0004|EXP-0004 · Concurrent inference]] — Completed
+- [[exp-0005|EXP-0005 · Cold load and storage]] — Completed
+- [[exp-0006|EXP-0006 · Section boundaries]] — Completed
+- [[exp-0007|EXP-0007 · Biomedical passage retrieval]] — Preliminary
+- [[exp-0008|EXP-0008 · Guided editorial calibration]] — Completed
+- [[exp-0009|EXP-0009 · First frozen statement batch]] — Completed
+- [[exp-0010|EXP-0010 · Matched section replay]] — Completed
+- [[exp-0011|EXP-0011 · Independent section follow-up]] — Completed
+- [[exp-0012|EXP-0012 · Minimal rewriting]] — Proposed
+- [[exp-0013|EXP-0013 · Persistent statement store]] — Proposed
+- [[exp-0014|EXP-0014 · Subject-level composition]] — Proposed
+- [[exp-0015|EXP-0015 · Independent draft benchmark]] — Completed
+- [[exp-0016|EXP-0016 · Paired controller evaluation]] — Completed
+- [[exp-0017|EXP-0017 · Fresh draft evaluation]] — Completed
+- [[exp-0018|EXP-0018 · Recovery diagnostics]] — Completed

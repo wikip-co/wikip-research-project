@@ -1,0 +1,28 @@
+{
+  "id": "EXP-0015",
+  "date": "2026-12-15",
+  "title": "Independent draft benchmark",
+  "status": "completed",
+  "question": "Do more draft candidates translate into more untouched drafts?",
+  "method": "Freeze 100 DOI alerts from 22 hosts and cap each host at 32. Overlap collection with serial drafting. An AI editor screened the candidates.",
+  "models": "Qwen with required Clef checks",
+  "input_sha256": "45ee4781b8963cff6d10312eabfafd9715e23adba5817539268fa918e52b28eb",
+  "revisions": {
+    "research-pipeline/retrieval": "79301a166f8c82320907fe0e738757a50e4f7a70",
+    "research-pipeline/draft": "1ce65e74c1c9a855c0fa6cc15af18b76d0f82b8c",
+    "wiki-research-publisher": "2ed40bf27a43ee2bff52aa8d62e104b572f6ae2b"
+  },
+  "results": {
+    "alerts": 100,
+    "full": 52,
+    "abstract": 33,
+    "candidates": 9,
+    "unchanged": 1,
+    "corrected": 6,
+    "deferred": 2,
+    "scope": 31,
+    "validation": 23
+  },
+  "interpretation": "Only one draft passed the AI screening unchanged. Scope and validation accounted for 54 first stops.",
+  "limitations": "Different sample from the 54-alert trial. Human acceptance remains unknown."
+}

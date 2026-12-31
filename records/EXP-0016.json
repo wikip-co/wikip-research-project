@@ -1,0 +1,29 @@
+{
+  "id": "EXP-0016",
+  "date": "2026-12-18",
+  "title": "Paired controller evaluation",
+  "status": "completed",
+  "question": "Do fewer holds recover more candidates?",
+  "method": "Compare two revisions against the same 150 captured inputs from 35 hosts. Count only the first stop and primary destination.",
+  "models": "Qwen and Clef",
+  "input_sha256": "788fc97b882533d3957e57ca3fdd75d30b3043ab714b050697d0bf0798c4ae5b",
+  "revisions": {
+    "research-pipeline/before": "f99c9ad5425923bdfba6597f4cd9df0454a24586",
+    "research-pipeline/after": "b54feae05f2e32180a7b439025764f2ae0c1bd10",
+    "wiki-research-publisher/before": "591fefe5ca10bffb14a8fdd36fefd0a78bcb21f5",
+    "wiki-research-publisher/after": "ef0cc0daeeda3b6ba5329057a2927e7f6846df3e"
+  },
+  "results": {
+    "alerts": 150,
+    "scope_validation_before": 71,
+    "scope_validation_after": 55,
+    "candidates_before": 16,
+    "candidates_after": 13,
+    "both": 7,
+    "before_only": 9,
+    "after_only": 6,
+    "paired_p": 0.607
+  },
+  "interpretation": "Many records moved to a different check. The paired result gives no reliable evidence of improved candidate yield.",
+  "limitations": "Shared inference demand prevents a clean latency comparison. Additional destination retries are outside the primary result."
+}

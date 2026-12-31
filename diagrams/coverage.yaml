@@ -1,0 +1,10 @@
+title: Section recovery
+data: coverage.csv
+charts:
+  - name: coverage
+    form: bar
+    x: section
+    y: papers
+    series: parser
+    title: Papers with extracted passages by section
+    subtitle: Same 39 full texts before and after the heading fix

@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Build new review copies outside the publication tree.
+set -euo pipefail
+root=$(cd "$(dirname "$0")/.." && pwd)
+dg=${DIAGRAM_GENERATOR:-"$root/../diagram-generator"}
+cg=${CHART_GENERATOR:-"$root/../chart-generator"}
+out=$(mktemp -d "$root/rendered.XXXXXXXX")
+(
+  cd "$dg"
+  scripts/build-container.sh
+  mkdir -p output
+  job=$(mktemp -d output/handbook.XXXXXXXX)
+  mkdir "$job/spec"
+  cp "$root"/diagrams/*.json "$job/spec"
+  cp "$root"/diagrams/{flow,lifecycle}.mmd "$job"
+  cp "$root"/diagrams/EditorialPath.* "$job"
+  scripts/run-container.sh spec-batch --spec-dir "$job/spec" --format svg --format png --out-dir "$job/rendered"
+  for name in flow lifecycle; do
+    scripts/run-container.sh mermaid --input "$job/$name.mmd" --out-dir "$job/rendered" --mermaid-background white
+  done
+  uv run --frozen diagram-gen statechart --spec "$job/EditorialPath.tla" --view "$job/EditorialPath.mjs" --config "$job/EditorialPath.cfg" --out "$job/model" --render svg
+  cp "$job/model/chart.svg" "$out/statechart.svg"
+  rsvg-convert -b white -w 900 "$out/statechart.svg" -o "$out/statechart.png"
+  cp "$job/rendered/"*.{png,svg} "$out/"
+  cp -R "$job/model" "$out/"
+)
+(
+  cd "$cg"
+  scripts/build-container.sh
+  mkdir -p output
+  job=$(mktemp -d output/handbook.XXXXXXXX)
+  cp "$root"/diagrams/*.{csv,yaml} "$job"
+  for name in decisions coverage; do
+    scripts/run-container.sh spec "$job/$name.yaml" --out-dir "$job/rendered"
+  done
+  cp -R "$job/rendered" "$out/charts"
+)
+echo "Review generated copies in $out"

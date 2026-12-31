@@ -1,0 +1,13 @@
+#!/usr/bin/env python3
+import subprocess
+import sys
+
+from portal import refresh, work
+from registry import ROOT
+
+if sys.argv[1:] == ["--refresh"]:
+    refresh()
+subprocess.run(
+    [sys.executable, "-m", "unittest", "discover", "-s", "tests"], cwd=ROOT, check=True
+)
+work()

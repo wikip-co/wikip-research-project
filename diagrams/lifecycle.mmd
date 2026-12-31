@@ -1,0 +1,9 @@
+stateDiagram-v2
+    [*] --> Discovered
+    Discovered --> Captured : Article retrieved
+    Captured --> Review : Evidence verified
+    Captured --> Held : Identity unresolved
+    Review --> Review : Save changes
+    Review --> Proposed : Publication requested
+    Proposed --> Published : Merge and build
+    Proposed --> Closed : Decline

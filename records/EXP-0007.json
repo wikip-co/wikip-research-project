@@ -1,0 +1,25 @@
+{
+  "id": "EXP-0007",
+  "date": "2026-12-31",
+  "title": "Biomedical passage retrieval",
+  "status": "preliminary",
+  "question": "Which method finds a known source passage among the first five hits?",
+  "method": "Use 46 kept subject and topic queries. Require 30 overlapping characters or all of a shorter quote. The new pool contains all anchors. The older pool omitted nine.",
+  "models": "BM25, EmbeddingGemma Biomed at 512 dimensions and rank fusion",
+  "input_sha256": null,
+  "revisions": {},
+  "results": {
+    "queries": 46,
+    "bm25_top1": 22,
+    "bm25_top5": 32,
+    "bm25_top10": 35,
+    "dense_top1": 20,
+    "dense_top5": 37,
+    "dense_top10": 40,
+    "fusion_top1": 22,
+    "fusion_top5": 38,
+    "fusion_top10": 39
+  },
+  "interpretation": "Reciprocal rank fusion recovered six additional top-five anchors over lexical retrieval. Keep it optional.",
+  "limitations": "Known-source overlap can favor memorized wording. Independent passage judgments are outstanding."
+}

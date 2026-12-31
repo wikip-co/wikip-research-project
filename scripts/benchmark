@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+"""Summarize existing public evidence without collecting inputs or running models."""
+
+import sys
+
+from registry import read_records
+
+records = read_records()
+if len(sys.argv) > 1:
+    import json
+
+    print(json.dumps(records[sys.argv[1]], indent=2))
+else:
+    for k, r in records.items():
+        if k.startswith("EXP"):
+            print(k, r["status"].ljust(12), r["title"])
+    for n in ("EXP-0009", "EXP-0011"):
+        m = records[n]["results"]
+        print(
+            n,
+            "articles with suggestions per verified source",
+            f"{100 * m['with_suggestions'] / (m['full'] + m['abstract']):.1f}%",
+        )

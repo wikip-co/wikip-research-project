@@ -1,0 +1,31 @@
+{
+  "id": "EXP-0010",
+  "date": "2026-12-31",
+  "title": "Matched section replay",
+  "status": "completed",
+  "question": "Can broader extraction reduce the initial reading list?",
+  "method": "Reuse identical bodies and hashes for nine cases from the first batch, including two empty cases. Score both using corrected abstract boundaries.",
+  "models": "Qwen4",
+  "input_sha256": null,
+  "revisions": {
+    "research-pipeline/before": "fc2df6c7cb8919ebb4ec040c43ab932455c1b619",
+    "research-pipeline/after": "7c07bb4a568da760ba519f7f4d99defd3ed3b0fb"
+  },
+  "results": {
+    "cases": 9,
+    "suggestions_before": 295,
+    "suggestions_after": 542,
+    "highlights_before": 231,
+    "highlights_after": 203,
+    "closing_before": 3,
+    "closing_after": 9,
+    "cited_before": 66,
+    "cited_after": 132,
+    "seconds_before": 459,
+    "seconds_after": 852,
+    "invalid_before": 15,
+    "invalid_after": 31
+  },
+  "interpretation": "Both empty cases recovered. Broader coverage and fewer highlights came with more processing and rejected bindings.",
+  "limitations": "Deliberately selected failures. The private case ordinals were 0, 1, 2, 4, 10, 11, 14, 28 and 31. No new human votes."
+}

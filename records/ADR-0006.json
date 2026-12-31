@@ -1,0 +1,18 @@
+{
+  "id": "ADR-0006",
+  "title": "Minimal rewriting",
+  "date": "2026-12-31",
+  "status": "accepted",
+  "decision": "Preserve meaning and remove empty reporting frames when a complete statement survives. Keep the species, combination, dose context, uncertainty and important null findings.",
+  "tradeoff": "Unrestricted rewriting reads smoothly but can invent terminology. Literal fragments may depend on earlier text. Retain the original for comparison and check reuse rights before publication.",
+  "revisit": "Compare unchanged keeps and material corrections under blinded review.",
+  "experiments": [
+    "EXP-0008",
+    "EXP-0012",
+    "EXP-0018"
+  ],
+  "components": [
+    "research-pipeline",
+    "research-dashboard"
+  ]
+}

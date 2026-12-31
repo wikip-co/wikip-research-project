@@ -1,0 +1,19 @@
+{
+  "id": "EXP-0002",
+  "date": "2026-12-18",
+  "title": "Clef title ordering",
+  "status": "completed",
+  "question": "Can independent title scoring reorder the next articles cheaply?",
+  "method": "Replay the first 100 titles of the matched trial in windows of four with the service ready. Keep the full queue.",
+  "models": "Clef-2",
+  "input_sha256": null,
+  "revisions": {},
+  "results": {
+    "titles": 100,
+    "lower_priority": 21,
+    "positions_changed": 26,
+    "elapsed_seconds": 42.6
+  },
+  "interpretation": "Use scores to schedule retrieval. Preserve original order when service checks fail.",
+  "limitations": "A change of position says nothing about the usefulness of the final edit. The timing excludes loading."
+}

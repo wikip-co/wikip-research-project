@@ -1,0 +1,25 @@
+{
+  "id": "EXP-0018",
+  "date": "2026-12-31",
+  "title": "Recovery diagnostics",
+  "status": "completed",
+  "question": "Can empty abstracts and PDF boundaries recover safely?",
+  "method": "Replay four selected captures and one independent PDF. Compare normalized offsets, corrected headings and vocabulary flags.",
+  "models": "Qwen4",
+  "input_sha256": null,
+  "revisions": {
+    "research-pipeline": "42f7ed842fb55eee331c6756d0e27586ffe8382c"
+  },
+  "results": {
+    "abstracts_replayed": 2,
+    "source_fallback_used": 1,
+    "other_model_suggestions": 5,
+    "full_text_replays": 2,
+    "pdf_initial": 17,
+    "pdf_final": 46,
+    "pdf_flagged": 6,
+    "pdf_highlights": 25
+  },
+  "interpretation": "One empty abstract used a single source lead. The other produced five model suggestions. The PDF exposed wrong expansions despite matching quotations. All six flagged lines stayed out of highlights.",
+  "limitations": "A word present elsewhere in a paper can still be used incorrectly. Selection favored known issues. Exclude these replays from the frozen results."
+}

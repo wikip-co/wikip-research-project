@@ -1,0 +1,31 @@
+{
+  "id": "EXP-0009",
+  "date": "2026-12-31",
+  "title": "First frozen statement batch",
+  "status": "completed",
+  "question": "How many selected papers yield source-bound statements?",
+  "method": "Freeze 100 distinct DOI records across eight hosts and exclude previous inputs and known citations. Verify each saved quote by normalized offsets.",
+  "models": "Qwen4",
+  "input_sha256": "ad8cecf045f17e8f50b41890e400a1e3a83b1629c91537e9a03485f8ca64290a",
+  "revisions": {
+    "research-pipeline": "fc2df6c7cb8919ebb4ec040c43ab932455c1b619"
+  },
+  "results": {
+    "incoming": 100,
+    "full": 39,
+    "abstract": 51,
+    "identity_review": 4,
+    "unavailable": 6,
+    "with_suggestions": 80,
+    "empty": 10,
+    "suggestions": 1421,
+    "highlights": 1230,
+    "max_highlights": 113,
+    "quotes_matched": 1421,
+    "invalid_bindings": 22,
+    "closing_match": 52,
+    "seconds": 1982.58
+  },
+  "interpretation": "Nine empty cases came from full text. Check section parsing before concluding that the articles lack useful content.",
+  "limitations": "Known-subject selection. Closing match uses either of the last two eligible abstract sentences under corrected boundaries. Timings exclude capture, startup and editing."
+}

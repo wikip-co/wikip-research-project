@@ -1,0 +1,25 @@
+{
+  "id": "EXP-0003",
+  "date": "2026-12-15",
+  "title": "Decision model comparison",
+  "status": "completed",
+  "question": "Does a better title classifier also judge evidence more reliably?",
+  "method": "Score 51 in-scope and 31 other titles. Separately check twelve positive and twelve negative synthetic claim pairs.",
+  "models": "Clef-2 Q4 and Nemotron Decision 8B BF16",
+  "input_sha256": null,
+  "revisions": {},
+  "results": {
+    "in_scope": 51,
+    "other": 31,
+    "clef_recalled": 51,
+    "nemotron_recalled": 51,
+    "clef_extra": 6,
+    "nemotron_extra": 5,
+    "clef_false_support": 1,
+    "nemotron_false_support": 2,
+    "clef_missed_support": 1,
+    "nemotron_missed_support": 1
+  },
+  "interpretation": "Both retained all in-scope titles. Nemotron admitted one fewer off-topic title and falsely accepted one more synthetic support pair.",
+  "limitations": "Labels are provisional. Calibrate the two tasks separately before changing thresholds."
+}

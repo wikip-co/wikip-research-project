@@ -1,0 +1,14 @@
+{
+  "id": "EXP-0013",
+  "date": "2026-12-31",
+  "title": "Persistent statement store",
+  "status": "proposed",
+  "question": "Can a separate statement index preserve every prior editorial choice?",
+  "method": "Import a copy of verified packets and decisions into a disposable SQLite database. Replay twice. Change one digest and attempt one stale save. Compare subject and topic lookups with the original export.",
+  "models": "none",
+  "input_sha256": null,
+  "revisions": {},
+  "results": {},
+  "interpretation": "Require identical latest choices, offsets and archive identity after both imports. Reject the changed source and stale save. Retain the original store until rollback is tested.",
+  "limitations": "Protocol only. Freeze a new sample, model settings and revision manifest before running."
+}

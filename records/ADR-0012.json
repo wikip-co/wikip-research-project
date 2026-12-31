@@ -1,0 +1,15 @@
+{
+  "id": "ADR-0012",
+  "title": "Public engineering handbook",
+  "date": "2026-12-31",
+  "status": "accepted",
+  "decision": "Keep the public engineering record here, implementation guides beside their tools and private operations in the personal wiki. Publish reviewed files through GitHub Pages.",
+  "tradeoff": "Cloning a whole personal wiki would mix access boundaries. Splitting ownership requires maintaining stable links and checking generated exports.",
+  "revisit": "Revisit if static navigation and offline CLI search cannot support the intended readers.",
+  "experiments": [],
+  "components": [
+    "research-pipeline",
+    "research-dashboard",
+    "content"
+  ]
+}

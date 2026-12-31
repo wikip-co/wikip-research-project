@@ -1,0 +1,18 @@
+{
+  "id": "ADR-0010",
+  "title": "Editorial effort",
+  "date": "2026-12-31",
+  "status": "accepted",
+  "decision": "Measure useful approved contributions per active editorial hour with unchanged keeps, omissions and correction rates alongside it. Count repeat work and skips.",
+  "tradeoff": "Counting candidates alone favors volume. Timer gaps make an hourly figure unreliable. Track statement decisions separately from approved page changes.",
+  "revisit": "Review timing completeness before reporting productivity. Compare blinded cohorts with similar source coverage.",
+  "experiments": [
+    "EXP-0008",
+    "EXP-0012",
+    "EXP-0014",
+    "EXP-0016"
+  ],
+  "components": [
+    "research-dashboard"
+  ]
+}

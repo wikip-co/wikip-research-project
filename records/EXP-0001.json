@@ -1,0 +1,26 @@
+{
+  "id": "EXP-0001",
+  "date": "2026-12-15",
+  "title": "First editorial trial",
+  "status": "completed",
+  "question": "How often does an incoming alert yield a usable edit?",
+  "method": "Freeze 54 selected DOI alerts with at most eight per host. Run capture and drafting in overlapping workers. Time an AI screening pass.",
+  "models": "Qwen with required Clef checks",
+  "input_sha256": "8553ef8669b2a4297eb153af5db516113d14e11c215d031ce7965c8f274858d8",
+  "revisions": {
+    "research-pipeline": "6722e474ff4cb71e65427f3ca871429127a34e13",
+    "wiki-research-publisher": "7d55f4aa0b9a3463f7d4d40c8df4dae5884ca35c",
+    "scholar-scraper": "c7134c9fb163c0a0bdebceaf7c293cf7862a2451",
+    "study-type-classifier": "278a17f7fba39ce99600a4d581d4fedd8da8210d",
+    "source-archiver": "f193f382240e91d555192cdf52466b2515eff952",
+    "content": "34975a8f65c4ba22bea8438bd1ed9dc55f59de40"
+  },
+  "results": {
+    "alerts": 54,
+    "candidates": 3,
+    "unchanged": 1,
+    "scope_and_validation_holds": 26
+  },
+  "interpretation": "Two of three drafts needed edits. Inspect scope and validation holds before spending more effort on generation.",
+  "limitations": "An AI screening pass cannot establish expert approval or human editing time."
+}

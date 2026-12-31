@@ -1,0 +1,17 @@
+{
+  "id": "ADR-0001",
+  "title": "Independent repositories",
+  "date": "2026-12-31",
+  "status": "accepted",
+  "decision": "Keep each tool in its own repository. Coordinate releases and evaluations through a locked workspace manifest.",
+  "tradeoff": "A single repository simplifies atomic edits but couples deployments. A manifest requires an explicit integration check across tools.",
+  "revisit": "Revisit when compatible releases repeatedly require atomic cross-tool updates.",
+  "experiments": [
+    "EXP-0015",
+    "EXP-0016"
+  ],
+  "components": [
+    "research-pipeline",
+    "research-skills"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ADR-0008",
+  "title": "Initial shortlist size",
+  "date": "2026-12-31",
+  "status": "accepted",
+  "decision": "Limit new initial highlights to 25 per paper while preserving the expanded list. Rank abstract interpretations and useful background highly.",
+  "tradeoff": "Reading the entire list can expose overlooked items but the largest old shortlist held 113 proposals. The cap may bury valuable statements.",
+  "revisit": "Compare several limits using active editing time and independent judgments of omissions.",
+  "experiments": [
+    "EXP-0009",
+    "EXP-0010",
+    "EXP-0011",
+    "EXP-0012"
+  ],
+  "components": [
+    "research-pipeline",
+    "research-dashboard"
+  ]
+}

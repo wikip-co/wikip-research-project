@@ -1,0 +1,9 @@
+title: Editorial calibration
+data: reviews.csv
+charts:
+  - name: decisions
+    form: stacked-bar
+    x: article
+    y: count
+    series: decision
+    title: Decisions on 50 highlighted statements

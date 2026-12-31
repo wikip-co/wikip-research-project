@@ -1,0 +1,17 @@
+{
+  "id": "ADR-0005",
+  "title": "Cited background",
+  "date": "2026-12-31",
+  "status": "accepted",
+  "decision": "Inspect introductions and discussions for relevant statements about secondary items. Distinguish cited prior work from the present study.",
+  "tradeoff": "Restricting selection to primary outcomes simplifies attribution and misses useful context. Secondary claims require an attribution note.",
+  "revisit": "Revisit when independent checks of cited studies disagree or markers cannot be resolved.",
+  "experiments": [
+    "EXP-0006",
+    "EXP-0010"
+  ],
+  "components": [
+    "research-pipeline",
+    "wiki-research-publisher"
+  ]
+}

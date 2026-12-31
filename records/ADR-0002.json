@@ -1,0 +1,18 @@
+{
+  "id": "ADR-0002",
+  "title": "Source-bound statements",
+  "date": "2026-12-31",
+  "status": "accepted",
+  "decision": "Use a meaningful standalone statement with an immutable source reference as the unit of private extraction. Keep article approval separate.",
+  "tradeoff": "A page-first draft is easier to publish but hides secondary subjects. A statement collection requires grouping and duplicate review.",
+  "revisit": "Compare omissions and editor time on the same sources before adopting a persistent index.",
+  "experiments": [
+    "EXP-0006",
+    "EXP-0010",
+    "EXP-0013"
+  ],
+  "components": [
+    "research-pipeline",
+    "research-dashboard"
+  ]
+}

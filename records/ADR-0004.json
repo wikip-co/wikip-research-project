@@ -1,0 +1,18 @@
+{
+  "id": "ADR-0004",
+  "title": "Abstract-only evidence",
+  "date": "2026-12-31",
+  "status": "accepted",
+  "decision": "Accept verified abstract material with an explicit coverage label. An eligible closing sentence may serve as a single flagged lead when no suggestions survive.",
+  "tradeoff": "Waiting for full text loses useful findings. Abstracts can omit methods and caveats, so keep their narrower scope visible.",
+  "revisit": "Audit every lead that changes a population, formulation, comparator or certainty qualifier.",
+  "experiments": [
+    "EXP-0011",
+    "EXP-0017",
+    "EXP-0018"
+  ],
+  "components": [
+    "research-pipeline",
+    "source-archiver"
+  ]
+}

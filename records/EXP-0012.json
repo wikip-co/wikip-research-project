@@ -1,0 +1,14 @@
+{
+  "id": "EXP-0012",
+  "date": "2026-12-31",
+  "title": "Minimal rewriting",
+  "status": "proposed",
+  "question": "Which extraction strategy saves time without losing scope?",
+  "method": "Freeze the same unseen articles across four arms. Compare the current extractor, deterministic sentence ranking, decision-model ranking and minimally revised sentences. Blind the order within papers. Time skips, corrections and repeated saves.",
+  "models": "none",
+  "input_sha256": null,
+  "revisions": {},
+  "results": {},
+  "interpretation": "Compare paired useful keeps per active hour, missed reference statements and factual corrections. Reject any arm that improves speed by losing important qualifications.",
+  "limitations": "Protocol only. Freeze a new sample, model settings and revision manifest before running."
+}

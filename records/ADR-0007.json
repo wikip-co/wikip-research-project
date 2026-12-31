@@ -1,0 +1,20 @@
+{
+  "id": "ADR-0007",
+  "title": "Publication boundary",
+  "date": "2026-12-31",
+  "status": "accepted",
+  "decision": "A statement keep saves a private preference. Require a separate page diff, evidence check and publication decision.",
+  "tradeoff": "Automatic publication reduces delay but an aligned quotation can accompany an inaccurate statement. Independent gates add review cost.",
+  "revisit": "Inspect failed gates and compare page-level approval and correction rates before changing the boundary.",
+  "experiments": [
+    "EXP-0001",
+    "EXP-0015",
+    "EXP-0018"
+  ],
+  "components": [
+    "research-dashboard",
+    "wiki-research-publisher",
+    "content",
+    "wikip.co"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "EXP-0004",
+  "date": "2026-12-15",
+  "title": "Concurrent inference",
+  "status": "completed",
+  "question": "Does concurrent scoring help an independent audit workload?",
+  "method": "Compare sequential and overlapping schedules on one unified-memory AMD host. Retain the same 82 scoring inputs and seven audits.",
+  "models": "Qwen4 with Clef-2 or Nemotron",
+  "input_sha256": null,
+  "revisions": {},
+  "results": {
+    "clef_serial_seconds": 56.147,
+    "clef_overlap_seconds": 45.788,
+    "nemotron_serial_seconds": 49.898,
+    "nemotron_overlap_seconds": 49.775,
+    "qwen_with_clef_seconds": 32.765,
+    "qwen_with_nemotron_seconds": 49.774
+  },
+  "interpretation": "Overlap saved 18.5% with Clef and 0.25% with Nemotron. Keep dependent verification sequential.",
+  "limitations": "Qwen audit time increased from roughly 22.5 seconds. Seven accepted audits included two drafts later flagged by an AI editor."
+}

@@ -1,0 +1,28 @@
+{
+  "id": "EXP-0017",
+  "date": "2026-12-18",
+  "title": "Fresh draft evaluation",
+  "status": "completed",
+  "question": "What fraction reaches review with broader inputs?",
+  "method": "Select 150 new distinct DOIs from 38 hosts by salted order. One capture may overlap drafting. Verify source hashes and candidate diffs.",
+  "models": "Qwen with required Clef checks",
+  "input_sha256": "843f71625a00dcdf3a5fc28c7f8c87bb9cb080d1b02ccd021671f611b9e0b6cf",
+  "revisions": {
+    "research-pipeline": "f7580d3ff21173c6242c6fdba41e9d363ce50707",
+    "wiki-research-publisher": "c5ab5d25d2923d6ca55bdd213292301ab0d1c250",
+    "scholar-scraper": "a7de57d02dcfbfe5527981eee93cfcebaf524aad",
+    "study-type-classifier": "4fba12416789bb52a36f0a58f32356ab8a6ac4ca",
+    "content": "34975a8f65c4ba22bea8438bd1ed9dc55f59de40"
+  },
+  "results": {
+    "alerts": 150,
+    "full": 57,
+    "abstract": 59,
+    "candidates": 17,
+    "full_candidates": 12,
+    "abstract_candidates": 5,
+    "elapsed_seconds": 1903
+  },
+  "interpretation": "Abstract-only inputs produced five review candidates. Inspect both coverage categories.",
+  "limitations": "Candidates were unapproved. This cohort differs from the paired evaluation."
+}

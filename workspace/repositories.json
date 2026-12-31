@@ -1,0 +1,93 @@
+{
+  "scholar-alerts": {
+    "role": "Intake",
+    "summary": "Track mail separately from the articles it mentions. A repeated alert can point to a paper already in the queue.",
+    "entry": "src/scholar_alerts/store.py#AlertStore",
+    "rule": "Keep human triage when a later message repeats a paper. Filter stored identifiers before applying a sync limit. Commit each small batch before waiting on another mail request.",
+    "check": "Compare the number of new message IDs with the number of article records. Replay a duplicate fixture and inspect the previous selection."
+  },
+  "scholar-scraper": {
+    "role": "Retrieval",
+    "summary": "Turn a publisher URL into a candidate article with a coverage label and capture method.",
+    "entry": "src/scholar_scraper/pipeline.py#scrape_article",
+    "rule": "An HTTP response can contain a challenge or a preview. Compare the returned title and identifier before accepting the body. Preserve abstract coverage when only the abstract is available.",
+    "check": "Compare extracted text with a fixture before changing backend order. A final backend label does not count earlier attempts."
+  },
+  "source-archiver": {
+    "role": "Evidence",
+    "summary": "Bind the capture to an immutable file and check the extracted text against the intended paper.",
+    "entry": "src/source_archiver/verify.py#verify",
+    "rule": "A matching hash establishes byte identity. Check article identity and usable text separately. Keep a local receipt even when sharing is unavailable.",
+    "check": "Run an altered-file fixture and a wrong-title fixture. Public sharing needs a separate decision about rights and access."
+  },
+  "study-type-classifier": {
+    "role": "Evidence",
+    "summary": "Distinguish study design from the population or biological setting of a result.",
+    "entry": "src/study_type_classifier/classifier.py#classify_study_type",
+    "rule": "Use the design and scope together. A review can describe prior laboratory findings without directly testing them. Preserve uncertainty when evidence conflicts.",
+    "check": "Compare the title, abstract and publication type signals. Check whether a change turns a methods description into a finding."
+  },
+  "markdown-wiki-tools": {
+    "role": "Placement",
+    "summary": "Index wiki articles and references to identify possible destinations and duplicate citations.",
+    "entry": "src/markdown_wiki_tools/index.py#load_articles",
+    "rule": "The index follows the content checkout. Refresh it after page changes. A similar name may refer to a derivative or a formulation with different ingredients.",
+    "check": "Compare a cached lookup with a fresh parse and inspect the matching reference. Keep ambiguous names for an editor."
+  },
+  "research-pipeline": {
+    "role": "Orchestration",
+    "summary": "Coordinate retrieval, verification, writing and audit for one paper at a time. Private statement extraction has a separate output.",
+    "entry": "lib/controller.py#Job",
+    "rule": "Bind every suggestion to a verified source and a stable range in normalized text. Rank highlights separately from collecting statements. Retain null results and the experimental model.",
+    "check": "Compare the same archived input before and after a parser change. A successful quote check cannot establish whether a paraphrase is accurate."
+  },
+  "research-dashboard": {
+    "role": "Editorial review",
+    "summary": "Present jobs, draft cards and independent statement samples. A saved keep updates private editorial state.",
+    "entry": "extracts.py#save",
+    "rule": "Check the source digest and latest edit version before appending. Export only current keeps. Count all measured intervals including repeated saves and skips.",
+    "check": "Inspect the original wording, quotation and surrounding context. Compare evidence JSON with the grouped outline. The running application has no user authentication and belongs on a trusted network."
+  },
+  "wiki-research-publisher": {
+    "role": "Publication",
+    "summary": "Apply a validated plan to an isolated content checkout and produce a proposed change.",
+    "entry": "src/wiki_research_publisher/pipeline.py#run_publish",
+    "rule": "Review destination, duplicate references and the diff before publication. An accepted statement is only one input to page approval.",
+    "check": "Compare the base revision and proposed patch. Check the pull request receipt separately from a merged page and its deployment."
+  },
+  "cloudinary-uploader": {
+    "role": "Media",
+    "summary": "Resolve approved media inputs and public identifiers before uploading optional assets.",
+    "entry": "src/cloudinary_uploader/client.py#CloudinaryClient",
+    "rule": "Separate media delivery from article capture. Review the input list and public identifiers before sending any file. Keep account configuration outside version control.",
+    "check": "Use a test asset and confirm the returned delivery URL. Listing, uploading and deleting are different operations."
+  },
+  "local-inference-setup": {
+    "role": "Inference",
+    "summary": "Manage local inference profiles, health checks and model services used by the controller.",
+    "entry": "scripts/install-systemd.sh",
+    "rule": "Inspect installed overrides before profile changes. Record the expected model identity, prior service state and cold start deadline. Preserve the working rollback path.",
+    "check": "Verify the expected model after readiness. Distinguish a warm restart from an uncached read and measure device reads separately from wall time."
+  },
+  "research-skills": {
+    "role": "Automation",
+    "summary": "Distribute agent instructions that invoke the independently installed research tools.",
+    "entry": "scripts/install-links.sh",
+    "rule": "Inspect the link target and active tool versions before installation. A skill documents a workflow and cannot grant publication authority.",
+    "check": "Check that the resolved skill points into this checkout. Validate each executable separately before submitting a job."
+  },
+  "content": {
+    "role": "Publishing input",
+    "summary": "Store encyclopedia pages, references and topic organization independently from generated site files.",
+    "entry": ".github/workflows/trigger-sites.yml",
+    "rule": "A Markdown change on main dispatches a site rebuild. Keep operational guides and experiment material outside the article tree.",
+    "check": "Verify the page path, citation and destination branch. Check the downstream deployment before treating a merge as reader-visible."
+  },
+  "wikip.co": {
+    "role": "Distribution",
+    "summary": "Build the website from the content checkout and site templates. Artifact creation and delivery have separate receipts.",
+    "entry": "scripts/prepare-content",
+    "rule": "The preparation step selects which content reaches the generated site. Keep documentation and repository metadata outside the rendered article tree.",
+    "check": "Exercise the preparation boundary test and verify the rendered page against its intended content revision."
+  }
+}

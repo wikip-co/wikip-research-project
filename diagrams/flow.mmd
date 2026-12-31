@@ -1,0 +1,23 @@
+flowchart TB
+    n0(["Select article or URL"])
+    n1{"Source identifiable?"}
+    n2(["Record intake hold"])
+    n3["Verify full text or abstract"]
+    n4["Compose and review statements"]
+    n5{"Approved for publication?"}
+    n6(["Propose Markdown change"])
+    n7(["Keep private"])
+    n0 --> n1
+    n1 -->|No| n2
+    n1 -->|Yes| n3
+    n3 --> n4
+    n4 --> n5
+    n5 -->|Yes| n6
+    n5 -->|No| n7
+    classDef pass fill:#d5f6e6,stroke:#17835e,color:#104f42
+    classDef issue fill:#ffe7d8,stroke:#c95628,color:#81330a
+    classDef check fill:#e4efff,stroke:#476fba,color:#103568
+    class n1 check
+    class n5 check
+    class n2 issue
+    class n6 pass
