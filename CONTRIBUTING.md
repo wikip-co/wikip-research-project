@@ -60,3 +60,7 @@ Keep the integrated guides generated. A standalone site follows its own main bra
 ## Hand off active work
 
 Set the date, phase, owners, next actions, open questions and relevant records in workspace/active-work.json. A recorded state describes the last evaluation. Run scripts/context to observe current branches and scripts/doctor to observe local dependencies. Both accept --json. Only --github contacts GitHub and only --private reads the private queue counts. Keep these outputs local.
+
+## Exercise the private index
+
+With the locked pipeline checkout and a consistent private copy of the desk database, run `./scripts/exercise-index "$DESK_COPY"`. Referenced packet directories must remain accessible. The command creates a temporary mirror, interrupts an import, replays the input, races two saves against one version, restores a backup and checks the result. It writes no live decisions. Private trial ratings remain a separate database.

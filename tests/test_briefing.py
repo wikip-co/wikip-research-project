@@ -66,7 +66,18 @@ class Checks(unittest.TestCase):
             patch.object(briefing, "github", side_effect=AssertionError),
             patch.object(briefing, "workspace", return_value={}),
         ):
-            self.assertNotIn("github", briefing.context())
+            context = briefing.context()
+            self.assertNotIn("github", context)
+            self.assertEqual(
+                set(context["active_followups"]),
+                {row["record"] for row in context["work"]["work"]},
+            )
+            self.assertTrue(
+                all(
+                    briefing.read_records()[key]["status"] == "proposed"
+                    for key in context["proposed_experiments"]
+                )
+            )
 
     def test_invalid_dashboard_port(self):
         with (

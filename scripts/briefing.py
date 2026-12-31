@@ -324,7 +324,8 @@ def context(remote=False):
     names = [PROJECT, *lock]
     brief = {
         "work": plan,
-        "queued_experiments": [
+        "active_followups": {row["record"]: row["state"] for row in plan["work"]},
+        "proposed_experiments": [
             k for k, r in records.items() if r["status"] == "proposed"
         ],
         "recent_records": {

@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""Run offline rollback and competing-write checks on a disposable mirror."""
+
+import argparse
+import json
+import os
+import sqlite3
+import sys
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
+from pathlib import Path
+from threading import Barrier
+
+from registry import ROOT, require
+
+sys.path.insert(0, str(ROOT / "research-pipeline/evals"))
+import statement_index as index
+
+
+def exercise(source, directory):
+    bundles = index.read_desk(source)
+    require(len(bundles) >= 2, "Use a desk snapshot with at least two verified sources")
+    path = directory / "copy.db"
+    with (
+        closing(sqlite3.connect(path)) as db,
+        closing(sqlite3.connect(directory / "backup.db")) as backup,
+    ):
+        index.initialize(db)
+        db.execute(
+            "CREATE TEMP TRIGGER stop_import BEFORE INSERT ON sources WHEN (SELECT count(*) FROM sources)=1 BEGIN SELECT RAISE(ABORT,'stop import'); END"
+        )
+        try:
+            index.replay(db, bundles)
+        except sqlite3.IntegrityError as e:
+            require(str(e) == "stop import", "Unexpected failure")
+        else:
+            raise ValueError("Import did not stop")
+        require(
+            db.execute("SELECT count(*) FROM sources").fetchone()[0] == 0
+            and not index.records(db),
+            "Incomplete rollback",
+        )
+        db.execute("DROP TRIGGER stop_import")
+        index.replay(db, bundles)
+        initial = index.records(db)
+        require(initial, "No rows to exercise")
+        db.backup(backup)
+        barrier = Barrier(2)
+        first = initial[0]
+
+        def compete(choice):
+            with closing(sqlite3.connect(path)) as writer:
+                barrier.wait(timeout=5)
+                try:
+                    index.save(
+                        writer,
+                        first["card"],
+                        first["ordinal"],
+                        first["version"],
+                        first | {"choice": choice},
+                    )
+                except ValueError as e:
+                    require(str(e) == "Stale save", "Unexpected rejection")
+                    return False
+                return True
+
+        with ThreadPoolExecutor(2) as pool:
+            accepted = sum(pool.map(compete, ["skip", "keep"]))
+        require(accepted == 1 and index.records(db) != initial, "Concurrency failure")
+        backup.backup(db)
+        require(index.records(db) == initial, "Restore differed")
+        index.replay(db, bundles)
+        require(
+            index.records(db) == initial
+            and db.execute("PRAGMA integrity_check").fetchone()[0] == "ok",
+            "Replay after restore failed",
+        )
+        return {
+            "rolled_back_imports": 1,
+            "competing_saves": 2,
+            "accepted_saves": accepted,
+            "restored_rows": len(initial),
+            "integrity_checks_passed": 1,
+        }
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("copy", type=Path)
+    args = parser.parse_args()
+    os.umask(0o077)
+    with tempfile.TemporaryDirectory() as tmp:
+        print(json.dumps(exercise(args.copy, Path(tmp))))
