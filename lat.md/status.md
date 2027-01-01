@@ -50,4 +50,4 @@ Review these before interpreting a result.
 
 These records explain the current priorities.
 
-[[experiments/exp-0021|EXP-0021]] · [[experiments/exp-0020|EXP-0020]] · [[decisions/adr-0013|ADR-0013]] · [[decisions/adr-0012|ADR-0012]] · [[experiments/exp-0019|EXP-0019]] · [[experiments/exp-0012|EXP-0012]] · [[experiments/exp-0013|EXP-0013]] · [[experiments/exp-0014|EXP-0014]]
+[[decisions/adr-0014|ADR-0014]] · [[experiments/exp-0021|EXP-0021]] · [[experiments/exp-0020|EXP-0020]] · [[decisions/adr-0013|ADR-0013]] · [[decisions/adr-0012|ADR-0012]] · [[experiments/exp-0019|EXP-0019]] · [[experiments/exp-0012|EXP-0012]] · [[experiments/exp-0013|EXP-0013]] · [[experiments/exp-0014|EXP-0014]]

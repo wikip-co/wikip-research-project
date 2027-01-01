@@ -2,6 +2,7 @@
   "as_of": "2026-12-31",
   "phase": "Masked editorial comparisons",
   "recent": [
+    "ADR-0014",
     "EXP-0021",
     "EXP-0020",
     "ADR-0013",

@@ -6,6 +6,7 @@ import json
 import re
 import subprocess
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from portal import LAT, inspect_source, inspect_text, render
@@ -173,6 +174,36 @@ def collect(repo, name, rev, combined):
         "Review and refresh " + name + " manifest",
     )
     return transform(repo, name, rev, data, combined)
+
+
+def locked_guide(name):
+    """Read the locked tree, even when the active checkout has moved on."""
+    repo = ROOT / name
+    rev = lock[name]
+    if (repo / ".git").exists():
+        require(repo.resolve() == repo, name)
+        return collect(repo, name, rev, True)
+    # Fresh handbook clones and CI have no siblings. Fetch only the public
+    # commit in a disposable repository, without a checkout or execution.
+    with tempfile.TemporaryDirectory() as d:
+        git(d, "init", "--bare", "--quiet")
+        git(d, "fetch", "--quiet", "--no-tags", "--depth=1", GH + name + ".git", rev)
+        return collect(d, name, rev, True)
+
+
+def stage_sources(tmp, files):
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for result in pool.map(locked_guide, NAMES):
+            for key, blob in result.items():
+                if key.startswith("lat.md/"):
+                    require(
+                        files.get(key) == hashlib.sha256(blob).hexdigest(),
+                        f"Guide differs from locked component: {key}",
+                    )
+                else:
+                    require(key not in files, "Source path collision")
+                    write(tmp, {key: blob})
+                    files[key] = hashlib.sha256(blob).hexdigest()
 
 
 def write(folder, data):

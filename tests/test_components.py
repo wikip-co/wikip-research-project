@@ -3,6 +3,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import components
@@ -91,6 +92,24 @@ class Component(unittest.TestCase):
             self.assertEqual(graph["nodes"][0]["outDegree"], 1)
             self.assertIn("/test/@ui/code/launch/", graph["nodes"][1]["url"])
             self.assertEqual(json.loads((site / manifest["graph"]).read_text()), graph)
+
+    def test_locked_import_rejects_divergent_guide_and_keeps_code_separate(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            doc = "lat.md/components/tool.md"
+            script = "tool/main.py"
+            result = {doc: b"approved", script: b"pass"}
+            with (
+                patch.object(components, "NAMES", ["tool"]),
+                patch.object(components, "locked_guide", return_value=result),
+            ):
+                with self.assertRaisesRegex(ValueError, "Guide differs"):
+                    components.stage_sources(root, components.hashes({doc: b"stale"}))
+                inventory = components.hashes({doc: b"approved"})
+                components.stage_sources(root, inventory)
+                self.assertEqual(inventory, components.hashes(result))
+                self.assertEqual((root / script).read_bytes(), b"pass")
+                self.assertFalse((root / doc).exists())
 
     def test_no_content_site(self):
         self.assertNotIn("content", components.NAMES)

@@ -8,6 +8,10 @@ The engineering record for the thirteen independent repositories that take schol
 
 ![System architecture](lat.md/assets/architecture.png)
 
+## Read the implementation
+
+Open [the interactive graph](https://wikip-co.github.io/wikip-research-project/@ui/graph/) or follow a file or symbol in the [component directory](https://wikip-co.github.io/wikip-research-project/repositories/). Try [dashboard startup](https://wikip-co.github.io/wikip-research-project/@ui/code/research-dashboard/app.py/#lifespan). Select a linked comment to return to the guide. The directory keeps a GitHub link for the content repository.
+
 ## Local use
 
 Use Python 3.11 or later, Git and Node 24. Run from a fresh clone of this repository. The pinned Lat CLI supports local semantic and lexical search. No model service or Lat UI server is required. Leave hosted embedding credentials unset to use local indexing.
@@ -41,7 +45,7 @@ Bootstrap clones only missing repositories at detached locked commits. Existing 
 python3 -m http.server 8877 --bind 127.0.0.1 --directory .lat-build
 ```
 
-Open the project path `/wikip-research-project/` on the preview server. GitHub Actions verifies the public manifest, builds in a fresh directory and deploys only the generated project subtree. All public Markdown and images can be downloaded.
+Open the project path `/wikip-research-project/` on the preview server. GitHub Actions verifies the public manifest, builds in a fresh directory and deploys only the generated project subtree. Linked source files are public in full. When a component checkout is absent, validation and builds fetch its pinned commit into temporary storage. Run `./scripts/bootstrap` once to keep checkouts available for offline builds and local code navigation.
 
 ## Contribute
 

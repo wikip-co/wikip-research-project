@@ -1,0 +1,27 @@
+{
+  "id": "ADR-0014",
+  "date": "2026-12-31",
+  "title": "Read reviewed code inside the handbook",
+  "status": "accepted",
+  "decision": "Publish file and symbol views from reviewed Git blobs. Keep source paths distinct by repository and qualify documentation backlinks in the integrated edition. Retain Git links for provenance.\n\nUse labeled icons in architecture, command and module diagrams. Preserve checked statecharts as generated from their models.",
+  "tradeoff": "A link to a function exposes its entire file. Source edits require renewed manifest review. Readers can inspect implementations in place. Static graphs need an additional check for shell and plain text references.",
+  "revisit": "Recheck source routes, graph edges and exports when updating Lat. Retire the shell graph adapter when upstream includes those nodes. Reassess the selection if public scope or licensing changes.",
+  "experiments": [
+    "EXP-0019"
+  ],
+  "components": [
+    "cloudinary-uploader",
+    "content",
+    "local-inference-setup",
+    "markdown-wiki-tools",
+    "research-dashboard",
+    "research-pipeline",
+    "research-skills",
+    "scholar-alerts",
+    "scholar-scraper",
+    "source-archiver",
+    "study-type-classifier",
+    "wiki-research-publisher",
+    "wikip.co"
+  ]
+}

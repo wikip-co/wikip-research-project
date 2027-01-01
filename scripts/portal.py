@@ -73,15 +73,27 @@ def check_workspace():
             inspect_text((ROOT / key).read_text(), key)
 
 
+HANDBOOK_SOURCES = ("scripts/registry.py", "scripts/aggregate.py")
+
+
 def inventory():
     files = {}
-    for key in tracked():
+    for key in [*tracked(), *HANDBOOK_SOURCES]:
         p = ROOT / key
         require(
-            re.fullmatch(r"lat\.md/(?:[a-z0-9_-]+/)?[a-z0-9_-]+\.(md|png)", key), key
+            key in HANDBOOK_SOURCES
+            or re.fullmatch(r"lat\.md/(?:[a-z0-9_-]+/)?[a-z0-9_-]+\.(md|png)", key),
+            key,
         )
         require(p.is_file() and p.resolve() == p, f"Invalid file or symlink {key}")
-        if p.suffix == ".md":
+        if key in HANDBOOK_SOURCES:
+            require(
+                subprocess.check_output(["git", "show", ":" + key], cwd=ROOT)
+                == p.read_bytes(),
+                "Stage reviewed " + key,
+            )
+            inspect_source(p.read_text(), key)
+        elif p.suffix == ".md":
             inspect_text(p.read_text(), key)
         else:
             require(p.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"), key)
@@ -105,6 +117,9 @@ def stage(tmp):
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / key, dst)
         require(hashlib.sha256(dst.read_bytes()).hexdigest() == sha, key)
+    from components import stage_sources
+
+    stage_sources(tmp, files)
     return files
 
 

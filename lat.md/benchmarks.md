@@ -21,6 +21,8 @@ The [[experiments/exp-0001|54-alert trial]] and [[experiments/exp-0015|100-alert
 
 Flattened publisher headings caused portions of full papers to be read as abstracts. Rechecking the same 39 papers recovered material in introductions and discussions.
 
+Inspect [[scripts/aggregate.py#summarize|the counting rules]] before comparing a new batch. The checker reads private files locally. The handbook carries only the implementation and reviewed aggregate results.
+
 ![Papers with eligible text by section before and after parsing changes](assets/coverage.png)
 
 The [[experiments/exp-0006|parser scan]] counts eligible passages. The [[experiments/exp-0010|nine-case replay]] measures actual suggestions. It took 852 seconds versus 459 and produced 542 suggestions versus 295. Initial highlights fell from 231 to 203.

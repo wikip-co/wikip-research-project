@@ -60,6 +60,8 @@ class Handbook(unittest.TestCase):
                 patch.object(portal, "ROOT", source),
                 patch.object(portal, "MANIFEST", manifest),
                 patch.object(portal, "generate"),
+                patch.object(portal, "HANDBOOK_SOURCES", ()),
+                patch("components.stage_sources"),
                 patch.object(portal, "tracked", return_value=["lat.md/doc.md"]),
             ):
                 portal.stage(folder / "site")

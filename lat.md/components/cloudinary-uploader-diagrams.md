@@ -1,6 +1,6 @@
 # cloudinary-uploader diagrams
 
-Follow [[cloudinary-uploader-operation|the operating guide]] alongside these views. The [editable gallery](https://github.com/wikip-co/cloudinary-uploader/tree/d265091feee8fada29f18bd9ce86701ce9647158/docs/diagrams) includes the source models and verification notes.
+Follow [[cloudinary-uploader-operation|the operating guide]] alongside these views. The [editable gallery](https://github.com/wikip-co/cloudinary-uploader/tree/22ea26ee7e81eb04f85f59c826f8acd1dcc1682a/docs/diagrams) includes the source models and verification notes.
 
 ## Architecture
 
@@ -38,4 +38,4 @@ Inspect the modeled transitions alongside the bounded verification report.
 
 ![cloudinary-uploader Checked statechart](../assets/cloudinary-uploader-statechart.png)
 
-[Source at d265091fee](https://github.com/wikip-co/cloudinary-uploader/blob/d265091feee8fada29f18bd9ce86701ce9647158/lat.md/diagrams.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+[Source at 22ea26ee7e](https://github.com/wikip-co/cloudinary-uploader/blob/22ea26ee7e81eb04f85f59c826f8acd1dcc1682a/lat.md/diagrams.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)

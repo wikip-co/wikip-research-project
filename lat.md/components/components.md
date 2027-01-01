@@ -90,6 +90,7 @@ Distribute agent instructions that invoke the independently installed research t
 - [[research-skills|Overview]] — Responsibilities and source entry point.
 - [[research-skills-operation|Operation]] — Handoffs and troubleshooting.
 - [[research-skills-diagrams|Diagrams]] — Architecture, commands and states.
+- [[research-skills-playbook|Playbook]] — Follow the tool sequence.
 
 ## wikip.co
 

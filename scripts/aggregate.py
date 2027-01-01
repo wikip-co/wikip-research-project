@@ -47,6 +47,7 @@ def checked_items(folder, source, score, digest):
     return items
 
 
+# @lat: [[lat.md/benchmarks#Section recovery]]
 def summarize(root, digest):
     raw = (root / "blind.json").read_bytes()
     sources = json.loads(raw)

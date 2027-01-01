@@ -147,6 +147,7 @@ def links(keys):
     return " · ".join(f"[[{ref(k)}|{k}]]" for k in keys)
 
 
+# @lat: [[lat.md/lat#Find your way]]
 def pages():
     records = read_records()
     out = {}
@@ -263,12 +264,17 @@ def pages():
         url = GH + name + "/tree/" + lock[name] + "/"
         gallery = ".github" if name == "content" else "docs"
         entry = r["entry"].split("#")[0]
+        implementation = (
+            f"[[{name}/{r['entry']}|{r['role']} entry]]"
+            if name != "content"
+            else f"[{r['role']} entry]({GH}{name}/blob/{lock[name]}/{entry})"
+        )
         directory += [
             f"## {name}",
             r["summary"],
             r["rule"],
             r["check"],
-            f"[{r['role']} entry]({GH}{name}/blob/{lock[name]}/{entry}) · [Diagrams]({url}{gallery}/diagrams) · [Latest source]({GH}{name})",
+            f"{implementation} · [Diagrams]({url}{gallery}/diagrams) · [Latest source]({GH}{name})",
         ]
         if name != "content":
             slug = name.replace(".", "-")
@@ -282,6 +288,10 @@ def pages():
                 f"- [[{slug}-operation|Operation]] — Handoffs and troubleshooting.",
                 f"- [[{slug}-diagrams|Diagrams]] — Architecture, commands and states.",
             ]
+            if name == "research-skills":
+                group.append(
+                    "- [[research-skills-playbook|Playbook]] — Follow the tool sequence."
+                )
             if name == "research-pipeline":
                 group.append(
                     "- [[research-pipeline-statements|Statements]] — Extraction and ranking."

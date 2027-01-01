@@ -49,11 +49,15 @@ Run `scripts/render-diagrams`. It writes fresh copies to a unique ignored direct
 
 Each component owns its Lat documents, diagrams and `docs/public-files.json`. Keep the publication workflow pinned to the reviewed reusable workflow. The workflow checks out a specific builder revision and deploys only the validated static subtree on main. No local backend is part of Pages.
 
-1. Stage the changed guide or diagram in its own repository. Run Lat check in that checkout. Inspect all text, images and code links before approving the file list.
-2. From the parent run `python3 scripts/components.py manifest "$COMPONENT"`. This reads the staged Git tree. Inspect and stage the new manifest in the component. Commit the reviewed changes there.
+A link such as `[[app.py#lifespan]]` includes the entire file. To add a backlink, place `# @lat: [[lat.md/operation#Start a private review desk]]` directly above the Python definition. Use the exact heading. The integrated build qualifies the path and the backlink with the repository name. Shell and plain text links open inline through a small graph adapter for Lat 0.13. The reviewed skill Markdown becomes a handbook document.
+
+1. Stage the changed guide, diagram or linked source in its own repository. Run Lat check in that checkout. Inspect all text, images and code links before approving the file list.
+2. From the parent run `python3 scripts/components.py manifest "$COMPONENT"`. This reads the staged Git tree. Read the complete changed files before staging the new manifest in the component. Repeat for source edits even if the guide did not change. Commit the reviewed changes there.
 3. Run `python3 scripts/components.py build "$COMPONENT"` at the committed component revision. Inspect the standalone preview in .lat-build. Push the approved commit and verify the Pages deployment.
 4. Confirm all component trees are clean. Review `scripts/snapshot` and update workspace/revisions.lock.json deliberately. Run `python3 scripts/components.py assemble` and `python3 scripts/components.py verify` to import the locked guide copies and compare their bytes. Inspect removals explicitly if files were retired.
 5. Regenerate the directory and work pages with `python3 scripts/registry.py --write`. Follow the public manifest steps above. Compare the live version links with the recorded revisions.
+
+The handbook publishes its own registry and batch checker from the staged versions in `scripts/`. Stage changes to those files before refreshing the parent manifest. Run `scripts/validate --build` to validate and render in a single temporary workspace. A clean checkout fetches missing public components by commit. Existing clones must contain the locked objects.
 
 Keep the integrated guides generated. A standalone site follows its own main branch. The handbook remains at its recorded combination until the next reviewed import. The content repository has no Lat publishing workflow.
 
