@@ -86,8 +86,23 @@ class Component(unittest.TestCase):
                 json.dumps(["launch", "", "lat.md/components/test#Run", 5, 0]): {}
             }
             manifest = {"graph": "@ui/data/graph.json", "sources": routes}
+            tag = '<script id="lat-static-bootstrap" type="application/json">'
+            page = site / "index.html"
+            initial = {
+                "manifest": manifest,
+                "responses": {"/@ui/api/graph": graph, "example": "</script>"},
+            }
+            page.write_text(
+                tag + json.dumps(initial).replace("<", r"\u003c") + "</script>"
+            )
             for _ in range(2):
                 portal.complete_graph(site, manifest, graph)
+            html = page.read_text()
+            self.assertEqual(html.count("</script>"), 1)
+            updated = json.loads(html.removeprefix(tag).removesuffix("</script>"))
+            self.assertEqual(updated["manifest"], manifest)
+            self.assertEqual(updated["responses"]["/@ui/api/graph"], graph)
+            self.assertEqual(updated["responses"]["example"], "</script>")
             self.assertEqual(len(graph["edges"]), 1)
             self.assertEqual(graph["nodes"][0]["outDegree"], 1)
             self.assertIn("/test/@ui/code/launch/", graph["nodes"][1]["url"])

@@ -177,6 +177,24 @@ def complete_graph(site, manifest, graph):
         old.rename(old.with_name(name))
         manifest["graph"] = str(Path(manifest["graph"]).with_name(name))
         (site / "@ui/data/manifest.json").write_text(json.dumps(manifest))
+        sync_bootstrap(site, manifest, graph)
+
+
+def sync_bootstrap(site, manifest, graph):
+    """Keep initial HTML and later graph navigation on the same Lat data."""
+    tag = '<script id="lat-static-bootstrap" type="application/json">'
+    for page in site.rglob("*.html"):
+        before, marker, rest = page.read_text().partition(tag)
+        if not marker:
+            continue
+        body, end, after = rest.partition("</script>")
+        require(end, "Invalid Lat bootstrap")
+        initial = json.loads(body)
+        initial["manifest"] = manifest
+        if "/@ui/api/graph" in initial["responses"]:
+            initial["responses"]["/@ui/api/graph"] = graph
+        payload = json.dumps(initial, separators=(",", ":")).replace("<", r"\u003c")
+        page.write_text(before + marker + payload + end + after)
 
 
 def verify_sources(site, files):
@@ -202,6 +220,30 @@ def verify_sources(site, files):
     manifest = json.loads((data / "manifest.json").read_text())
     graph = json.loads((site / manifest["graph"]).read_text())
     complete_graph(site, manifest, graph)
+    graph_page = site / "@ui/graph/index.html"
+    page = graph_page.read_text()
+    body = page.split('id="lat-static-bootstrap" type="application/json">', 1)[1].split(
+        "</script>", 1
+    )[0]
+    initial = json.loads(body)
+    require(
+        initial["manifest"] == manifest
+        and initial["responses"]["/@ui/api/graph"] == graph,
+        "Lat HTML and graph export disagree",
+    )
+    # Lat replaces a direct graph URL with "/" when no target is supplied.
+    # Give it the Pages base path so refresh stays within this repository.
+    default_target = """<script>
+    {
+      const url = new URL(location.href);
+      if (!url.searchParams.get("target")) {
+        url.searchParams.set("target", new URL("../../", url).pathname);
+        history.replaceState(history.state, "", url);
+      }
+    }
+    </script>"""
+    require("</head>" in page, "Missing graph shell")
+    graph_page.write_text(page.replace("</head>", default_target + "\n  </head>", 1))
     nodes = [n for n in graph["nodes"] if n["kind"] == "source"]
     require(
         {n["sourcePath"] for n in nodes} == set(expected), "Incorrect graph sources"
