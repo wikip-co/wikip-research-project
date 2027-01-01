@@ -1,70 +1,63 @@
 {
   "as_of": "2027-01-01",
-  "phase": "Independent reading lists · human review pending",
+  "phase": "Editorial comparison complete · optional recovery and cross-paper preview under evaluation",
   "recent": [
+    "ADR-0017",
+    "EXP-0029",
+    "EXP-0030",
+    "EXP-0031",
+    "EXP-0032",
     "EXP-0028",
     "ADR-0016",
     "EXP-0027",
     "ADR-0015",
-    "EXP-0024",
-    "EXP-0025",
-    "EXP-0026",
-    "EXP-0022",
-    "EXP-0023",
-    "EXP-0021"
+    "EXP-0024"
   ],
   "work": [
     {
-      "record": "ADR-0016",
-      "owners": [
-        "research-pipeline",
-        "research-dashboard"
-      ],
-      "state": "editor-selected parent headings available",
-      "next": "Inspect nested Markdown outlines and verify suggested destinations against the evidence."
-    },
-    {
-      "record": "EXP-0028",
-      "owners": [
-        "research-pipeline"
-      ],
-      "state": "separate empty-case audit complete",
-      "next": "Check the missed leads for standalone context and fidelity. Test subject exclusions on independent articles before integrating retries."
-    },
-    {
-      "record": "EXP-0027",
+      "record": "ADR-0017",
       "owners": [
         "research-dashboard",
         "research-pipeline"
       ],
-      "state": "independent lists measured",
-      "next": "Review the new masked sample once per paper. Compare unchanged keeps, additional findings, scope errors and effort. Track article approvals separately."
+      "state": "private article preview available",
+      "next": "Inspect a multi-paper outline. Verify proposed destinations and headings, especially constituents and mixtures."
     },
     {
-      "record": "EXP-0024",
-      "owners": [
-        "research-pipeline"
-      ],
-      "state": "structured abstract recovery available on request",
-      "next": "Check recovered boundaries and statement fidelity on different archives before enabling recovery by default."
-    },
-    {
-      "record": "EXP-0025",
+      "record": "EXP-0029",
       "owners": [
         "research-dashboard",
         "research-pipeline"
       ],
-      "state": "cleanup replayed on historical edits",
-      "next": "Collect independent wording judgments and check that qualifiers and group labels survive."
+      "state": "independent editorial comparison complete",
+      "next": "Keep the original ratings frozen. Measure approval effort separately from wording preference."
     },
     {
-      "record": "EXP-0026",
+      "record": "EXP-0031",
       "owners": [
         "research-dashboard",
         "research-pipeline"
       ],
-      "state": "heading suggestions available for review",
-      "next": "Judge overlapping headings for additional multi-paper subjects. Retain every evidence record."
+      "state": "filtered second look reproduced",
+      "next": "Inspect the 18 additions in context, including the four newly represented papers. Check against new subjects before changing defaults."
+    },
+    {
+      "record": "EXP-0030",
+      "owners": [
+        "research-dashboard",
+        "research-pipeline"
+      ],
+      "state": "matched budget replay complete",
+      "next": "Compare current, Clef and balanced at three places on unseen articles. Include overall findings and omitted qualifications in the rubric."
+    },
+    {
+      "record": "EXP-0032",
+      "owners": [
+        "research-dashboard",
+        "research-pipeline"
+      ],
+      "state": "observed overlap measured",
+      "next": "Collect independent judgments on unseen suggestions. Review abbreviation expansions and group labels."
     },
     {
       "record": "EXP-0021",
@@ -87,7 +80,7 @@
   "issues": [
     "Exact source matches do not establish paraphrase fidelity.",
     "Some abbreviated names still require context checks.",
-    "Abstract coverage and ranking proxies depend on the parser. Human effort for combined and expanded lists is unknown.",
+    "Balanced lists can miss closing passages at four slots. Human effort and fidelity for this option remain unmeasured.",
     "The independent pool used no explicit limitation labels. Check whether qualifications survive and improve extraction of distinct negative findings."
   ],
   "entry_points": [

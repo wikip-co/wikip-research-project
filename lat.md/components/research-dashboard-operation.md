@@ -48,4 +48,18 @@ For example, place a laboratory observation under Nerve damage → Oxygen depriv
 
 Use Keep to include a statement in the private Markdown outline and evidence JSON. [[research-dashboard/extracts.py#markdown]] renders shared headings once per branch. [[research-dashboard/extracts.py#save]] records a new version. An older client omitting the path preserves it. Neither action edits a public article.
 
-[Source at 0872ac08f9](https://github.com/wikip-co/research-dashboard/blob/0872ac08f98f765497f953c2fc44afccf87b9f92/lat.md/operation.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+## Reviewing across papers
+
+Open Review → Results for the completed independent comparison. [[research-dashboard/trials.py#summary]] shows unchanged keeps, edits, skips and active time only after all screens are saved.
+
+Divide unchanged keeps by active hours to compare inspection effort. Different papers and long screens can dominate small groups.
+
+For new section batches, Balanced reserves places for findings, qualifications and background. It requests Clef and defaults to four highlights. The extra abstract pass includes structured matching and can add up to three source sentences. Both options start off. Inspect recovered suggestions, possible null results and limitations using the filters. Check uncovered passages even if no suggestion mentions them.
+
+In Subject, headings and attribution, reuse earlier parent paths for the same subject across papers. [[research-dashboard/placement.py#resolve]] offers possible related pages. Selecting a destination override preserves the exact substance. Only a saved selection changes placement. Clear it for automatic matching. A missing saved page needs another decision.
+
+Open Review → Article preview. [[research-dashboard/composition.py#preview]] verifies a read-only snapshot of the desk. [[research-dashboard/static/composition.js#articlePreview]] groups the latest keeps by destination, or by subject if unmatched. Compare current Markdown with proposed additions. Inspect repeated wording and possible differences under a shared heading. Follow Review statement to check a source or revise its placement.
+
+The preview retains a separate source number for each DOI within a group. Abstract-only evidence and cited background need appropriate qualification. A comparison rating never enters the preview. No public page or alert changes here.
+
+[Source at 32a96b441d](https://github.com/wikip-co/research-dashboard/blob/32a96b441de62fa2f87b7f945d8ea21cb7fd1569/lat.md/operation.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)

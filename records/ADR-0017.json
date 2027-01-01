@@ -1,0 +1,19 @@
+{
+  "id": "ADR-0017",
+  "date": "2027-01-01",
+  "title": "Preview kept evidence across papers and keep comparison decisions separate",
+  "status": "accepted",
+  "decision": "Group verified latest keeps by proposed destination and heading path. Leave unmatched subjects separate. A manual page choice must be in the current catalog. Preserve the exact substance and attribution on every entry.\n\nKeep masked comparison votes separate from private keeps and article approvals. Show method summaries after the final screen. Offer balanced highlights and a bounded extra abstract pass as independent options. Keep the original defaults.",
+  "tradeoff": "Related names can suggest incorrect equivalence. A constituent, extract and mixture may need separate pages. Display possible matches for review. Preserve source numbers and every quotation when several papers use similar wording.",
+  "revisit": "Compare three-place lists on fresh papers with human correction and source-checking time. Review recovered sentences and unmatched destinations. Require an explicit editorial decision for any article change.",
+  "experiments": [
+    "EXP-0029",
+    "EXP-0030",
+    "EXP-0031",
+    "EXP-0032"
+  ],
+  "components": [
+    "research-pipeline",
+    "research-dashboard"
+  ]
+}

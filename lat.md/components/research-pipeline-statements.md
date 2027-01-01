@@ -29,6 +29,7 @@ For example, run `python3 evals/intake.py "$SNAPSHOT" "$NEW_RUN" --sections --ra
 | clef | Descending local score for the source quotation |
 | hybrid | Clef list followed by additional position selections |
 | coverage | Alternate sections, starting with the highest priority passage in each |
+| balanced | Reserve places for findings, qualifications and background within one budget |
 
 Use `--limit` for one to 25 places per ranking. Position and Clef default to three each. Hybrid can show twice the chosen limit. Coverage uses a budget based on section count and pool size, with a ceiling of 25. A short paper may have fewer eligible suggestions. If a decision request fails, the interactive shortlist falls back to position for the whole paper and records the change. Offline comparison stops on missing scores.
 
@@ -60,4 +61,22 @@ Use `python3 evals/audit_empty.py "$RUN" "$NEW_AUDIT"` after the first pass with
 
 The diagnostic uses a separate instruction and up to three proposals per abstract. Inspect each proposal for subject relevance, fidelity, missing scope and counterevidence. Retain empty results in the original denominator. Do not add diagnostic entries to the masked sample or the live desk.
 
-[Source at a52112386b](https://github.com/wikip-co/research-pipeline/blob/a52112386b25ba66e04092c6df50c2bb0b688241/lat.md/statements.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+## A bounded second look
+
+Use `--second-look` on a new private section batch. It includes structured abstract matching. [[research-pipeline/evals/reading_checks.py#targets]] finds unrepresented closing or qualifying passages and other gaps when fewer than three distinct ranges are represented.
+
+[[research-pipeline/evals/reading_checks.py#recover]] asks Qwen once per eligible abstract for up to three sentence IDs with subject, topic and attribution. The source supplies the wording. The usual wording pass can still expand paper-defined abbreviations. Review the exact quotation, including any missing comparator and population context.
+
+The retry requires a shared catalog term in the title, proposed subject and source sentence. [[research-pipeline/evals/reading_checks.py#eligible]] screens some aims, methods and advice. This can miss new substances. Earlier candidates survive unavailable inference. Retry counts accompany the packet. The original single-sentence fallback still applies to an empty abstract result.
+
+## Matched reading budgets
+
+Try `--ranking balanced --limit 3 --clef required` in section intake. [[research-pipeline/evals/shortlists.py#balanced]] prioritizes a thesis, a finding, a qualification and background within one budget. It defaults to four.
+
+Pattern matches are cues for inspection. All candidates remain accessible. Keep the original comparison arms frozen.
+
+The optional cleanup pass removes a trailing citation marker only when it occurs in the source markers. It can omit a trailing parenthesized p value when significance is stated. Check the earlier wording for lost detail.
+
+Use `python3 evals/audit_reading.py "$RUN" "$NEW_DIRECTORY"` with the frozen input, score log and ranking receipts. [[research-pipeline/evals/audit_reading.py#run]] compares three and four places per paper without model calls. Hybrid retains two separate three-place lists. The optional `--second-look` audit uses local Qwen and a page catalog. It stores additions separately and excludes them from the ranking comparison.
+
+[Source at 15891081a2](https://github.com/wikip-co/research-pipeline/blob/15891081a2ef3c75cc2454556f5af892a0bb9c74/lat.md/statements.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
