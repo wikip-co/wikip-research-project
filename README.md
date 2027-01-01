@@ -1,6 +1,6 @@
 # Wikip research project
 
-[New session handoff](HANDOFF.md) · [Status](STATUS.md) · [Next steps](ROADMAP.md) · [Integrated component guides](https://wikip-co.github.io/wikip-research-project/components/components/)
+[New session handoff](HANDOFF.md) · [Audit and implementation briefs](lat.md/sessions.md) · [Status](STATUS.md) · [Next steps](ROADMAP.md) · [Integrated component guides](https://wikip-co.github.io/wikip-research-project/components/components/)
 
 [Handbook](https://wikip-co.github.io/wikip-research-project/) · [System maps](https://wikip-co.github.io/wikip-research-project/architecture/) · [Decision register](https://wikip-co.github.io/wikip-research-project/decisions/decisions/) · [Experiment ledger](https://wikip-co.github.io/wikip-research-project/experiments/experiments/) · [Benchmarks](https://wikip-co.github.io/wikip-research-project/benchmarks/)
 

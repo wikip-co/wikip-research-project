@@ -34,3 +34,4 @@ Frozen first passes, paired diagnostics and proposed protocols have different de
 - [[exp-0030|EXP-0030 · Balanced highlights at matched reading budgets]] — Completed
 - [[exp-0031|EXP-0031 · Testing a single extra pass over missed abstract passages]] — Completed
 - [[exp-0032|EXP-0032 · How much of the alternative reading list has an actual rating]] — Completed
+- [[exp-0033|EXP-0033 · Three-place ranking on previously unseen articles]] — Proposed

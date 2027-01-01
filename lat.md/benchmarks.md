@@ -66,3 +66,21 @@ One editor completed [[experiments/exp-0022|31 wording screens]] and [[experimen
 | Position and verbatim wording | 2 | 16 | 5 | 1 | 143.5 | 11 |
 
 The position rows isolate wording on the same ordered selections. One long review can dominate an hourly rate. The median gives each screen equal weight. A keep means the reviewer would leave the wording unchanged. Independent checks of factual accuracy and omissions are still needed.
+
+## Independent editorial comparison
+
+The [[experiments/exp-0027|100-paper intake]] yielded 84 verified sources and 2,381 suggestions. One editor completed [[experiments/exp-0029|20 independent screens]] across five methods. Each method received two abstracts and two full texts.
+
+| Method | Unchanged | Edited | Skipped | Active seconds |
+| --- | ---: | ---: | ---: | ---: |
+| Current | 11 | 1 | 0 | 219.04 |
+| Clef | 10 | 1 | 0 | 122.01 |
+| Position | 10 | 1 | 1 | 301.20 |
+| Hybrid | 13 | 3 | 1 | 275.18 |
+| Coverage | 13 | 4 | 3 | 751.26 |
+
+The reviewer kept 57 of 72 unchanged in 1,668.68 active seconds. Different papers and one long screen limit comparisons. These decisions measure wording preference. They do not authorize an article edit.
+
+The [[experiments/exp-0030|matched replay]] measured selection on frozen inputs. In the [[experiments/exp-0032|rating overlap analysis]], 25 of 57 Balanced selections at three places had never been rated. The [[experiments/exp-0031|abstract recovery audit]] repeated 18 additions across 12 papers. These are separate diagnostics.
+
+See [[experiments/exp-0033|the proposed independent trial]] and the [[roadmap|development priorities]] before preparing another comparison.

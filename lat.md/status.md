@@ -1,6 +1,6 @@
 # Current engineering work
 
-Editorial comparison complete · optional recovery and cross-paper preview under evaluation · 2027-01-01
+Audit the integrated workflow, then implement the five production priorities · 2027-01-01
 
 ## Next actions
 
@@ -8,43 +8,43 @@ These priorities reflect recorded evidence. Check the live desk before assuming 
 
 ### Preview kept evidence across papers and keep comparison decisions separate
 
-[[decisions/adr-0017|ADR-0017]] · private article preview available.
+[[decisions/adr-0017|ADR-0017]] · 1 · Private preview available.
 
-Inspect a multi-paper outline. Verify proposed destinations and headings, especially constituents and mixtures.
+Build reversible multi-paper composition, citation reuse, an exact page diff and approval tied to evidence and base revision. Test a single proposed change in isolation.
 
-Owners include research-dashboard, research-pipeline.
-
-### One editor reviewed twenty independent reading lists
-
-[[experiments/exp-0029|EXP-0029]] · independent editorial comparison complete.
-
-Keep the original ratings frozen. Measure approval effort separately from wording preference.
-
-Owners include research-dashboard, research-pipeline.
-
-### Testing a single extra pass over missed abstract passages
-
-[[experiments/exp-0031|EXP-0031]] · filtered second look reproduced.
-
-Inspect the 18 additions in context, including the four newly represented papers. Check against new subjects before changing defaults.
-
-Owners include research-dashboard, research-pipeline.
-
-### Balanced highlights at matched reading budgets
-
-[[experiments/exp-0030|EXP-0030]] · matched budget replay complete.
-
-Compare current, Clef and balanced at three places on unseen articles. Include overall findings and omitted qualifications in the rubric.
-
-Owners include research-dashboard, research-pipeline.
+Owners include research-dashboard, research-pipeline, markdown-wiki-tools, wiki-research-publisher.
 
 ### How much of the alternative reading list has an actual rating
 
-[[experiments/exp-0032|EXP-0032]] · observed overlap measured.
+[[experiments/exp-0032|EXP-0032]] · 2 · Contextual corrections still need review.
 
-Collect independent judgments on unseen suggestions. Review abbreviation expansions and group labels.
+Build a source-backed glossary for abbreviations, experimental groups, populations and comparators. Check the 18 recovered suggestions separately, including the four previously empty cases.
 
-Owners include research-dashboard, research-pipeline.
+Owners include research-pipeline, research-dashboard.
+
+### Three-place ranking on previously unseen articles
+
+[[experiments/exp-0033|EXP-0033]] · 3 · New comparison proposed.
+
+Prepare 60 unseen papers for current, Clef and Balanced at three places. Keep the five-method replication frozen. Collect independent human decisions before choosing defaults.
+
+Owners include research-pipeline, research-dashboard.
+
+### Separate the page subject from its heading path
+
+[[decisions/adr-0016|ADR-0016]] · 4 · Page overrides and hierarchical headings available.
+
+Test confirmed aliases and relationships, ambiguous mixtures and stale choices. Compare catalog-only placement with optional biomedical embeddings.
+
+Owners include markdown-wiki-tools, research-dashboard, research-pipeline.
+
+### Editorial effort
+
+[[decisions/adr-0010|ADR-0010]] · 5 · Statement effort measured.
+
+Measure approved contributions per active hour across the whole workflow. Reconcile delivery separately. Start with simulated receipts and failures.
+
+Owners include research-dashboard, research-pipeline, wiki-research-publisher, content, wikip.co.
 
 ### Statement index recovery
 
@@ -75,4 +75,4 @@ Review these before interpreting a result.
 
 These records explain the current priorities.
 
-[[decisions/adr-0017|ADR-0017]] · [[experiments/exp-0029|EXP-0029]] · [[experiments/exp-0030|EXP-0030]] · [[experiments/exp-0031|EXP-0031]] · [[experiments/exp-0032|EXP-0032]] · [[experiments/exp-0028|EXP-0028]] · [[decisions/adr-0016|ADR-0016]] · [[experiments/exp-0027|EXP-0027]] · [[decisions/adr-0015|ADR-0015]] · [[experiments/exp-0024|EXP-0024]]
+[[experiments/exp-0033|EXP-0033]] · [[decisions/adr-0017|ADR-0017]] · [[experiments/exp-0029|EXP-0029]] · [[experiments/exp-0030|EXP-0030]] · [[experiments/exp-0031|EXP-0031]] · [[experiments/exp-0032|EXP-0032]] · [[experiments/exp-0028|EXP-0028]] · [[decisions/adr-0016|ADR-0016]] · [[experiments/exp-0027|EXP-0027]] · [[decisions/adr-0015|ADR-0015]] · [[experiments/exp-0024|EXP-0024]]

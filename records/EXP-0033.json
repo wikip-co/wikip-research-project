@@ -1,0 +1,14 @@
+{
+  "id": "EXP-0033",
+  "date": "2027-01-01",
+  "title": "Three-place ranking on previously unseen articles",
+  "status": "proposed",
+  "question": "Which ranking yields more useful reviewed statements per active editorial hour while preserving source fidelity and meaningful coverage?",
+  "method": "Target 60 distinct eligible papers with one masked exposure each. Plan 20 papers per method, aiming for ten full texts and ten abstract-only papers per method. Balance study types within coverage where feasible.\n\nFreeze the source list, prior-exposure exclusions, seed, assignment procedure, revisions, extraction settings, timing rules and rubric before rating. Exclude prior comparison, calibration, audit and tuning papers by normalized DOI, URL and title. Record all screened papers and reasons for ineligibility. Keep failures and empty lists visible. Do not replace difficult cases after seeing method output.\n\nUse identical candidate generation and wording rules. Limit each method to three suggestions. Use a separate schedule, method key and results store. Preserve the original five-arm replication. Validate every source range and hide assignments until all screens are complete.\n\nPrimary measure is unchanged keeps plus corrections explicitly judged usable, divided by total active review hours per method. Include time spent skipping, checking sources and editing. Report unchanged keeps separately, along with editing time, missed findings, incorrect implications, article mix and uncertainty at paper level. Distinguish statement utility from article approval.",
+  "models": "Current highlights, Clef-2 quotation relevance and Balanced ranking. Record actual extraction model, ranking settings and score receipts at execution.",
+  "input_sha256": null,
+  "revisions": {},
+  "results": {},
+  "interpretation": "Keep current defaults until an independent review supports a useful effort improvement without material loss of accuracy or coverage. Define the decision thresholds before inspecting outcomes. Report inconclusive results openly.",
+  "limitations": "Stop and investigate duplicate exposures, altered receipts, invalid ranges, unmasked assignments or crossed result stores. Report shortfalls and missing human ratings. A small sample cannot establish broad superiority."
+}

@@ -19,7 +19,8 @@ Start with the workflow, trace a result back to its experiment or inspect a comp
 - [[models|Inference and retrieval]] — Tune selection, latency and evidence retrieval separately.
 - [[operations|Operating guide]] — Set up a workspace and diagnose a failed handoff.
 - [[history|Project history]] — What earlier systems taught us and what they no longer describe.
-- [[roadmap|Next experiments]] — What evidence would change the design.
+- [[sessions|Agent sessions]] — Audit the entire project and hand verified findings to the implementation session.
+- [[roadmap|Five development priorities]] — Review the order, evidence and completion checks.
 
 ## Trace an implementation
 
@@ -29,6 +30,6 @@ For example, follow [[research-dashboard/app.py#lifespan|dashboard startup]], [[
 
 ## Where to start
 
-The 65-paper independent sample produced 1,074 suggestions. Every stored quotation matched its recorded source range. The accuracy of each paraphrase and the time required to edit fresh output remain open questions.
+The [[experiments/exp-0029|completed editorial comparison]] covered 20 papers and 72 statements. The reviewer kept 57 unchanged, edited ten and skipped five. The [[experiments/exp-0033|proposed next comparison]] requires fresh papers and separate ratings.
 
-See [[experiments/exp-0011|the frozen follow-up]] before interpreting the later [[experiments/exp-0018|diagnostic replays]]. The [project repository](https://github.com/wikip-co/wikip-research-project) owns the public handbook. The running review desk and private evidence stay separate.
+Start with the [[sessions|session briefs]] and [[roadmap|roadmap]]. The [project repository](https://github.com/wikip-co/wikip-research-project) owns the public handbook. The running review desk and private evidence stay separate.

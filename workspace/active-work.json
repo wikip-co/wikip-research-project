@@ -1,7 +1,8 @@
 {
   "as_of": "2027-01-01",
-  "phase": "Editorial comparison complete · optional recovery and cross-paper preview under evaluation",
+  "phase": "Audit the integrated workflow, then implement the five production priorities",
   "recent": [
+    "EXP-0033",
     "ADR-0017",
     "EXP-0029",
     "EXP-0030",
@@ -18,46 +19,52 @@
       "record": "ADR-0017",
       "owners": [
         "research-dashboard",
-        "research-pipeline"
+        "research-pipeline",
+        "markdown-wiki-tools",
+        "wiki-research-publisher"
       ],
-      "state": "private article preview available",
-      "next": "Inspect a multi-paper outline. Verify proposed destinations and headings, especially constituents and mixtures."
-    },
-    {
-      "record": "EXP-0029",
-      "owners": [
-        "research-dashboard",
-        "research-pipeline"
-      ],
-      "state": "independent editorial comparison complete",
-      "next": "Keep the original ratings frozen. Measure approval effort separately from wording preference."
-    },
-    {
-      "record": "EXP-0031",
-      "owners": [
-        "research-dashboard",
-        "research-pipeline"
-      ],
-      "state": "filtered second look reproduced",
-      "next": "Inspect the 18 additions in context, including the four newly represented papers. Check against new subjects before changing defaults."
-    },
-    {
-      "record": "EXP-0030",
-      "owners": [
-        "research-dashboard",
-        "research-pipeline"
-      ],
-      "state": "matched budget replay complete",
-      "next": "Compare current, Clef and balanced at three places on unseen articles. Include overall findings and omitted qualifications in the rubric."
+      "state": "1 · Private preview available",
+      "next": "Build reversible multi-paper composition, citation reuse, an exact page diff and approval tied to evidence and base revision. Test a single proposed change in isolation."
     },
     {
       "record": "EXP-0032",
       "owners": [
+        "research-pipeline",
+        "research-dashboard"
+      ],
+      "state": "2 · Contextual corrections still need review",
+      "next": "Build a source-backed glossary for abbreviations, experimental groups, populations and comparators. Check the 18 recovered suggestions separately, including the four previously empty cases."
+    },
+    {
+      "record": "EXP-0033",
+      "owners": [
+        "research-pipeline",
+        "research-dashboard"
+      ],
+      "state": "3 · New comparison proposed",
+      "next": "Prepare 60 unseen papers for current, Clef and Balanced at three places. Keep the five-method replication frozen. Collect independent human decisions before choosing defaults."
+    },
+    {
+      "record": "ADR-0016",
+      "owners": [
+        "markdown-wiki-tools",
         "research-dashboard",
         "research-pipeline"
       ],
-      "state": "observed overlap measured",
-      "next": "Collect independent judgments on unseen suggestions. Review abbreviation expansions and group labels."
+      "state": "4 · Page overrides and hierarchical headings available",
+      "next": "Test confirmed aliases and relationships, ambiguous mixtures and stale choices. Compare catalog-only placement with optional biomedical embeddings."
+    },
+    {
+      "record": "ADR-0010",
+      "owners": [
+        "research-dashboard",
+        "research-pipeline",
+        "wiki-research-publisher",
+        "content",
+        "wikip.co"
+      ],
+      "state": "5 · Statement effort measured",
+      "next": "Measure approved contributions per active hour across the whole workflow. Reconcile delivery separately. Start with simulated receipts and failures."
     },
     {
       "record": "EXP-0021",
@@ -85,6 +92,9 @@
   ],
   "entry_points": [
     "HANDOFF.md",
+    "lat.md/sessions.md",
+    "lat.md/roadmap.md",
+    "lat.md/status.md",
     "lat.md/operations.md",
     "lat.md/repositories.md",
     "lat.md/benchmarks.md",
