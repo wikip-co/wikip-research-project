@@ -1,7 +1,7 @@
 {
   "lat.md/architecture.md": "e6781c9ad53ceb2c25e6ed8aa74fb467ef297673de9474bc7d8514d1e5836710",
-  "lat.md/assets/architecture.png": "ba58f7aa728d6b22b739f913cc80084d5cc7c6bdbf8d8ec3e7327d6a90b65f6c",
-  "lat.md/assets/cli.png": "980f2e48924875ca26052b280f4d5420db91d2bf4b9d126eb37c62689e2bc658",
+  "lat.md/assets/architecture.png": "dac2319cdf93d1a3aa8383f0ccf2d7a3f9117ed10aa893e04d67fc847e0b3c29",
+  "lat.md/assets/cli.png": "c33db393cb2a5adf099f229642759b12178c7d17a548a24bf02ca2c77c91785b",
   "lat.md/assets/cloudinary-uploader-architecture.png": "9e737769d6766a0b8ad204711dfabf26af2668b35f5a741cbac3dd97d1627388",
   "lat.md/assets/cloudinary-uploader-cli.png": "e2fe202ca82e55baa4a9d9eb90725623fd00000d76ef3f165a1904b92ab8bba5",
   "lat.md/assets/cloudinary-uploader-flow.png": "84e05a5b3f291cf2f755a42f9835869f93b3cf74cd927ec8c19e45f40964f950",
@@ -24,7 +24,7 @@
   "lat.md/assets/markdown-wiki-tools-lifecycle.png": "05f024fdc03d2f1cd6a23c18b8b6d93b7986270eea68d2d63c27134f4310212c",
   "lat.md/assets/markdown-wiki-tools-modules.png": "26d293a3a45637afd712b6acdfda059d51df8cdf629c4eeed5043a7895e8bad0",
   "lat.md/assets/markdown-wiki-tools-statechart.png": "e6d62822c3234fac60db4f0f6f88924fef8f8eb34bd0598340982a0b547d7af7",
-  "lat.md/assets/modules.png": "b4ffded768b352b357f161eb3389de4c01a173cba91e64de25d1e2e9d61fae40",
+  "lat.md/assets/modules.png": "7418df70a92e1ba760907d23d3f981df82a80fb916c36974fab951b118f79e3d",
   "lat.md/assets/research-dashboard-architecture.png": "d61715308e1d29fd25e198547feb9c5a03d108c5fb2831e324f3cdceeda9cf98",
   "lat.md/assets/research-dashboard-cli.png": "2c81da98b46d39900a2999bc5376e7f62a08fd2c4b17fbc0b169cc2d28facc62",
   "lat.md/assets/research-dashboard-decisions.png": "43d20eebe452482b9c5740bef703837966ef7dd3e138899dbd36841daa776e92",

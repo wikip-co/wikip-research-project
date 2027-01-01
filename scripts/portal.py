@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import tempfile
 from pathlib import Path
+from urllib.parse import urlencode
 
 from registry import ROOT, generate, require
 
@@ -30,6 +31,22 @@ def tracked():
 def inspect_text(s, label):
     require(not PRIVATE.search(s), f"Private reference in {label}")
     require("{%" not in s, f"Unconverted template tag in {label}")
+
+
+def inspect_source(s, label):
+    # Public code uses loopback defaults, a synthetic URL test and shell
+    # placeholders. Keep the stricter prose policy for all other inputs.
+    for literal in (
+        "http://127.0.0.1",
+        "https://127.0.0.1",
+        "https://10.0.0.1:443/test",
+        "~/.config/research-pipeline.env",
+        "~/.local/bin/research-test",
+        "/Tools/freehand/home/skills",
+    ):
+        s = s.replace(literal, "")
+    require("\0" not in s, label)
+    require(not PRIVATE.search(s), f"Private reference in {label}")
 
 
 def check_workspace():
@@ -102,6 +119,96 @@ def work(build=False):
         render(tmp, files, BASE, "Wikip Research")
 
 
+def complete_graph(site, manifest, graph):
+    """Lat 0.13 exports shell and text views but omits their graph edges."""
+    nodes = {node["id"]: node for node in graph["nodes"]}
+    changed = False
+    for key in manifest["sources"]:
+        path, symbol, section, line, _ = json.loads(key)
+        if symbol or not section or Path(path).suffix not in ("", ".sh", ".txt"):
+            continue
+        doc = section.split("#", 1)[0].removeprefix("lat.md/") + ".md"
+        src = "document:" + doc
+        dst = "source:" + path
+        edge = f"edge:source:{src}->{dst}"
+        if any(e["id"] == edge for e in graph["edges"]):
+            continue
+        if dst not in nodes:
+            url = f"/{site.name}/@ui/code/{path}/?" + urlencode(
+                {"from": section, "line": line}
+            )
+            nodes[dst] = {
+                "id": dst,
+                "kind": "source",
+                "label": Path(path).name,
+                "sourcePath": path,
+                "url": url,
+                "breadcrumbs": path.split("/"),
+                "inDegree": 0,
+                "outDegree": 0,
+            }
+            graph["nodes"].append(nodes[dst])
+        nodes[dst]["inDegree"] += 1
+        nodes[src]["outDegree"] += 1
+        graph["edges"].append(
+            {"id": edge, "from": src, "to": dst, "kind": "source", "weight": 1}
+        )
+        changed = True
+    if changed:
+        old = site / manifest["graph"]
+        payload = json.dumps(graph, ensure_ascii=False, separators=(",", ":")).encode()
+        name = hashlib.sha256(payload).hexdigest()[:20] + ".json"
+        old.write_bytes(payload)
+        old.rename(old.with_name(name))
+        manifest["graph"] = str(Path(manifest["graph"]).with_name(name))
+        (site / "@ui/data/manifest.json").write_text(json.dumps(manifest))
+
+
+def verify_sources(site, files):
+    expected = {k: v for k, v in files.items() if not k.startswith("lat.md/")}
+    data = site / "@ui/data"
+    actual = {}
+    for f in (data / "source-files").glob("*.json"):
+        item = json.loads(f.read_text())
+        path = item["path"]
+        require(path not in actual, "Duplicate source")
+        actual[path] = hashlib.sha256(item["content"].encode()).hexdigest()
+    require(
+        actual == expected,
+        "Unreviewed, changed or missing source files: "
+        + str(
+            sorted(
+                k
+                for k in actual.keys() | expected.keys()
+                if actual.get(k) != expected.get(k)
+            )
+        ),
+    )
+    manifest = json.loads((data / "manifest.json").read_text())
+    graph = json.loads((site / manifest["graph"]).read_text())
+    complete_graph(site, manifest, graph)
+    nodes = [n for n in graph["nodes"] if n["kind"] == "source"]
+    require(
+        {n["sourcePath"] for n in nodes} == set(expected), "Incorrect graph sources"
+    )
+    require(not manifest["externals"], "Unexpected external source")
+    require(not (data / "external-source-files").exists(), "External files in export")
+    routes = set()
+    for key, route in manifest["sources"].items():
+        path, symbol, *_ = json.loads(key)
+        routes.add((path, symbol))
+        require(path in expected, "Unapproved source route")
+        require((site / route["view"]).is_file(), "Missing source view")
+        require(json.loads((site / route["file"]).read_text())["path"] == path, path)
+
+    for n in nodes:
+        path = n["sourcePath"]
+        require((path, n.get("symbol", "")) in routes, "Missing graph route")
+        require(
+            (site / "@ui/code" / path / "index.html").is_file(), "Missing source page"
+        )
+
+
 def render(tmp, files, base, logo):
     subprocess.run(
         [
@@ -123,9 +230,16 @@ def render(tmp, files, base, logo):
     for f in site.rglob("*"):
         require(not f.is_symlink(), f)
         if f.is_file() and f.suffix in (".md", ".html", ".json"):
-            inspect_text(f.read_text(), f)
-    require(not (site / "@ui/data/source-files").exists(), "source files in export")
-    originals = {str(Path(k).relative_to("lat.md")) for k in files if k.endswith(".md")}
+            if f.parent.name in ("source-files", "source-views"):
+                inspect_source(f.read_text(), f)
+            else:
+                inspect_text(f.read_text(), f)
+    verify_sources(site, files)
+    originals = {
+        str(Path(k).relative_to("lat.md"))
+        for k in files
+        if k.startswith("lat.md/") and k.endswith(".md")
+    }
     require(
         {str(p.relative_to(site)) for p in site.rglob("*.md")} == originals,
         "Unexpected documents",

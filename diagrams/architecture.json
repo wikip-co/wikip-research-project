@@ -1,109 +1,85 @@
 {
   "title": "research-system · Architecture",
-  "direction": "LR",
+  "direction": "TB",
   "graph_attr": {
     "bgcolor": "#ffffff",
-    "pad": "0.24",
-    "ranksep": "0.42",
-    "nodesep": "0.24",
+    "pad": "0.32",
+    "ranksep": "0.67",
+    "nodesep": "0.44",
     "fontname": "DejaVu Sans Bold",
     "fontsize": "16",
-    "fontcolor": "#183652"
+    "fontcolor": "#183652",
+    "label": "",
+    "splines": "polyline",
+    "dpi": "125"
   },
   "node_attr": {
+    "shape": "plain",
     "fontname": "DejaVu Sans",
-    "fontsize": "12",
-    "fontcolor": "#19334d",
-    "penwidth": "1.25",
-    "margin": "0.15,0.11",
-    "height": "0.53"
+    "fontsize": "13",
+    "fontcolor": "#153646"
   },
   "edge_attr": {
     "arrowsize": "0.72",
-    "color": "#596f89",
-    "penwidth": "1.25"
+    "color": "#557990",
+    "penwidth": "1.25",
+    "tailport": "s",
+    "headport": "n"
   },
   "nodes": [
     {
       "id": "n0",
       "label": "Scholar mail",
-      "attrs": {
-        "color": "#4076a3",
-        "fillcolor": "#e6f1fb",
-        "style": "rounded,filled"
-      }
+      "icon": "oci.monitoring.Email",
+      "description": "Incoming research alerts"
     },
     {
       "id": "n1",
       "label": "URL",
-      "attrs": {
-        "color": "#4076a3",
-        "fillcolor": "#e6f1fb",
-        "style": "rounded,filled"
-      }
+      "icon": "digitalocean.network.Domain",
+      "description": "Direct article intake"
     },
     {
       "id": "n2",
       "label": "Alert queue",
-      "attrs": {
-        "color": "#7086a1",
-        "fillcolor": "#f3f6fa",
-        "style": "rounded,filled"
-      }
+      "icon": "programming.flowchart.Database",
+      "description": "Deduplicate and triage"
     },
     {
       "id": "n3",
       "label": "Research controller",
-      "attrs": {
-        "color": "#7086a1",
-        "fillcolor": "#f3f6fa",
-        "style": "rounded,filled"
-      }
+      "icon": "programming.language.Python",
+      "description": "Coordinate one paper"
     },
     {
       "id": "n4",
       "label": "Source capture",
-      "attrs": {
-        "color": "#208271",
-        "fillcolor": "#dbf5ed",
-        "style": "rounded,filled"
-      }
+      "icon": "programming.flowchart.MultipleDocuments",
+      "description": "Preserve and verify"
     },
     {
       "id": "n5",
       "label": "Local inference",
-      "attrs": {
-        "color": "#208271",
-        "fillcolor": "#dbf5ed",
-        "style": "rounded,filled"
-      }
+      "icon": "azure.ml.CognitiveServices",
+      "description": "Assess and draft"
     },
     {
       "id": "n6",
       "label": "Editorial desk",
-      "attrs": {
-        "color": "#208271",
-        "fillcolor": "#dbf5ed",
-        "style": "rounded,filled"
-      }
+      "icon": "custom.workflow.ReviewBundle",
+      "description": "Inspect evidence and edits"
     },
     {
       "id": "n7",
       "label": "Content proposal",
-      "attrs": {
-        "color": "#7086a1",
-        "fillcolor": "#f3f6fa",
-        "style": "rounded,filled"
-      }
+      "icon": "onprem.vcs.Github",
+      "description": "Review a proposed diff"
     },
     {
       "id": "n8",
       "label": "Site generation",
-      "attrs": {
-        "color": "#208271",
-        "fillcolor": "#dbf5ed",
-        "style": "rounded,filled"
-      }
+      "icon": "programming.language.NodeJS",
+      "description": "Render accepted pages"
     }
   ],
   "edges": [
@@ -146,5 +122,7 @@
       "style": "dashed"
     }
   ],
-  "wrap_width": 35
+  "wrap_width": 26,
+  "icon_layout": "above",
+  "icon_size": 52
 }

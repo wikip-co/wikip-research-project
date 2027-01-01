@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from portal import LAT, inspect_text, render
+from portal import LAT, inspect_source, inspect_text, render
 from registry import GH, ROOT, lock, require
 
 NAMES = sorted(set(lock) - {"content"})
@@ -19,6 +19,15 @@ IMAGES = re.compile(r"docs/diagrams/[a-z][a-z0-9-]*\.png")
 
 def git(repo, *args):
     return subprocess.check_output(["git", "-C", repo, *args])
+
+
+SOURCE = re.compile(
+    r"(?:(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]+\.(?:py|sh|js)|"
+    r"bin/research-(?:autopilot|test)|launch|scripts/(?:build-site|prepare-content)|"
+    r"site-content-excludes\.txt|skills/research-pipeline/SKILL\.md)"
+)
+SKILL = "skills/research-pipeline/SKILL.md"
+LINK = re.compile(r"\[\[([^\]\n]+)\]\]")
 
 
 def files(repo, rev):
@@ -48,6 +57,22 @@ def files(repo, rev):
         "lat.md/lat.md" in data and "docs/diagrams/architecture.png" in data,
         "Missing guide",
     )
+    # A symbol link exposes its entire file. Review and pin the full bytes.
+    paths = {
+        target.split("|", 1)[0].split("#", 1)[0]
+        for key, blob in data.items()
+        if DOCS.fullmatch(key)
+        for target in LINK.findall(blob.decode())
+    }
+    for path in sorted(paths):
+        if f"lat.md/{path}.md" in data:
+            continue
+        require(SOURCE.fullmatch(path), f"Unapproved source path {path}")
+        entry = git(repo, "ls-tree", "-z", rev, "--", path)
+        require(entry.startswith((b"100644 blob ", b"100755 blob ")), path)
+        blob = git(repo, "show", rev + ":" + path)
+        inspect_source(blob.decode(), path)
+        data[path] = blob
     return data
 
 
@@ -56,7 +81,7 @@ def hashes(data):
 
 
 def transform(repo, name, rev, data, combined):
-    """Turn code references into permalink URLs. Never package source files."""
+    """Keep native Lat references, qualifying files in the combined workspace."""
     slug = name.replace(".", "-")
     prefix = slug + "-" if combined else ""
     base = "components/" if combined else ""
@@ -70,30 +95,57 @@ def transform(repo, name, rev, data, combined):
 
     def reference(m):
         key, _, label = m[1].partition("|")
-        path, _, symbol = key.partition("#")
+        path, _, _symbol = key.partition("#")
         if f"lat.md/{path}.md" in data:
             return "[[" + doc(path) + ("|" + label if label else "") + "]]"
-        require(
-            re.fullmatch(r"[\w./-]+", path)
-            and ".." not in path
-            and not path.startswith("/"),
-            path,
-        )
-        source = git(repo, "show", rev + ":" + path).decode()
-        anchor = ""
-        if symbol:
-            hit = re.search(
-                r"(?m)^\s*(?:async )?(?:def|class) " + re.escape(symbol) + r"\b", source
-            )
-            require(hit, key)
-            anchor = "#L" + str(source[: hit.end()].count("\n") + 1)
-        return f"[{label or key}]({url}{path}{anchor})"
+        require(SOURCE.fullmatch(path) and path in data, key)
+        if path == SKILL:
+            return f"[[{doc('playbook')}|{label or path}]]"
+        return "[[" + (name + "/" if combined else "") + m[1] + "]]"
 
     for path, blob in data.items():
         if IMAGES.fullmatch(path):
             result["lat.md/assets/" + prefix + Path(path).name] = blob
             continue
-        text = re.sub(r"\[\[([^\]\n]+)\]\]", reference, blob.decode())
+        if path == SKILL:
+            # Lat excludes external skill Markdown from the code viewer.
+            # Present this reviewed guide as a document and pin its references.
+            text = blob.decode().split("---\n", 2)[-1].lstrip()
+            text = re.sub(
+                r"^(# .+)$",
+                r"\1\n\nFollow a paper from intake to a proposed article change.",
+                text,
+                count=1,
+                flags=re.MULTILINE,
+            )
+            text = re.sub(
+                r"^(### 1\. .+)\n```",
+                r"\1\n\nInspect pending alerts before selecting a paper.\n\n```",
+                text,
+                flags=re.MULTILINE,
+            )
+            text = text.replace(
+                "](references/", f"]({url}{Path(path).parent}/references/"
+            )
+            inspect_text(text, path)
+            result["lat.md/" + base + doc("playbook") + ".md"] = (
+                text + f"\n[Original playbook]({url}{path})\n"
+            ).encode()
+            continue
+        if SOURCE.fullmatch(path):
+            if combined:
+                # Keep line numbers intact and point the source annotation
+                # back at the component's operation page in the integrated graph.
+                blob = blob.replace(
+                    b"@lat: [[lat.md/operation#",
+                    f"@lat: [[lat.md/components/{slug}-operation#".encode(),
+                )
+            result[(name + "/" if combined else "") + path] = blob
+            continue
+        require(DOCS.fullmatch(path), path)
+        text = LINK.sub(reference, blob.decode())
+        if path == "lat.md/lat.md" and SKILL in data and not combined:
+            text += "\n- [[playbook]] — Research workflow and individual commands.\n"
 
         def image(m):
             require("docs/diagrams/" + m[2] in data, m[2])
@@ -141,6 +193,7 @@ def main():
         expected = set()
         for name in NAMES:
             result = collect(ROOT / name, name, lock[name], True)
+            result = {k: v for k, v in result.items() if k.startswith("lat.md/")}
             require(expected.isdisjoint(result), "Component output collision")
             expected.update(result)
             if args.mode == "assemble":
