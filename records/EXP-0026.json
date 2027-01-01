@@ -1,0 +1,29 @@
+{
+  "id": "EXP-0026",
+  "date": "2027-01-01",
+  "title": "Reversible headings and nearby topic suggestions",
+  "status": "completed",
+  "question": "Can related outcomes share a heading without changing any evidence?",
+  "method": "Replay the verified keeps used for [[experiments/exp-0023|outline review]].\n\nCompare all paper records before and after normalizing simple heading variants. Rank up to five heading pairs per subject by cosine similarity in a separate file. The input digest identifies the original private outline.",
+  "models": "Deterministic heading normalization plus the locally cached google/embeddinggemma-biomed encoder at a25d1dc4e8aa30d1c18f0dec5562e8fdeb08ef56 on CPU, mean pooling and unit normalization",
+  "input_sha256": "ebeedf48f1b605cf4d195a90e4af2e8a328965259d4b01f57fc292cd0c362630",
+  "revisions": {
+    "research-pipeline": "c0e31c8f749ce6067e0c33cf89f681695b62a0d0",
+    "research-dashboard": "a9710482808a4db9505d310ce0a047128752e61b"
+  },
+  "results": {
+    "keeps": 46,
+    "papers": 3,
+    "subjects": 12,
+    "headings_before": 46,
+    "headings_after": 45,
+    "records_changed": 0,
+    "multiple_paper_subjects": 1,
+    "headings_for_multiple_paper_subject_before": 26,
+    "headings_for_multiple_paper_subject_after": 25,
+    "subjects_with_suggestions": 3,
+    "pairs_suggested": 15
+  },
+  "interpretation": "Two word orders for chemotherapy sensitivity shared a heading. The nearest semantic pairs also included broad and narrow outcomes. Present pairs for inspection and retain every record.",
+  "limitations": "Only one subject spans multiple papers. The suggestions have no independent labels. Similarity alone cannot resolve population, dose, formulation or opposite results."
+}

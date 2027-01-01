@@ -1,0 +1,28 @@
+{
+  "id": "EXP-0025",
+  "date": "2027-01-01",
+  "title": "Standalone cleanup against earlier ratings",
+  "status": "completed",
+  "question": "Which historical edits can conservative text rules reproduce?",
+  "method": "Replay all 93 wording judgments in [[experiments/exp-0022|the masked pilot]] in memory.\n\nCompare each reading copy with the original and any correction. Check that every source quotation remains identical. Count a shared screen once. The input hash identifies the original schedule.",
+  "models": "Deterministic wording cleanup with local definitions and reference warnings",
+  "input_sha256": "6cdd783aa06c00924e09f706ff2940d33123cbf69f669d4ade8768cec755d7b4",
+  "revisions": {
+    "research-pipeline": "c0e31c8f749ce6067e0c33cf89f681695b62a0d0",
+    "research-dashboard": "a9710482808a4db9505d310ce0a047128752e61b"
+  },
+  "results": {
+    "ratings": 93,
+    "unchanged_keeps": 60,
+    "keeps_modified_by_cleanup": 0,
+    "editor_corrections": 24,
+    "corrections_touched": 8,
+    "exact_correction_matches": 4,
+    "edited_items_flagged_for_context": 11,
+    "skipped_items_modified": 1,
+    "uncertain_items_modified": 1,
+    "quotation_changes": 0
+  },
+  "interpretation": "No unchanged keep was rewritten. The pass recovered a few exact edits and flagged ambiguous references for review. Keep the earlier wording available and retain human decisions separately.",
+  "limitations": "The same ratings informed these rules. Changes to skipped or uncertain items do not imply usefulness. Only an independent review can measure time saved."
+}

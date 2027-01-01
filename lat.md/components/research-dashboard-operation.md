@@ -26,4 +26,16 @@ From this checkout run `.venv/bin/python trials.py --install "$RATINGS" "$MIRROR
 
 Check each statement against its source. The [[research-dashboard/static/comparisons.js#clock|screen timer]] measures editorial effort. It counts up from zero and pauses when the tab is hidden or you select Pause. Use Resume to continue. If the tab stays visible during a break, that time counts too. Save before leaving. The desk stores one completed rating per screen in a separate database. Unsaved time and offline work are excluded. Once all screens are complete, run `.venv/bin/python trials.py` to compare seconds, unchanged keeps, edits and flags. [[research-dashboard/trials.py#report]] divides unchanged keeps by active hours for each method. There is no speed target. Shared ratings count toward each matching method. Never add their times across methods to estimate total effort.
 
-[Source at a0558a2d4d](https://github.com/wikip-co/research-dashboard/blob/a0558a2d4db1fd97c2ef23926cdf90c8c1060b2a/lat.md/operation.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+## New article comparison
+
+Open Selected batch and select Extract private statements only to choose the reading order.
+
+Use current highlights, the abstract position rule, Clef, a combined list or coverage across sections. An optional limit applies separately to each ranking. The combined list can use up to twice that limit. Clef and combined ranking require the local decision service for startup. Read any fallback notice above the statements. Standalone cleanup and structured abstract matching are independent experiments. Inspect earlier wording and quotations before keeping an edit.
+
+For a prepared single-exposure comparison use `.venv/bin/python trials.py --round replication --install "$RATINGS" "$RATINGS/outlines.json"`. Open Review → New articles. The replication has its own queue and results database. The earlier pilot stays available. Each selected paper appears once. Judge the statements, check the evidence and mark missing findings or lost qualifications. Save before switching devices.
+
+The optional idle setting pauses after two minutes without interaction. Resume explicitly. Check the interruption box if a break affected your review. Focus in a correction field counts as editing. An open source panel otherwise counts as source checking. The rest counts as reading and rating. These are interface estimates. The clock measures active seconds, while wall time includes pauses.
+
+After completion run `.venv/bin/python trials.py --round replication --effort`. [[research-dashboard/trials.py#effort]] counts each screen once overall, reports median and nearest-rank 90th percentile durations, and flags intervals over five minutes without deleting them. Older records lack phase timing. Use the separate article review metrics for actual draft acceptances. Trial ratings never approve a contribution.
+
+[Source at a971048280](https://github.com/wikip-co/research-dashboard/blob/a9710482808a4db9505d310ce0a047128752e61b/lat.md/operation.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)

@@ -1,15 +1,13 @@
 {
-  "as_of": "2026-12-31",
-  "phase": "Editorial pilot complete · independent replication",
+  "as_of": "2027-01-01",
+  "phase": "Independent reading lists · evaluation in progress",
   "recent": [
+    "EXP-0024",
+    "EXP-0025",
+    "EXP-0026",
     "EXP-0022",
     "EXP-0023",
-    "ADR-0014",
-    "EXP-0021",
-    "EXP-0020",
-    "ADR-0013",
-    "ADR-0012",
-    "EXP-0019"
+    "EXP-0021"
   ],
   "work": [
     {
@@ -18,17 +16,34 @@
         "research-dashboard",
         "research-pipeline"
       ],
-      "state": "all wording screens rated",
-      "next": "Compare standalone wording under current, position, Clef and combined selection on fresh sources. Count extra reading time and independently check omissions and scope."
+      "state": "independent batch in progress",
+      "next": "Review the new masked sample once per paper. Compare unchanged keeps, additional findings, scope errors and effort. Track article approvals separately."
     },
     {
-      "record": "EXP-0023",
+      "record": "EXP-0024",
+      "owners": [
+        "research-pipeline"
+      ],
+      "state": "structured abstract recovery available on request",
+      "next": "Check recovered boundaries and statement fidelity on different archives before enabling recovery by default."
+    },
+    {
+      "record": "EXP-0025",
       "owners": [
         "research-dashboard",
         "research-pipeline"
       ],
-      "state": "both outlines kept, one statement per topic",
-      "next": "Group compatible outcomes without losing source, species or formulation. Test several new multi-paper subjects before choosing a default."
+      "state": "cleanup replayed on historical edits",
+      "next": "Collect independent wording judgments and check that qualifiers and group labels survive."
+    },
+    {
+      "record": "EXP-0026",
+      "owners": [
+        "research-dashboard",
+        "research-pipeline"
+      ],
+      "state": "heading suggestions available for review",
+      "next": "Judge overlapping headings for additional multi-paper subjects. Retain every evidence record."
     },
     {
       "record": "EXP-0021",
@@ -51,7 +66,7 @@
   "issues": [
     "Exact source matches do not establish paraphrase fidelity.",
     "Some abbreviated names still require context checks.",
-    "Input selection for the latest pilot was limited to one publisher."
+    "Abstract coverage and ranking proxies depend on the parser. Human effort for combined and expanded lists is unknown."
   ],
   "entry_points": [
     "HANDOFF.md",

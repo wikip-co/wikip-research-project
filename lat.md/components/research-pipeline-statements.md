@@ -14,4 +14,36 @@ Run [[research-pipeline/tests/test_statements.py#Statements]] after changing the
 
 The controller in [[research-pipeline/lib/controller.py#check_source]] handles source eligibility before this path. Recheck the source when coverage or identity changes.
 
-[Source at 22ad6c87ac](https://github.com/wikip-co/research-pipeline/blob/22ad6c87ac588c635470fd1c275f939985b30aa8/lat.md/statements.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+## Comparing reading lists
+
+Use the reading options on a new private extraction. With no options the existing highlighting and wording stay in place.
+
+For example, run `python3 evals/intake.py "$SNAPSHOT" "$NEW_RUN" --sections --ranking hybrid --clef required` with the configured environment and local services ready.
+
+[[research-pipeline/evals/shortlists.py#choose]] returns original ordinals. The desk sorts the highlights for display and saves against the original candidate. All suggestions remain available, including entries with expansion warnings.
+
+| Ranking | Initial list |
+| --- | --- |
+| current | Existing highlights in source review order |
+| position | Explicit abstract summaries first, then later passages within each section |
+| clef | Descending local score for the source quotation |
+| hybrid | Clef list followed by additional position selections |
+| coverage | Alternate sections, starting with the highest priority passage in each |
+
+Use `--limit` for one to 25 places per ranking. Position and Clef default to three each. Hybrid can show twice the chosen limit. Coverage uses a budget based on section count and pool size, with a ceiling of 25. A short paper may have fewer eligible suggestions. If a decision request fails, the interactive shortlist falls back to position for the whole paper and records the change. Offline comparison stops on missing scores.
+
+Use `--cleanup` to try conservative wording edits. [[research-pipeline/evals/shortlists.py#clean]] retains the earlier suggestion and flags unresolved references. Check any proposed expansion in context. This option also preserves candidate differences in subject, topic, wording and range during deduplication. A change in the pool requires a separate experiment.
+
+Use `--recover-abstracts` to try [[research-pipeline/evals/statements.py#archived_abstract]] on full texts. The registry helps locate boundaries near the beginning of the archive. Both ends must match after removing whitespace, with a compatible length and a close match inside. Only the archive supplies quote text and offsets. Ambiguous matches leave the normal parser in place.
+
+## Independent comparison
+
+Start from an ordered, unmodified section batch in a private directory.
+
+Run `python3 evals/replication.py "$RUN" "$NEW_OUTPUT" --score --seed 1 --per-method-per-coverage 2` with local Clef ready. [[research-pipeline/evals/replication.py#run]] validates the source receipts and selection counts. Keep the score files, method key, tasks and captures private. To replay without the model, copy just the numeric score files into a fresh output directory and omit `--score`.
+
+Each method uses the same candidate pool. The first three current highlights, position and Clef lists have equal budgets. The union and adaptive coverage lists test the cost of extra reading. Counts of overlapping final abstract sentences measure structural reach. They cannot establish a correct paraphrase or an important finding.
+
+[[research-pipeline/evals/replication.py#stage]] assigns a single list to each selected article. The example requests two abstracts and two full papers for each method. Articles without candidates for every method are ineligible for human assignment and remain in the intake counts. List length can provide a clue to the method. Use the separate replication round in the review desk.
+
+[Source at c0e31c8f74](https://github.com/wikip-co/research-pipeline/blob/c0e31c8f749ce6067e0c33cf89f681695b62a0d0/lat.md/statements.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)

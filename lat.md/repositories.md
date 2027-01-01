@@ -70,7 +70,7 @@ Bind every suggestion to a verified source and a stable range in normalized text
 
 Compare the same archived input before and after a parser change. A successful quote check cannot establish whether a paraphrase is accurate.
 
-[[research-pipeline/lib/controller.py#Job|Orchestration entry]] · [Diagrams](https://github.com/wikip-co/research-pipeline/tree/22ad6c87ac588c635470fd1c275f939985b30aa8/docs/diagrams) · [Latest source](https://github.com/wikip-co/research-pipeline)
+[[research-pipeline/lib/controller.py#Job|Orchestration entry]] · [Diagrams](https://github.com/wikip-co/research-pipeline/tree/c0e31c8f749ce6067e0c33cf89f681695b62a0d0/docs/diagrams) · [Latest source](https://github.com/wikip-co/research-pipeline)
 
 [[components/research-pipeline|Integrated guide]] · [Standalone documentation](https://wikip-co.github.io/research-pipeline/)
 
@@ -82,7 +82,7 @@ Check the source digest and latest edit version before appending. Export only cu
 
 Inspect the original wording, quotation and surrounding context. Compare evidence JSON with the grouped outline. The running application has no user authentication and belongs on a trusted network.
 
-[[research-dashboard/extracts.py#save|Editorial review entry]] · [Diagrams](https://github.com/wikip-co/research-dashboard/tree/a0558a2d4db1fd97c2ef23926cdf90c8c1060b2a/docs/diagrams) · [Latest source](https://github.com/wikip-co/research-dashboard)
+[[research-dashboard/extracts.py#save|Editorial review entry]] · [Diagrams](https://github.com/wikip-co/research-dashboard/tree/a9710482808a4db9505d310ce0a047128752e61b/docs/diagrams) · [Latest source](https://github.com/wikip-co/research-dashboard)
 
 [[components/research-dashboard|Integrated guide]] · [Standalone documentation](https://wikip-co.github.io/research-dashboard/)
 

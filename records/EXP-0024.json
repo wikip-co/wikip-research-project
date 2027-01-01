@@ -1,0 +1,30 @@
+{
+  "id": "EXP-0024",
+  "date": "2027-01-01",
+  "title": "Finding structured abstracts inside verified articles",
+  "status": "completed",
+  "question": "Can the reader locate abstracts that use body section names for their subheadings?",
+  "method": "Scan the 45 full texts in the independent intake.\n\nCompare the baseline and optional parser against the same captured bytes. Count a paper once when at least one eligible sentence is labeled Abstract. Verify each returned range against the normalized archive.\n\nUse a unique opening and a single length-compatible closing sequence of 48 non-space characters each. Restrict the search to the start of the paper. Require at least 97% sequence similarity inside the boundaries. Use the archive alone for quotation text.",
+  "models": "Deterministic parsing with and without structured abstract recovery",
+  "input_sha256": "7aaad00b92a962af0b54aeadacf33095a7b529358ba2e64d8e7a861f7e45fcad",
+  "revisions": {
+    "research-pipeline": "c0e31c8f749ce6067e0c33cf89f681695b62a0d0",
+    "research-dashboard": "a9710482808a4db9505d310ce0a047128752e61b",
+    "research-pipeline/extraction": "22ad6c87ac588c635470fd1c275f939985b30aa8",
+    "scholar-scraper": "73ca3416ee3d94e6b26593ffd76b6b31d3cddf47",
+    "source-archiver": "ea445996a095d0f774606f7b0dfa519a7c05d86f"
+  },
+  "results": {
+    "full_texts": 45,
+    "baseline_with_abstract_sentences": 30,
+    "recovery_with_abstract_sentences": 45,
+    "baseline_abstract_sentences": 402,
+    "recovery_abstract_sentences": 524,
+    "recovered_papers": 15,
+    "lost_papers": 0,
+    "papers_with_changed_passages": 23,
+    "quote_mismatches": 0
+  },
+  "interpretation": "The ordinary parser sometimes classified abstract results as body results. In other papers it extended the abstract through unrelated text. Keep the separate recovery option for testing.",
+  "limitations": "Diagnostic designed after examining these inputs. Presence and offsets alone cannot confirm section boundaries or editorial quality. The main ranking comparison retains its frozen baseline."
+}

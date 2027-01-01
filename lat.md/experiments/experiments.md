@@ -25,3 +25,6 @@ Frozen first passes, paired diagnostics and proposed protocols have different de
 - [[exp-0021|EXP-0021 · Statement index recovery]] — Completed
 - [[exp-0022|EXP-0022 · Masked review of abstract statements]] — Completed
 - [[exp-0023|EXP-0023 · Masked review of two outline layouts]] — Completed
+- [[exp-0024|EXP-0024 · Finding structured abstracts inside verified articles]] — Completed
+- [[exp-0025|EXP-0025 · Standalone cleanup against earlier ratings]] — Completed
+- [[exp-0026|EXP-0026 · Reversible headings and nearby topic suggestions]] — Completed

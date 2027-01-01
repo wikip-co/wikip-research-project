@@ -87,6 +87,14 @@ class Batch(unittest.TestCase):
                 self.run_batch()
             self.doc[key] = old
 
+    def test_partial_source_stays_in_denominator(self):
+        self.score = {"case": 0, "outcome": "partial_source"}
+        counts = self.run_batch()["results"]
+        self.assertEqual(
+            (counts["incoming"], counts["unavailable"], counts["suggestions"]),
+            (1, 1, 0),
+        )
+
     def test_invalid_scores(self):
         original = self.score
         for change in [

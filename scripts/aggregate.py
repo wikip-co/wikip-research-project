@@ -75,7 +75,7 @@ def summarize(root, digest):
     for n, (source, line) in enumerate(zip(sources, scores, strict=True)):
         row = json.loads(line)
         check(type(row["case"]) is int and row["case"] == n)
-        if row["outcome"] in ("identity_review", "abstract_unavailable"):
+        if row["outcome"] in ("identity_review", "abstract_unavailable", "partial_source"):
             totals[
                 "identity_review"
                 if row["outcome"] == "identity_review"

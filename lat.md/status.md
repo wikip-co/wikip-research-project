@@ -1,6 +1,6 @@
 # Current engineering work
 
-Editorial pilot complete · independent replication · 2026-12-31
+Independent reading lists · evaluation in progress · 2027-01-01
 
 ## Next actions
 
@@ -8,17 +8,33 @@ These priorities reflect recorded evidence. Check the live desk before assuming 
 
 ### Masked review of abstract statements
 
-[[experiments/exp-0022|EXP-0022]] · all wording screens rated.
+[[experiments/exp-0022|EXP-0022]] · independent batch in progress.
 
-Compare standalone wording under current, position, Clef and combined selection on fresh sources. Count extra reading time and independently check omissions and scope.
+Review the new masked sample once per paper. Compare unchanged keeps, additional findings, scope errors and effort. Track article approvals separately.
 
 Owners include research-dashboard, research-pipeline.
 
-### Masked review of two outline layouts
+### Finding structured abstracts inside verified articles
 
-[[experiments/exp-0023|EXP-0023]] · both outlines kept, one statement per topic.
+[[experiments/exp-0024|EXP-0024]] · structured abstract recovery available on request.
 
-Group compatible outcomes without losing source, species or formulation. Test several new multi-paper subjects before choosing a default.
+Check recovered boundaries and statement fidelity on different archives before enabling recovery by default.
+
+Owners include research-pipeline.
+
+### Standalone cleanup against earlier ratings
+
+[[experiments/exp-0025|EXP-0025]] · cleanup replayed on historical edits.
+
+Collect independent wording judgments and check that qualifiers and group labels survive.
+
+Owners include research-dashboard, research-pipeline.
+
+### Reversible headings and nearby topic suggestions
+
+[[experiments/exp-0026|EXP-0026]] · heading suggestions available for review.
+
+Judge overlapping headings for additional multi-paper subjects. Retain every evidence record.
 
 Owners include research-dashboard, research-pipeline.
 
@@ -44,10 +60,10 @@ Review these before interpreting a result.
 
 - Exact source matches do not establish paraphrase fidelity.
 - Some abbreviated names still require context checks.
-- Input selection for the latest pilot was limited to one publisher.
+- Abstract coverage and ranking proxies depend on the parser. Human effort for combined and expanded lists is unknown.
 
 ## Recent decisions and experiments
 
 These records explain the current priorities.
 
-[[experiments/exp-0022|EXP-0022]] · [[experiments/exp-0023|EXP-0023]] · [[decisions/adr-0014|ADR-0014]] · [[experiments/exp-0021|EXP-0021]] · [[experiments/exp-0020|EXP-0020]] · [[decisions/adr-0013|ADR-0013]] · [[decisions/adr-0012|ADR-0012]] · [[experiments/exp-0019|EXP-0019]]
+[[experiments/exp-0024|EXP-0024]] · [[experiments/exp-0025|EXP-0025]] · [[experiments/exp-0026|EXP-0026]] · [[experiments/exp-0022|EXP-0022]] · [[experiments/exp-0023|EXP-0023]] · [[experiments/exp-0021|EXP-0021]]
