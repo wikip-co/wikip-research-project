@@ -6,7 +6,7 @@ Turn a publisher URL into a candidate article with a coverage label and capture 
 
 An HTTP response can contain a challenge or a preview. Compare the returned title and identifier before accepting the body. Preserve abstract coverage when only the abstract is available.
 
-Start at [[scholar-scraper/src/scholar_scraper/pipeline.py#scrape_article]]. See the [system handbook](https://wikip-co.github.io/wikip-research-project/) for handoffs and [component diagrams](https://github.com/wikip-co/scholar-scraper/tree/3be92bc57cf6f2d245feb1880668b02ee706814e/docs/diagrams) for the local flow.
+Start at [[scholar-scraper/src/scholar_scraper/pipeline.py#scrape_article]]. See the [system handbook](https://wikip-co.github.io/wikip-research-project/) for handoffs and [component diagrams](https://github.com/wikip-co/scholar-scraper/tree/73ca3416ee3d94e6b26593ffd76b6b31d3cddf47/docs/diagrams) for the local flow.
 
 ## Verification
 
@@ -22,4 +22,4 @@ Trace one operation across the commands and the component diagrams.
 - [[scholar-scraper-diagrams|Architecture and behavior]]
 - [All components](https://wikip-co.github.io/wikip-research-project/repositories/)
 
-[Source at 3be92bc57c](https://github.com/wikip-co/scholar-scraper/blob/3be92bc57cf6f2d245feb1880668b02ee706814e/lat.md/lat.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+[Source at 73ca3416ee](https://github.com/wikip-co/scholar-scraper/blob/73ca3416ee3d94e6b26593ffd76b6b31d3cddf47/lat.md/lat.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)

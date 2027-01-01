@@ -24,4 +24,4 @@ Supply blind.json, the ordered scores from section_batch, batch/caseNNN/sections
 
 [[research-pipeline/evals/statement_index.py#read_desk]] reads a consistent copy of the private desk with the original verified packets still available. Run `python3 evals/statement_index.py "$COPY" "$MIRROR"` to replay the history twice. Use a new private directory. The default outlines contain only current keeps. A diagnostic run with pending statements must remain separate from the editor sample.
 
-[Source at d253fe6566](https://github.com/wikip-co/research-pipeline/blob/d253fe65661763472ac6193cc3b2138e4686682b/lat.md/operation.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+[Source at 22ad6c87ac](https://github.com/wikip-co/research-pipeline/blob/22ad6c87ac588c635470fd1c275f939985b30aa8/lat.md/operation.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)

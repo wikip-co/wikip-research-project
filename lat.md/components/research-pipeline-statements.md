@@ -14,4 +14,4 @@ Run [[research-pipeline/tests/test_statements.py#Statements]] after changing the
 
 The controller in [[research-pipeline/lib/controller.py#check_source]] handles source eligibility before this path. Recheck the source when coverage or identity changes.
 
-[Source at d253fe6566](https://github.com/wikip-co/research-pipeline/blob/d253fe65661763472ac6193cc3b2138e4686682b/lat.md/statements.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+[Source at 22ad6c87ac](https://github.com/wikip-co/research-pipeline/blob/22ad6c87ac588c635470fd1c275f939985b30aa8/lat.md/statements.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)

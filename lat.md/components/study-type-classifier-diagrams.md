@@ -1,6 +1,6 @@
 # study-type-classifier diagrams
 
-Follow [[study-type-classifier-operation|the operating guide]] alongside these views. The [editable gallery](https://github.com/wikip-co/study-type-classifier/tree/1ce7ab65b4b0263eb684f6fd04cb646c3f9fd5c1/docs/diagrams) includes the source models and verification notes.
+Follow [[study-type-classifier-operation|the operating guide]] alongside these views. The [editable gallery](https://github.com/wikip-co/study-type-classifier/tree/2aeb15010fd395552261303e42a0d6f452577b48/docs/diagrams) includes the source models and verification notes.
 
 ## Architecture
 
@@ -38,4 +38,4 @@ Inspect the modeled transitions alongside the bounded verification report.
 
 ![study-type-classifier Checked statechart](../assets/study-type-classifier-statechart.png)
 
-[Source at 1ce7ab65b4](https://github.com/wikip-co/study-type-classifier/blob/1ce7ab65b4b0263eb684f6fd04cb646c3f9fd5c1/lat.md/diagrams.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+[Source at 2aeb15010f](https://github.com/wikip-co/study-type-classifier/blob/2aeb15010fd395552261303e42a0d6f452577b48/lat.md/diagrams.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)

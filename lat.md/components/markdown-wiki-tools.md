@@ -6,7 +6,7 @@ Index wiki articles and references to identify possible destinations and duplica
 
 The index follows the content checkout. Refresh it after page changes. A similar name may refer to a derivative or a formulation with different ingredients.
 
-Start at [[markdown-wiki-tools/src/markdown_wiki_tools/index.py#load_articles]]. See the [system handbook](https://wikip-co.github.io/wikip-research-project/) for handoffs and [component diagrams](https://github.com/wikip-co/markdown-wiki-tools/tree/9cfdf4472b31992cc099703e87fb02f1aa348267/docs/diagrams) for the local flow.
+Start at [[markdown-wiki-tools/src/markdown_wiki_tools/index.py#load_articles]]. See the [system handbook](https://wikip-co.github.io/wikip-research-project/) for handoffs and [component diagrams](https://github.com/wikip-co/markdown-wiki-tools/tree/f467d87338e98f5099e867d81db90c71ae81432b/docs/diagrams) for the local flow.
 
 ## Verification
 
@@ -22,4 +22,4 @@ Trace one operation across the commands and the component diagrams.
 - [[markdown-wiki-tools-diagrams|Architecture and behavior]]
 - [All components](https://wikip-co.github.io/wikip-research-project/repositories/)
 
-[Source at 9cfdf4472b](https://github.com/wikip-co/markdown-wiki-tools/blob/9cfdf4472b31992cc099703e87fb02f1aa348267/lat.md/lat.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+[Source at f467d87338](https://github.com/wikip-co/markdown-wiki-tools/blob/f467d87338e98f5099e867d81db90c71ae81432b/lat.md/lat.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)

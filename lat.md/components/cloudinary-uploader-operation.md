@@ -16,4 +16,4 @@ An existing asset may already be referenced elsewhere. Avoid replacing or deleti
 
 See [[cloudinary-uploader-diagrams|the system views]] and [[cloudinary-uploader|the component overview]].
 
-[Source at 22ea26ee7e](https://github.com/wikip-co/cloudinary-uploader/blob/22ea26ee7e81eb04f85f59c826f8acd1dcc1682a/lat.md/operation.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+[Source at 6f5422fd48](https://github.com/wikip-co/cloudinary-uploader/blob/6f5422fd4885e79177d09dba9642feb6bf572d89/lat.md/operation.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)

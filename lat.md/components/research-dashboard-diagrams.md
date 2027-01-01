@@ -1,6 +1,6 @@
 # research-dashboard diagrams
 
-Follow [[research-dashboard-operation|the operating guide]] alongside these views. The [editable gallery](https://github.com/wikip-co/research-dashboard/tree/48d0bb48ba79aa603ae0a36affff268b4eba0272/docs/diagrams) includes the source models and verification notes.
+Follow [[research-dashboard-operation|the operating guide]] alongside these views. The [editable gallery](https://github.com/wikip-co/research-dashboard/tree/a0558a2d4db1fd97c2ef23926cdf90c8c1060b2a/docs/diagrams) includes the source models and verification notes.
 
 ## Architecture
 
@@ -44,4 +44,4 @@ Track an edit from a private source to an export.
 
 ![research-dashboard Review and export](../assets/research-dashboard-decisions.png)
 
-[Source at 48d0bb48ba](https://github.com/wikip-co/research-dashboard/blob/48d0bb48ba79aa603ae0a36affff268b4eba0272/lat.md/diagrams.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+[Source at a0558a2d4d](https://github.com/wikip-co/research-dashboard/blob/a0558a2d4db1fd97c2ef23926cdf90c8c1060b2a/lat.md/diagrams.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)

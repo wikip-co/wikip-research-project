@@ -18,4 +18,4 @@ See [[wikip-co-diagrams|the system views]] and [[wikip-co|the component overview
 
 [[wikip.co/tests/test_prepare_content.py#Preparation]] exercises the timestamp rules using a disposable checkout.
 
-[Source at e3d010aa63](https://github.com/wikip-co/wikip.co/blob/e3d010aa63a33b32f75e436140160372f45aebbb/lat.md/operation.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+[Source at e3a2990137](https://github.com/wikip-co/wikip.co/blob/e3a299013738262af732245d01938f0de9f83e7d/lat.md/operation.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)

@@ -1,6 +1,6 @@
 # wiki-research-publisher diagrams
 
-Follow [[wiki-research-publisher-operation|the operating guide]] alongside these views. The [editable gallery](https://github.com/wikip-co/wiki-research-publisher/tree/9af8a68a7d5de307f9886e2af723d2176df3aa59/docs/diagrams) includes the source models and verification notes.
+Follow [[wiki-research-publisher-operation|the operating guide]] alongside these views. The [editable gallery](https://github.com/wikip-co/wiki-research-publisher/tree/a9aa08dcd078f56e131092c6dbfe7af6a81cf4c0/docs/diagrams) includes the source models and verification notes.
 
 ## Architecture
 
@@ -38,4 +38,4 @@ Inspect the modeled transitions alongside the bounded verification report.
 
 ![wiki-research-publisher Checked statechart](../assets/wiki-research-publisher-statechart.png)
 
-[Source at 9af8a68a7d](https://github.com/wikip-co/wiki-research-publisher/blob/9af8a68a7d5de307f9886e2af723d2176df3aa59/lat.md/diagrams.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+[Source at a9aa08dcd0](https://github.com/wikip-co/wiki-research-publisher/blob/a9aa08dcd078f56e131092c6dbfe7af6a81cf4c0/lat.md/diagrams.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)

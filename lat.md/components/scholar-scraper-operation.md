@@ -16,4 +16,4 @@ If a PDF looks successful, inspect the extracted text for the actual paper. Comp
 
 See [[scholar-scraper-diagrams|the system views]] and [[scholar-scraper|the component overview]].
 
-[Source at 3be92bc57c](https://github.com/wikip-co/scholar-scraper/blob/3be92bc57cf6f2d245feb1880668b02ee706814e/lat.md/operation.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+[Source at 73ca3416ee](https://github.com/wikip-co/scholar-scraper/blob/73ca3416ee3d94e6b26593ffd76b6b31d3cddf47/lat.md/operation.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)

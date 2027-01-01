@@ -16,4 +16,4 @@ Triage records an editorial preference. A later alert should retain it. Marking 
 
 See [[scholar-alerts-diagrams|the system views]] and [[scholar-alerts|the component overview]].
 
-[Source at 32115157e6](https://github.com/wikip-co/scholar-alerts/blob/32115157e628eb128cddfe518cbf39cafbfb41d2/lat.md/operation.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+[Source at 24c24fb5f4](https://github.com/wikip-co/scholar-alerts/blob/24c24fb5f4072ded6925d607acd2b112147efa05/lat.md/operation.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)

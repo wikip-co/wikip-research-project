@@ -16,4 +16,4 @@ If the receipt is valid but the excerpt is missing, compare normalization and co
 
 See [[source-archiver-diagrams|the system views]] and [[source-archiver|the component overview]].
 
-[Source at 749b567d2b](https://github.com/wikip-co/source-archiver/blob/749b567d2bce677f1c97b4d4fce659e614047ba9/lat.md/operation.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+[Source at ea445996a0](https://github.com/wikip-co/source-archiver/blob/ea445996a095d0f774606f7b0dfa519a7c05d86f/lat.md/operation.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)

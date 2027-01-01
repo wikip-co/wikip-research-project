@@ -1,6 +1,6 @@
 # markdown-wiki-tools diagrams
 
-Follow [[markdown-wiki-tools-operation|the operating guide]] alongside these views. The [editable gallery](https://github.com/wikip-co/markdown-wiki-tools/tree/9cfdf4472b31992cc099703e87fb02f1aa348267/docs/diagrams) includes the source models and verification notes.
+Follow [[markdown-wiki-tools-operation|the operating guide]] alongside these views. The [editable gallery](https://github.com/wikip-co/markdown-wiki-tools/tree/f467d87338e98f5099e867d81db90c71ae81432b/docs/diagrams) includes the source models and verification notes.
 
 ## Architecture
 
@@ -38,4 +38,4 @@ Inspect the modeled transitions alongside the bounded verification report.
 
 ![markdown-wiki-tools Checked statechart](../assets/markdown-wiki-tools-statechart.png)
 
-[Source at 9cfdf4472b](https://github.com/wikip-co/markdown-wiki-tools/blob/9cfdf4472b31992cc099703e87fb02f1aa348267/lat.md/diagrams.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+[Source at f467d87338](https://github.com/wikip-co/markdown-wiki-tools/blob/f467d87338e98f5099e867d81db90c71ae81432b/lat.md/diagrams.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)

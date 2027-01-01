@@ -16,4 +16,4 @@ Validate an instruction change on a read-only fixture. Check whether the agent f
 
 See [[research-skills-diagrams|the system views]] and [[research-skills|the component overview]].
 
-[Source at a9677ea7d8](https://github.com/wikip-co/research-skills/blob/a9677ea7d82b0af65ee6602700ba5a6f6c05591a/lat.md/operation.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+[Source at fd7a374f55](https://github.com/wikip-co/research-skills/blob/fd7a374f55282ac50e5bae7aff24aa902f9ca78c/lat.md/operation.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
