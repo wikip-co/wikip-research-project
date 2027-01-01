@@ -1,6 +1,6 @@
 # local-inference-setup diagrams
 
-Follow [[local-inference-setup-operation|the operating guide]] alongside these views. The [editable gallery](https://github.com/wikip-co/local-inference-setup/tree/0bdcef3e79ee5c2556113f7e633ea074b589c5d2/docs/diagrams) includes the source models and verification notes.
+Follow [[local-inference-setup-operation|the operating guide]] alongside these views. The [editable gallery](https://github.com/wikip-co/local-inference-setup/tree/e5686cc4ca1ca631b2e17ec78e331ffa01a8ca76/docs/diagrams) includes the source models and verification notes.
 
 ## Architecture
 
@@ -38,4 +38,4 @@ Inspect the modeled transitions alongside the bounded verification report.
 
 ![local-inference-setup Checked statechart](../assets/local-inference-setup-statechart.png)
 
-[Source at 0bdcef3e79](https://github.com/wikip-co/local-inference-setup/blob/0bdcef3e79ee5c2556113f7e633ea074b589c5d2/lat.md/diagrams.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+[Source at e5686cc4ca](https://github.com/wikip-co/local-inference-setup/blob/e5686cc4ca1ca631b2e17ec78e331ffa01a8ca76/lat.md/diagrams.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)

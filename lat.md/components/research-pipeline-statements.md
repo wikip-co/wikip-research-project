@@ -79,4 +79,4 @@ The optional cleanup pass removes a trailing citation marker only when it occurs
 
 Use `python3 evals/audit_reading.py "$RUN" "$NEW_DIRECTORY"` with the frozen input, score log and ranking receipts. [[research-pipeline/evals/audit_reading.py#run]] compares three and four places per paper without model calls. Hybrid retains two separate three-place lists. The optional `--second-look` audit uses local Qwen and a page catalog. It stores additions separately and excludes them from the ranking comparison.
 
-[Source at 15891081a2](https://github.com/wikip-co/research-pipeline/blob/15891081a2ef3c75cc2454556f5af892a0bb9c74/lat.md/statements.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+[Source at f6aa253d1f](https://github.com/wikip-co/research-pipeline/blob/f6aa253d1fd09ff855527254db7758898661fbb0/lat.md/statements.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)

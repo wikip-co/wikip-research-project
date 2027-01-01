@@ -32,4 +32,4 @@ Add `--suggest-topics` in an environment with the pinned local biomedical encode
 
 See [[research-pipeline-statements|reading options and independent comparison]] for the private evaluation procedure.
 
-[Source at 15891081a2](https://github.com/wikip-co/research-pipeline/blob/15891081a2ef3c75cc2454556f5af892a0bb9c74/lat.md/operation.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+[Source at f6aa253d1f](https://github.com/wikip-co/research-pipeline/blob/f6aa253d1fd09ff855527254db7758898661fbb0/lat.md/operation.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)

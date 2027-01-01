@@ -18,4 +18,4 @@ See [[local-inference-setup-diagrams|the system views]] and [[local-inference-se
 
 The decision adapter checks the state, question instructions and attention layout in [[local-inference-setup/scripts/nemotron-server.py#validate]] before calling the model.
 
-[Source at 0bdcef3e79](https://github.com/wikip-co/local-inference-setup/blob/0bdcef3e79ee5c2556113f7e633ea074b589c5d2/lat.md/operation.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+[Source at e5686cc4ca](https://github.com/wikip-co/local-inference-setup/blob/e5686cc4ca1ca631b2e17ec78e331ffa01a8ca76/lat.md/operation.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)

@@ -6,7 +6,7 @@ Manage local inference profiles, health checks and model services used by the co
 
 Inspect installed overrides before profile changes. Record the expected model identity, prior service state and cold start deadline. Preserve the working rollback path.
 
-Start at [[local-inference-setup/scripts/install-systemd.sh]]. See the [system handbook](https://wikip-co.github.io/wikip-research-project/) for handoffs and [component diagrams](https://github.com/wikip-co/local-inference-setup/tree/0bdcef3e79ee5c2556113f7e633ea074b589c5d2/docs/diagrams) for the local flow.
+Start at [[local-inference-setup/scripts/install-systemd.sh]]. See the [system handbook](https://wikip-co.github.io/wikip-research-project/) for handoffs and [component diagrams](https://github.com/wikip-co/local-inference-setup/tree/e5686cc4ca1ca631b2e17ec78e331ffa01a8ca76/docs/diagrams) for the local flow.
 
 ## Verification
 
@@ -22,4 +22,4 @@ Trace one operation across the commands and the component diagrams.
 - [[local-inference-setup-diagrams|Architecture and behavior]]
 - [All components](https://wikip-co.github.io/wikip-research-project/repositories/)
 
-[Source at 0bdcef3e79](https://github.com/wikip-co/local-inference-setup/blob/0bdcef3e79ee5c2556113f7e633ea074b589c5d2/lat.md/lat.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+[Source at e5686cc4ca](https://github.com/wikip-co/local-inference-setup/blob/e5686cc4ca1ca631b2e17ec78e331ffa01a8ca76/lat.md/lat.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)

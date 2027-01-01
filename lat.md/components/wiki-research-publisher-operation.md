@@ -16,4 +16,4 @@ If a matching PR exists, compare its diff and destination. A network failure aft
 
 See [[wiki-research-publisher-diagrams|the system views]] and [[wiki-research-publisher|the component overview]].
 
-[Source at a9aa08dcd0](https://github.com/wikip-co/wiki-research-publisher/blob/a9aa08dcd078f56e131092c6dbfe7af6a81cf4c0/lat.md/operation.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+[Source at bedf68d74d](https://github.com/wikip-co/wiki-research-publisher/blob/bedf68d74dd2491c7201ac9652d468c89eb1eb6b/lat.md/operation.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)

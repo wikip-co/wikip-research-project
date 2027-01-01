@@ -10,7 +10,7 @@ Keep human triage when a later message repeats a paper. Filter stored identifier
 
 Compare the number of new message IDs with the number of article records. Replay a duplicate fixture and inspect the previous selection.
 
-[[scholar-alerts/src/scholar_alerts/store.py#AlertStore|Intake entry]] · [Diagrams](https://github.com/wikip-co/scholar-alerts/tree/24c24fb5f4072ded6925d607acd2b112147efa05/docs/diagrams) · [Latest source](https://github.com/wikip-co/scholar-alerts)
+[[scholar-alerts/src/scholar_alerts/store.py#AlertStore|Intake entry]] · [Diagrams](https://github.com/wikip-co/scholar-alerts/tree/5234ab24580dcc1cc724be4f08a2245b1977c7d2/docs/diagrams) · [Latest source](https://github.com/wikip-co/scholar-alerts)
 
 [[components/scholar-alerts|Integrated guide]] · [Standalone documentation](https://wikip-co.github.io/scholar-alerts/)
 
@@ -22,7 +22,7 @@ An HTTP response can contain a challenge or a preview. Compare the returned titl
 
 Compare extracted text with a fixture before changing backend order. A final backend label does not count earlier attempts.
 
-[[scholar-scraper/src/scholar_scraper/pipeline.py#scrape_article|Retrieval entry]] · [Diagrams](https://github.com/wikip-co/scholar-scraper/tree/73ca3416ee3d94e6b26593ffd76b6b31d3cddf47/docs/diagrams) · [Latest source](https://github.com/wikip-co/scholar-scraper)
+[[scholar-scraper/src/scholar_scraper/pipeline.py#scrape_article|Retrieval entry]] · [Diagrams](https://github.com/wikip-co/scholar-scraper/tree/89f3f30729ac4c5531a870f53db196bc0996c55f/docs/diagrams) · [Latest source](https://github.com/wikip-co/scholar-scraper)
 
 [[components/scholar-scraper|Integrated guide]] · [Standalone documentation](https://wikip-co.github.io/scholar-scraper/)
 
@@ -34,7 +34,7 @@ A matching hash establishes byte identity. Check article identity and usable tex
 
 Run an altered-file fixture and a wrong-title fixture. Public sharing needs a separate decision about rights and access.
 
-[[source-archiver/src/source_archiver/verify.py#verify|Evidence entry]] · [Diagrams](https://github.com/wikip-co/source-archiver/tree/ea445996a095d0f774606f7b0dfa519a7c05d86f/docs/diagrams) · [Latest source](https://github.com/wikip-co/source-archiver)
+[[source-archiver/src/source_archiver/verify.py#verify|Evidence entry]] · [Diagrams](https://github.com/wikip-co/source-archiver/tree/eb480c555c4cc42a160cf5246e7a4b4fadd07a64/docs/diagrams) · [Latest source](https://github.com/wikip-co/source-archiver)
 
 [[components/source-archiver|Integrated guide]] · [Standalone documentation](https://wikip-co.github.io/source-archiver/)
 
@@ -46,7 +46,7 @@ Use the design and scope together. A review can describe prior laboratory findin
 
 Compare the title, abstract and publication type signals. Check whether a change turns a methods description into a finding.
 
-[[study-type-classifier/src/study_type_classifier/classifier.py#classify_study_type|Evidence entry]] · [Diagrams](https://github.com/wikip-co/study-type-classifier/tree/2aeb15010fd395552261303e42a0d6f452577b48/docs/diagrams) · [Latest source](https://github.com/wikip-co/study-type-classifier)
+[[study-type-classifier/src/study_type_classifier/classifier.py#classify_study_type|Evidence entry]] · [Diagrams](https://github.com/wikip-co/study-type-classifier/tree/e14418f9c5617bc510403ea6331af41987daba17/docs/diagrams) · [Latest source](https://github.com/wikip-co/study-type-classifier)
 
 [[components/study-type-classifier|Integrated guide]] · [Standalone documentation](https://wikip-co.github.io/study-type-classifier/)
 
@@ -58,7 +58,7 @@ The index follows the content checkout. Refresh it after page changes. A similar
 
 Compare a cached lookup with a fresh parse and inspect the matching reference. Keep ambiguous names for an editor.
 
-[[markdown-wiki-tools/src/markdown_wiki_tools/index.py#load_articles|Placement entry]] · [Diagrams](https://github.com/wikip-co/markdown-wiki-tools/tree/f467d87338e98f5099e867d81db90c71ae81432b/docs/diagrams) · [Latest source](https://github.com/wikip-co/markdown-wiki-tools)
+[[markdown-wiki-tools/src/markdown_wiki_tools/index.py#load_articles|Placement entry]] · [Diagrams](https://github.com/wikip-co/markdown-wiki-tools/tree/909f94dab3aab6614e296804b8975059a757809a/docs/diagrams) · [Latest source](https://github.com/wikip-co/markdown-wiki-tools)
 
 [[components/markdown-wiki-tools|Integrated guide]] · [Standalone documentation](https://wikip-co.github.io/markdown-wiki-tools/)
 
@@ -70,7 +70,7 @@ Bind every suggestion to a verified source and a stable range in normalized text
 
 Compare the same archived input before and after a parser change. A successful quote check cannot establish whether a paraphrase is accurate.
 
-[[research-pipeline/lib/controller.py#Job|Orchestration entry]] · [Diagrams](https://github.com/wikip-co/research-pipeline/tree/15891081a2ef3c75cc2454556f5af892a0bb9c74/docs/diagrams) · [Latest source](https://github.com/wikip-co/research-pipeline)
+[[research-pipeline/lib/controller.py#Job|Orchestration entry]] · [Diagrams](https://github.com/wikip-co/research-pipeline/tree/f6aa253d1fd09ff855527254db7758898661fbb0/docs/diagrams) · [Latest source](https://github.com/wikip-co/research-pipeline)
 
 [[components/research-pipeline|Integrated guide]] · [Standalone documentation](https://wikip-co.github.io/research-pipeline/)
 
@@ -82,7 +82,7 @@ Check the source digest and latest edit version before appending. Export only cu
 
 Inspect the original wording, quotation and surrounding context. Compare evidence JSON with the grouped outline. The running application has no user authentication and belongs on a trusted network.
 
-[[research-dashboard/extracts.py#save|Editorial review entry]] · [Diagrams](https://github.com/wikip-co/research-dashboard/tree/32a96b441de62fa2f87b7f945d8ea21cb7fd1569/docs/diagrams) · [Latest source](https://github.com/wikip-co/research-dashboard)
+[[research-dashboard/extracts.py#save|Editorial review entry]] · [Diagrams](https://github.com/wikip-co/research-dashboard/tree/208b3695b3d35d7028183e181395e904e1cb31a9/docs/diagrams) · [Latest source](https://github.com/wikip-co/research-dashboard)
 
 [[components/research-dashboard|Integrated guide]] · [Standalone documentation](https://wikip-co.github.io/research-dashboard/)
 
@@ -94,7 +94,7 @@ Review destination, duplicate references and the diff before publication. An acc
 
 Compare the base revision and proposed patch. Check the pull request receipt separately from a merged page and its deployment.
 
-[[wiki-research-publisher/src/wiki_research_publisher/pipeline.py#run_publish|Publication entry]] · [Diagrams](https://github.com/wikip-co/wiki-research-publisher/tree/a9aa08dcd078f56e131092c6dbfe7af6a81cf4c0/docs/diagrams) · [Latest source](https://github.com/wikip-co/wiki-research-publisher)
+[[wiki-research-publisher/src/wiki_research_publisher/pipeline.py#run_publish|Publication entry]] · [Diagrams](https://github.com/wikip-co/wiki-research-publisher/tree/bedf68d74dd2491c7201ac9652d468c89eb1eb6b/docs/diagrams) · [Latest source](https://github.com/wikip-co/wiki-research-publisher)
 
 [[components/wiki-research-publisher|Integrated guide]] · [Standalone documentation](https://wikip-co.github.io/wiki-research-publisher/)
 
@@ -118,7 +118,7 @@ Inspect installed overrides before profile changes. Record the expected model id
 
 Verify the expected model after readiness. Distinguish a warm restart from an uncached read and measure device reads separately from wall time.
 
-[[local-inference-setup/scripts/install-systemd.sh|Inference entry]] · [Diagrams](https://github.com/wikip-co/local-inference-setup/tree/0bdcef3e79ee5c2556113f7e633ea074b589c5d2/docs/diagrams) · [Latest source](https://github.com/wikip-co/local-inference-setup)
+[[local-inference-setup/scripts/install-systemd.sh|Inference entry]] · [Diagrams](https://github.com/wikip-co/local-inference-setup/tree/e5686cc4ca1ca631b2e17ec78e331ffa01a8ca76/docs/diagrams) · [Latest source](https://github.com/wikip-co/local-inference-setup)
 
 [[components/local-inference-setup|Integrated guide]] · [Standalone documentation](https://wikip-co.github.io/local-inference-setup/)
 
@@ -130,7 +130,7 @@ Inspect the link target and active tool versions before installation. A skill do
 
 Check that the resolved skill points into this checkout. Validate each executable separately before submitting a job.
 
-[[research-skills/scripts/install-links.sh|Automation entry]] · [Diagrams](https://github.com/wikip-co/research-skills/tree/fd7a374f55282ac50e5bae7aff24aa902f9ca78c/docs/diagrams) · [Latest source](https://github.com/wikip-co/research-skills)
+[[research-skills/scripts/install-links.sh|Automation entry]] · [Diagrams](https://github.com/wikip-co/research-skills/tree/55727e9643d57d868b77f38e7e1d667adeaf13bf/docs/diagrams) · [Latest source](https://github.com/wikip-co/research-skills)
 
 [[components/research-skills|Integrated guide]] · [Standalone documentation](https://wikip-co.github.io/research-skills/)
 
@@ -152,6 +152,6 @@ The preparation step selects which content reaches the generated site. Keep docu
 
 Exercise the preparation boundary test and verify the rendered page against its intended content revision.
 
-[[wikip.co/scripts/prepare-content|Distribution entry]] · [Diagrams](https://github.com/wikip-co/wikip.co/tree/e3a299013738262af732245d01938f0de9f83e7d/docs/diagrams) · [Latest source](https://github.com/wikip-co/wikip.co)
+[[wikip.co/scripts/prepare-content|Distribution entry]] · [Diagrams](https://github.com/wikip-co/wikip.co/tree/805b1ece9585545cbf83b71d0aa787b4df8ee6ee/docs/diagrams) · [Latest source](https://github.com/wikip-co/wikip.co)
 
 [[components/wikip-co|Integrated guide]] · [Standalone documentation](https://wikip-co.github.io/wikip.co/)

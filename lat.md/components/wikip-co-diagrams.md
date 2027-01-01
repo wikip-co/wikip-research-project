@@ -1,6 +1,6 @@
 # wikip.co diagrams
 
-Follow [[wikip-co-operation|the operating guide]] alongside these views. The [editable gallery](https://github.com/wikip-co/wikip.co/tree/e3a299013738262af732245d01938f0de9f83e7d/docs/diagrams) includes the source models and verification notes.
+Follow [[wikip-co-operation|the operating guide]] alongside these views. The [editable gallery](https://github.com/wikip-co/wikip.co/tree/805b1ece9585545cbf83b71d0aa787b4df8ee6ee/docs/diagrams) includes the source models and verification notes.
 
 ## Architecture
 
@@ -38,4 +38,4 @@ Inspect the modeled transitions alongside the bounded verification report.
 
 ![wikip.co Checked statechart](../assets/wikip-co-statechart.png)
 
-[Source at e3a2990137](https://github.com/wikip-co/wikip.co/blob/e3a299013738262af732245d01938f0de9f83e7d/lat.md/diagrams.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+[Source at 805b1ece95](https://github.com/wikip-co/wikip.co/blob/805b1ece9585545cbf83b71d0aa787b4df8ee6ee/lat.md/diagrams.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)

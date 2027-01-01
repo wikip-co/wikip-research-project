@@ -6,7 +6,7 @@ Coordinate retrieval, verification, writing and audit for one paper at a time. P
 
 Bind every suggestion to a verified source and a stable range in normalized text. Rank highlights separately from collecting statements. Retain null results and the experimental model.
 
-Start at [[research-pipeline/lib/controller.py#Job]]. See the [system handbook](https://wikip-co.github.io/wikip-research-project/) for handoffs and [component diagrams](https://github.com/wikip-co/research-pipeline/tree/15891081a2ef3c75cc2454556f5af892a0bb9c74/docs/diagrams) for the local flow.
+Start at [[research-pipeline/lib/controller.py#Job]]. See the [system handbook](https://wikip-co.github.io/wikip-research-project/) for handoffs and [component diagrams](https://github.com/wikip-co/research-pipeline/tree/f6aa253d1fd09ff855527254db7758898661fbb0/docs/diagrams) for the local flow.
 
 ## Verification
 
@@ -28,4 +28,4 @@ Trace one operation across the commands and the component diagrams.
 - [[research-pipeline-diagrams|Architecture and behavior]]
 - [All components](https://wikip-co.github.io/wikip-research-project/repositories/)
 
-[Source at 15891081a2](https://github.com/wikip-co/research-pipeline/blob/15891081a2ef3c75cc2454556f5af892a0bb9c74/lat.md/lat.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+[Source at f6aa253d1f](https://github.com/wikip-co/research-pipeline/blob/f6aa253d1fd09ff855527254db7758898661fbb0/lat.md/lat.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)

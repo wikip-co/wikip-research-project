@@ -16,4 +16,4 @@ Pass the resulting design and population to the controller with the source. A cl
 
 See [[study-type-classifier-diagrams|the system views]] and [[study-type-classifier|the component overview]].
 
-[Source at 2aeb15010f](https://github.com/wikip-co/study-type-classifier/blob/2aeb15010fd395552261303e42a0d6f452577b48/lat.md/operation.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+[Source at e14418f9c5](https://github.com/wikip-co/study-type-classifier/blob/e14418f9c5617bc510403ea6331af41987daba17/lat.md/operation.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)

@@ -18,10 +18,17 @@ else:
     for k, r in records.items():
         if k.startswith("EXP"):
             print(k, r["status"].ljust(12), r["title"])
-    for n in ("EXP-0009", "EXP-0011"):
-        m = records[n]["results"]
-        print(
-            n,
-            "articles with suggestions per verified source",
-            f"{100 * m['with_suggestions'] / (m['full'] + m['abstract']):.1f}%",
-        )
+    for n in sorted(k for k in records if k.startswith("EXP")):
+        m = records[n].get("results") or {}
+        if "with_suggestions" in m and (m.get("full", 0) + m.get("abstract", 0)) > 0:
+            print(
+                n,
+                "articles with suggestions per verified source",
+                f"{100 * m['with_suggestions'] / (m['full'] + m['abstract']):.1f}%",
+            )
+        elif "unchanged_per_hour" in m:
+            print(
+                n,
+                "unchanged keeps per active hour",
+                f"{m['unchanged_per_hour']} ({m.get('unchanged')}/{m.get('ratings')} unchanged)",
+            )

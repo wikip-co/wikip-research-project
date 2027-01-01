@@ -1,6 +1,6 @@
 # scholar-scraper diagrams
 
-Follow [[scholar-scraper-operation|the operating guide]] alongside these views. The [editable gallery](https://github.com/wikip-co/scholar-scraper/tree/73ca3416ee3d94e6b26593ffd76b6b31d3cddf47/docs/diagrams) includes the source models and verification notes.
+Follow [[scholar-scraper-operation|the operating guide]] alongside these views. The [editable gallery](https://github.com/wikip-co/scholar-scraper/tree/89f3f30729ac4c5531a870f53db196bc0996c55f/docs/diagrams) includes the source models and verification notes.
 
 ## Architecture
 
@@ -38,4 +38,4 @@ Inspect the modeled transitions alongside the bounded verification report.
 
 ![scholar-scraper Checked statechart](../assets/scholar-scraper-statechart.png)
 
-[Source at 73ca3416ee](https://github.com/wikip-co/scholar-scraper/blob/73ca3416ee3d94e6b26593ffd76b6b31d3cddf47/lat.md/diagrams.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+[Source at 89f3f30729](https://github.com/wikip-co/scholar-scraper/blob/89f3f30729ac4c5531a870f53db196bc0996c55f/lat.md/diagrams.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)

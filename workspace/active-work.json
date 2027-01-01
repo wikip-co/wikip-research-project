@@ -1,7 +1,8 @@
 {
   "as_of": "2027-01-01",
-  "phase": "Audit the integrated workflow, then implement the five production priorities",
+  "phase": "P0/P1 audit blockers resolved and Priorities 1-5 implemented locally; awaiting EXP-0033 human review and live host reconciliation",
   "recent": [
+    "ADR-0018",
     "EXP-0033",
     "ADR-0017",
     "EXP-0029",
@@ -11,20 +12,19 @@
     "EXP-0028",
     "ADR-0016",
     "EXP-0027",
-    "ADR-0015",
-    "EXP-0024"
+    "ADR-0015"
   ],
   "work": [
     {
-      "record": "ADR-0017",
+      "record": "ADR-0018",
       "owners": [
         "research-dashboard",
         "research-pipeline",
         "markdown-wiki-tools",
         "wiki-research-publisher"
       ],
-      "state": "1 · Private preview available",
-      "next": "Build reversible multi-paper composition, citation reuse, an exact page diff and approval tied to evidence and base revision. Test a single proposed change in isolation."
+      "state": "1 · Reversible composition, exact diff and mock proposal verified",
+      "next": "Exercise interactive composition on additional multi-paper destinations and authorize real publication transport separately when ready."
     },
     {
       "record": "EXP-0032",
@@ -32,8 +32,8 @@
         "research-pipeline",
         "research-dashboard"
       ],
-      "state": "2 · Contextual corrections still need review",
-      "next": "Build a source-backed glossary for abbreviations, experimental groups, populations and comparators. Check the 18 recovered suggestions separately, including the four previously empty cases."
+      "state": "2 · Source-backed paper glossary implemented and evaluated",
+      "next": "Review surfaced glossary suggestions in the statement desk; keep default p-value stripping off so EXP-0025 unchanged keeps remain 0 modified."
     },
     {
       "record": "EXP-0033",
@@ -41,8 +41,8 @@
         "research-pipeline",
         "research-dashboard"
       ],
-      "state": "3 · New comparison proposed",
-      "next": "Prepare 60 unseen papers for current, Clef and Balanced at three places. Keep the five-method replication frozen. Collect independent human decisions before choosing defaults."
+      "state": "3 · Three-method runner built and 60 unseen articles frozen privately",
+      "next": "Run intake and staging on the frozen private manifest when GPU services are started, then collect independent human ratings at /comparisons?round=exp0033."
     },
     {
       "record": "ADR-0016",
@@ -51,8 +51,8 @@
         "research-dashboard",
         "research-pipeline"
       ],
-      "state": "4 · Page overrides and hierarchical headings available",
-      "next": "Test confirmed aliases and relationships, ambiguous mixtures and stale choices. Compare catalog-only placement with optional biomedical embeddings."
+      "state": "4 · Catalog-first taxonomy and confirmed mappings implemented",
+      "next": "Catalog-only matching reached 94.7% top-1 on the local placement benchmark with 0 wrong auto-matches; keep biomedical embeddings optional."
     },
     {
       "record": "ADR-0010",
@@ -63,8 +63,8 @@
         "content",
         "wikip.co"
       ],
-      "state": "5 · Statement effort measured",
-      "next": "Measure approved contributions per active hour across the whole workflow. Reconcile delivery separately. Start with simulated receipts and failures."
+      "state": "5 · Twelve-stage workflow metrics and synthetic receipt reconciliation verified",
+      "next": "Feed real pull request, merge and deployment receipts into workflow_events once live publication is separately authorized."
     },
     {
       "record": "EXP-0021",
@@ -72,7 +72,7 @@
         "research-pipeline"
       ],
       "state": "offline restore and competing writes verified",
-      "next": "Keep the live desk authoritative. Test production-scale durability and plan reversible cutover only if the offline index proves useful."
+      "next": "Keep the live desk authoritative. Plan reversible cutover only if production scale warrants it."
     },
     {
       "record": "EXP-0007",
@@ -85,10 +85,10 @@
     }
   ],
   "issues": [
-    "Exact source matches do not establish paraphrase fidelity.",
-    "Some abbreviated names still require context checks.",
-    "Balanced lists can miss closing passages at four slots. Human effort and fidelity for this option remain unmeasured.",
-    "The independent pool used no explicit limitation labels. Check whether qualifications survive and improve extraction of distinct negative findings."
+    "Live host systemd units still carry legacy 98-qwen4-dd6b0fa.conf (--host 0.0.0.0); run local-inference-setup/scripts/install-systemd.sh --profile qwen4-35b-a3b --reconcile after confirming loopback-only binding.",
+    "Live alerts.db still contains historical /full and /abstract DOI suffixes and raw_metadata_json body payloads; back up and run scholar-alerts repair-dois before vacuuming.",
+    "EXP-0033 human ratings remain pending until the frozen 60-paper manifest is extracted and reviewed.",
+    "Exact source matches do not establish paraphrase fidelity; independent fact-checking remains necessary."
   ],
   "entry_points": [
     "HANDOFF.md",

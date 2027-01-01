@@ -1,6 +1,6 @@
 # research-skills diagrams
 
-Follow [[research-skills-operation|the operating guide]] alongside these views. The [editable gallery](https://github.com/wikip-co/research-skills/tree/fd7a374f55282ac50e5bae7aff24aa902f9ca78c/docs/diagrams) includes the source models and verification notes.
+Follow [[research-skills-operation|the operating guide]] alongside these views. The [editable gallery](https://github.com/wikip-co/research-skills/tree/55727e9643d57d868b77f38e7e1d667adeaf13bf/docs/diagrams) includes the source models and verification notes.
 
 ## Architecture
 
@@ -38,4 +38,4 @@ Inspect the modeled transitions alongside the bounded verification report.
 
 ![research-skills Checked statechart](../assets/research-skills-statechart.png)
 
-[Source at fd7a374f55](https://github.com/wikip-co/research-skills/blob/fd7a374f55282ac50e5bae7aff24aa902f9ca78c/lat.md/diagrams.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+[Source at 55727e9643](https://github.com/wikip-co/research-skills/blob/55727e9643d57d868b77f38e7e1d667adeaf13bf/lat.md/diagrams.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)

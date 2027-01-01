@@ -19,3 +19,4 @@ Find the engineering rule, its cost and the evidence that would warrant changing
 - [[adr-0015|ADR-0015 · Test reading lists separately from article approval]] — Accepted
 - [[adr-0016|ADR-0016 · Separate the page subject from its heading path]] — Accepted
 - [[adr-0017|ADR-0017 · Preview kept evidence across papers and keep comparison decisions separate]] — Accepted
+- [[adr-0018|ADR-0018 · Reversible multi-paper composition, source-backed glossary, catalog-first taxonomy and simulated telemetry]] — Accepted

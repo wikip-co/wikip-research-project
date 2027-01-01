@@ -16,4 +16,4 @@ Inspect [[markdown-wiki-tools/src/markdown_wiki_tools/lint.py]] for formatting f
 
 See [[markdown-wiki-tools-diagrams|the system views]] and [[markdown-wiki-tools|the component overview]].
 
-[Source at f467d87338](https://github.com/wikip-co/markdown-wiki-tools/blob/f467d87338e98f5099e867d81db90c71ae81432b/lat.md/operation.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+[Source at 909f94dab3](https://github.com/wikip-co/markdown-wiki-tools/blob/909f94dab3aab6614e296804b8975059a757809a/lat.md/operation.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
