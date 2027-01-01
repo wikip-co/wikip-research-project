@@ -1,6 +1,6 @@
 # research-pipeline diagrams
 
-Follow [[research-pipeline-operation|the operating guide]] alongside these views. The [editable gallery](https://github.com/wikip-co/research-pipeline/tree/c0e31c8f749ce6067e0c33cf89f681695b62a0d0/docs/diagrams) includes the source models and verification notes.
+Follow [[research-pipeline-operation|the operating guide]] alongside these views. The [editable gallery](https://github.com/wikip-co/research-pipeline/tree/4cfa87e8b4b5236b7261195f03770c56f5c061f0/docs/diagrams) includes the source models and verification notes.
 
 ## Architecture
 
@@ -44,4 +44,4 @@ Trace each suggestion from a verified source to a review packet.
 
 ![research-pipeline Statement extraction](../assets/research-pipeline-sections.png)
 
-[Source at c0e31c8f74](https://github.com/wikip-co/research-pipeline/blob/c0e31c8f749ce6067e0c33cf89f681695b62a0d0/lat.md/diagrams.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+[Source at 4cfa87e8b4](https://github.com/wikip-co/research-pipeline/blob/4cfa87e8b4b5236b7261195f03770c56f5c061f0/lat.md/diagrams.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)

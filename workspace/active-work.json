@@ -2,6 +2,7 @@
   "as_of": "2027-01-01",
   "phase": "Independent reading lists · evaluation in progress",
   "recent": [
+    "ADR-0016",
     "EXP-0024",
     "EXP-0025",
     "EXP-0026",
@@ -10,6 +11,15 @@
     "EXP-0021"
   ],
   "work": [
+    {
+      "record": "ADR-0016",
+      "owners": [
+        "research-pipeline",
+        "research-dashboard"
+      ],
+      "state": "editor-selected parent headings available",
+      "next": "Inspect nested Markdown outlines and verify suggested destinations against the evidence."
+    },
     {
       "record": "EXP-0022",
       "owners": [

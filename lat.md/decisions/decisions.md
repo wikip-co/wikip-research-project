@@ -16,3 +16,4 @@ Find the engineering rule, its cost and the evidence that would warrant changing
 - [[adr-0012|ADR-0012 · Public engineering handbook]] — Accepted
 - [[adr-0013|ADR-0013 · Publish component guides and a locked handbook]] — Accepted
 - [[adr-0014|ADR-0014 · Read reviewed code inside the handbook]] — Accepted
+- [[adr-0016|ADR-0016 · Separate the page subject from its heading path]] — Accepted

@@ -38,4 +38,14 @@ The optional idle setting pauses after two minutes without interaction. Resume e
 
 After completion run `.venv/bin/python trials.py --round replication --effort`. [[research-dashboard/trials.py#effort]] counts each screen once overall, reports median and nearest-rank 90th percentile durations, and flags intervals over five minutes without deleting them. Older records lack phase timing. Use the separate article review metrics for actual draft acceptances. Trial ratings never approve a contribution.
 
-[Source at a971048280](https://github.com/wikip-co/research-dashboard/blob/a9710482808a4db9505d310ce0a047128752e61b/lat.md/operation.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+## Where statements belong
+
+Open Subject, headings and attribution. Subject proposes the natural item page. The desk checks titles, aliases and filenames. Confirm any unmatched or ambiguous destination before placing the statement.
+
+Topic is the most specific heading. Enter up to three parent headings from broad to narrow. Reuse a path saved for the same subject in the current review, select an existing page section, or choose a source suggestion when offered. Clear all parents to return to a flat heading. The path above the statement previews your choices.
+
+For example, place a laboratory observation under Nerve damage → Oxygen deprivation → Cell signaling. Retain the actual experimental model in the statement. The editor must check that the source supports the broader headings.
+
+Use Keep to include a statement in the private Markdown outline and evidence JSON. [[research-dashboard/extracts.py#markdown]] renders shared headings once per branch. [[research-dashboard/extracts.py#save]] records a new version. An older client omitting the path preserves it. Neither action edits a public article.
+
+[Source at 0872ac08f9](https://github.com/wikip-co/research-dashboard/blob/0872ac08f98f765497f953c2fc44afccf87b9f92/lat.md/operation.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)

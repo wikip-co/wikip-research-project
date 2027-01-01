@@ -46,4 +46,12 @@ Each method uses the same candidate pool. The first three current highlights, po
 
 [[research-pipeline/evals/replication.py#stage]] assigns a single list to each selected article. The example requests two abstracts and two full papers for each method. Articles without candidates for every method are ineligible for human assignment and remain in the intake counts. List length can provide a clue to the method. Use the separate replication round in the review desk.
 
-[Source at c0e31c8f74](https://github.com/wikip-co/research-pipeline/blob/c0e31c8f749ce6067e0c33cf89f681695b62a0d0/lat.md/statements.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+## Hierarchical topics
+
+A subject proposes a page. Within it, the topic is the specific heading. The private review record can add up to three broader headings in `topic_parents`, in order from broad to narrow.
+
+[[research-pipeline/evals/topic_paths.py#normalize]] checks each label separately. A slash in a pathway name stays within the label. [[research-pipeline/evals/topic_paths.py#outline]] combines shared ancestors without collapsing evidence. [[research-pipeline/evals/topic_paths.py#suggest]] offers a few optional starting points from the title and passage. The editor chooses which headings to save. A laboratory mechanism alone cannot establish a human indication.
+
+The mirror keeps paths separate within each subject. Historical records with a single topic remain valid. Editing a heading has no effect on the source range or article approval.
+
+[Source at 4cfa87e8b4](https://github.com/wikip-co/research-pipeline/blob/4cfa87e8b4b5236b7261195f03770c56f5c061f0/lat.md/statements.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)

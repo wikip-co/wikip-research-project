@@ -6,6 +6,14 @@ Independent reading lists · evaluation in progress · 2027-01-01
 
 These priorities reflect recorded evidence. Check the live desk before assuming a review is still pending.
 
+### Separate the page subject from its heading path
+
+[[decisions/adr-0016|ADR-0016]] · editor-selected parent headings available.
+
+Inspect nested Markdown outlines and verify suggested destinations against the evidence.
+
+Owners include research-pipeline, research-dashboard.
+
 ### Masked review of abstract statements
 
 [[experiments/exp-0022|EXP-0022]] · independent batch in progress.
@@ -66,4 +74,4 @@ Review these before interpreting a result.
 
 These records explain the current priorities.
 
-[[experiments/exp-0024|EXP-0024]] · [[experiments/exp-0025|EXP-0025]] · [[experiments/exp-0026|EXP-0026]] · [[experiments/exp-0022|EXP-0022]] · [[experiments/exp-0023|EXP-0023]] · [[experiments/exp-0021|EXP-0021]]
+[[decisions/adr-0016|ADR-0016]] · [[experiments/exp-0024|EXP-0024]] · [[experiments/exp-0025|EXP-0025]] · [[experiments/exp-0026|EXP-0026]] · [[experiments/exp-0022|EXP-0022]] · [[experiments/exp-0023|EXP-0023]] · [[experiments/exp-0021|EXP-0021]]

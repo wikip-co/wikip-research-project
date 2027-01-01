@@ -6,7 +6,7 @@ Present jobs, draft cards and independent statement samples. A saved keep update
 
 Check the source digest and latest edit version before appending. Export only current keeps. Count all measured intervals including repeated saves and skips.
 
-Start at [[research-dashboard/extracts.py#save]]. See the [system handbook](https://wikip-co.github.io/wikip-research-project/) for handoffs and [component diagrams](https://github.com/wikip-co/research-dashboard/tree/a9710482808a4db9505d310ce0a047128752e61b/docs/diagrams) for the local flow.
+Start at [[research-dashboard/extracts.py#save]]. See the [system handbook](https://wikip-co.github.io/wikip-research-project/) for handoffs and [component diagrams](https://github.com/wikip-co/research-dashboard/tree/0872ac08f98f765497f953c2fc44afccf87b9f92/docs/diagrams) for the local flow.
 
 ## Verification
 
@@ -28,4 +28,4 @@ Trace one operation across the commands and the component diagrams.
 - [[research-dashboard-diagrams|Architecture and behavior]]
 - [All components](https://wikip-co.github.io/wikip-research-project/repositories/)
 
-[Source at a971048280](https://github.com/wikip-co/research-dashboard/blob/a9710482808a4db9505d310ce0a047128752e61b/lat.md/lat.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+[Source at 0872ac08f9](https://github.com/wikip-co/research-dashboard/blob/0872ac08f98f765497f953c2fc44afccf87b9f92/lat.md/lat.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
