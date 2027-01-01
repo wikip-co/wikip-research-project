@@ -51,4 +51,18 @@ One editor kept 46 of 50 guided highlights. Only four were unchanged. The 168 su
 
 ![Edited, unchanged and skipped decisions across three reviews](assets/decisions.png)
 
-Use [[experiments/exp-0008|the calibration record]] to interpret the chart. The next [[experiments/exp-0012|blinded comparison]] needs an independent list of useful source statements to measure omissions. [Chart inputs and specifications](https://github.com/wikip-co/wikip-research-project/tree/main/diagrams) accompany both charts.
+Use [[experiments/exp-0008|the calibration record]] to interpret the chart. The [[experiments/exp-0012|abstract pilot]] used two preselected reference passages per verified source. [Chart inputs and specifications](https://github.com/wikip-co/wikip-research-project/tree/main/diagrams) accompany both charts.
+
+
+## Timed editorial comparisons
+
+One editor completed [[experiments/exp-0022|31 wording screens]] and [[experiments/exp-0023|two outline screens]]. Total active time was 62 minutes and 52 seconds. Identical lists shared a screen.
+
+| Selection and wording | Kept unchanged out of 24 | Edited | Skipped | Unsure | Median seconds per screen | Reference passages reached out of 16 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Current highlights | 18 | 4 | 2 | 0 | 60.6 | 12 |
+| Position and standalone wording | 21 | 2 | 1 | 0 | 30.0 | 11 |
+| Clef ranking and standalone wording | 22 | 2 | 0 | 0 | 29.5 | 11 |
+| Position and verbatim wording | 2 | 16 | 5 | 1 | 143.5 | 11 |
+
+The position rows isolate wording on the same ordered selections. One long review can dominate an hourly rate. The median gives each screen equal weight. A keep means the reviewer would leave the wording unchanged. Independent checks of factual accuracy and omissions are still needed.

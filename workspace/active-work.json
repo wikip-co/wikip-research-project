@@ -1,35 +1,34 @@
 {
   "as_of": "2026-12-31",
-  "phase": "Masked editorial comparisons",
+  "phase": "Editorial pilot complete · independent replication",
   "recent": [
+    "EXP-0022",
+    "EXP-0023",
     "ADR-0014",
     "EXP-0021",
     "EXP-0020",
     "ADR-0013",
     "ADR-0012",
-    "EXP-0019",
-    "EXP-0012",
-    "EXP-0013",
-    "EXP-0014"
+    "EXP-0019"
   ],
   "work": [
     {
-      "record": "EXP-0012",
+      "record": "EXP-0022",
       "owners": [
         "research-dashboard",
         "research-pipeline"
       ],
-      "state": "awaiting editorial ratings",
-      "next": "Finish the masked wording comparisons and measure unchanged keeps per active hour alongside factual and scope corrections."
+      "state": "all wording screens rated",
+      "next": "Compare standalone wording under current, position, Clef and combined selection on fresh sources. Count extra reading time and independently check omissions and scope."
     },
     {
-      "record": "EXP-0014",
+      "record": "EXP-0023",
       "owners": [
         "research-dashboard",
         "research-pipeline"
       ],
-      "state": "one eligible multi-paper subject",
-      "next": "Compare both outlines. Collect additional reviewed subjects before changing page composition."
+      "state": "both outlines kept, one statement per topic",
+      "next": "Group compatible outcomes without losing source, species or formulation. Test several new multi-paper subjects before choosing a default."
     },
     {
       "record": "EXP-0021",

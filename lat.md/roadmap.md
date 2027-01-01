@@ -4,7 +4,7 @@ Use [[status|current work]] for the latest recorded stage. Keep editorial useful
 
 ## Reduce rewriting
 
-Complete the masked reviews from [[experiments/exp-0012|the wording pilot]]. Compare unchanged keeps per active hour, omissions and lost qualifications.
+The [[experiments/exp-0022|completed ratings]] favor concise standalone statements for the same source selections. Test whether adding passages selected only by position to Clef’s list improves coverage enough to justify extra review.
 
 Expand to independently judged full texts and multiple publishers before choosing a default. Count repeated screens once when estimating total effort.
 
@@ -14,7 +14,7 @@ The [[experiments/exp-0013|isolated statement index]] passed replay and stale-sa
 
 ## Compose by subject
 
-The [[experiments/exp-0014|composition pilot]] has only one eligible subject across multiple kept papers. Finish the paired outline assessment, then gather more independent subjects. Measure repeated outcomes, contradictions, omissions and time per accepted contribution.
+Both [[experiments/exp-0023|reviewed outlines]] were kept. One heading per statement prevented consolidation. Compare compatible outcome groups across fresh multi-paper subjects. Measure repetition, contradictions, omissions and time per accepted contribution.
 
 ## Evaluate model value
 

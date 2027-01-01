@@ -1,0 +1,30 @@
+{
+  "id": "EXP-0023",
+  "date": "2026-12-31",
+  "title": "Masked review of two outline layouts",
+  "status": "completed",
+  "question": "Did grouping the same kept material by topic reduce editorial work?",
+  "method": "An editor rated two layouts from the [[experiments/exp-0014|composition pilot]]. Both display the same 26 evidence records. Each screen collects one rating for the whole outline.\n\nThe input hash covers the same installed schedule as [[experiments/exp-0022|the wording review]].",
+  "models": "Deterministic grouping of verified desk records",
+  "input_sha256": "6cdd783aa06c00924e09f706ff2940d33123cbf69f669d4ade8768cec755d7b4",
+  "revisions": {
+    "research-pipeline": "1f687782728abaa5e2c1034110fd11cd55665b46",
+    "research-dashboard": "82f2e1df83a14947bba469a742ed65bf02bb25f0",
+    "research-pipeline/extraction": "1a98a69b4ce13fc8c5a68d2a61bca6834339516e",
+    "research-dashboard/source": "dbe97e10ea1a25ed2f17a74db099f8fbe374b6eb",
+    "research-dashboard/report": "a0558a2d4db1fd97c2ef23926cdf90c8c1060b2a",
+    "research-pipeline/replay": "22ad6c87ac588c635470fd1c275f939985b30aa8"
+  },
+  "results": {
+    "subjects": 1,
+    "statements_per_outline": 26,
+    "doi_groups": 2,
+    "doi_seconds": 45.01,
+    "doi_unchanged_outlines": 1,
+    "topic_groups": 26,
+    "topic_seconds": 47.13,
+    "topic_unchanged_outlines": 1
+  },
+  "interpretation": "Both outlines were kept unchanged. The paper layout had two groups. The topic layout produced 26 separate headings. It failed to consolidate related material. Test narrower sets of compatible outcomes and compare them with the paper layout.",
+  "limitations": "One subject and one pair of screens. Layout was visible. The two-second difference cannot establish a preference. Approval of an outline does not grant approval for its individual claims or for publication."
+}

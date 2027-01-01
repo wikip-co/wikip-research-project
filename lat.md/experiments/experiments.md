@@ -23,3 +23,5 @@ Frozen first passes, paired diagnostics and proposed protocols have different de
 - [[exp-0019|EXP-0019 · Fresh agent onboarding]] — Completed
 - [[exp-0020|EXP-0020 · Handoff after integration]] — Completed
 - [[exp-0021|EXP-0021 · Statement index recovery]] — Completed
+- [[exp-0022|EXP-0022 · Masked review of abstract statements]] — Completed
+- [[exp-0023|EXP-0023 · Masked review of two outline layouts]] — Completed
