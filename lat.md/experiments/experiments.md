@@ -28,3 +28,5 @@ Frozen first passes, paired diagnostics and proposed protocols have different de
 - [[exp-0024|EXP-0024 · Finding structured abstracts inside verified articles]] — Completed
 - [[exp-0025|EXP-0025 · Standalone cleanup against earlier ratings]] — Completed
 - [[exp-0026|EXP-0026 · Reversible headings and nearby topic suggestions]] — Completed
+- [[exp-0027|EXP-0027 · Independent intake and reading lists on 100 papers]] — Completed
+- [[exp-0028|EXP-0028 · What an empty abstract result can hide]] — Completed

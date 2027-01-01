@@ -70,7 +70,7 @@ Bind every suggestion to a verified source and a stable range in normalized text
 
 Compare the same archived input before and after a parser change. A successful quote check cannot establish whether a paraphrase is accurate.
 
-[[research-pipeline/lib/controller.py#Job|Orchestration entry]] · [Diagrams](https://github.com/wikip-co/research-pipeline/tree/4cfa87e8b4b5236b7261195f03770c56f5c061f0/docs/diagrams) · [Latest source](https://github.com/wikip-co/research-pipeline)
+[[research-pipeline/lib/controller.py#Job|Orchestration entry]] · [Diagrams](https://github.com/wikip-co/research-pipeline/tree/a52112386b25ba66e04092c6df50c2bb0b688241/docs/diagrams) · [Latest source](https://github.com/wikip-co/research-pipeline)
 
 [[components/research-pipeline|Integrated guide]] · [Standalone documentation](https://wikip-co.github.io/research-pipeline/)
 

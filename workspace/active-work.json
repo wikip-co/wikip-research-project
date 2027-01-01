@@ -1,8 +1,11 @@
 {
   "as_of": "2027-01-01",
-  "phase": "Independent reading lists · evaluation in progress",
+  "phase": "Independent reading lists · human review pending",
   "recent": [
+    "EXP-0028",
     "ADR-0016",
+    "EXP-0027",
+    "ADR-0015",
     "EXP-0024",
     "EXP-0025",
     "EXP-0026",
@@ -21,12 +24,20 @@
       "next": "Inspect nested Markdown outlines and verify suggested destinations against the evidence."
     },
     {
-      "record": "EXP-0022",
+      "record": "EXP-0028",
+      "owners": [
+        "research-pipeline"
+      ],
+      "state": "separate empty-case audit complete",
+      "next": "Check the missed leads for standalone context and fidelity. Test subject exclusions on independent articles before integrating retries."
+    },
+    {
+      "record": "EXP-0027",
       "owners": [
         "research-dashboard",
         "research-pipeline"
       ],
-      "state": "independent batch in progress",
+      "state": "independent lists measured",
       "next": "Review the new masked sample once per paper. Compare unchanged keeps, additional findings, scope errors and effort. Track article approvals separately."
     },
     {
@@ -76,7 +87,8 @@
   "issues": [
     "Exact source matches do not establish paraphrase fidelity.",
     "Some abbreviated names still require context checks.",
-    "Abstract coverage and ranking proxies depend on the parser. Human effort for combined and expanded lists is unknown."
+    "Abstract coverage and ranking proxies depend on the parser. Human effort for combined and expanded lists is unknown.",
+    "The independent pool used no explicit limitation labels. Check whether qualifications survive and improve extraction of distinct negative findings."
   ],
   "entry_points": [
     "HANDOFF.md",

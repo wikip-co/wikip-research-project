@@ -1,6 +1,6 @@
 # Current engineering work
 
-Independent reading lists · evaluation in progress · 2027-01-01
+Independent reading lists · human review pending · 2027-01-01
 
 ## Next actions
 
@@ -14,9 +14,17 @@ Inspect nested Markdown outlines and verify suggested destinations against the e
 
 Owners include research-pipeline, research-dashboard.
 
-### Masked review of abstract statements
+### What an empty abstract result can hide
 
-[[experiments/exp-0022|EXP-0022]] · independent batch in progress.
+[[experiments/exp-0028|EXP-0028]] · separate empty-case audit complete.
+
+Check the missed leads for standalone context and fidelity. Test subject exclusions on independent articles before integrating retries.
+
+Owners include research-pipeline.
+
+### Independent intake and reading lists on 100 papers
+
+[[experiments/exp-0027|EXP-0027]] · independent lists measured.
 
 Review the new masked sample once per paper. Compare unchanged keeps, additional findings, scope errors and effort. Track article approvals separately.
 
@@ -69,9 +77,10 @@ Review these before interpreting a result.
 - Exact source matches do not establish paraphrase fidelity.
 - Some abbreviated names still require context checks.
 - Abstract coverage and ranking proxies depend on the parser. Human effort for combined and expanded lists is unknown.
+- The independent pool used no explicit limitation labels. Check whether qualifications survive and improve extraction of distinct negative findings.
 
 ## Recent decisions and experiments
 
 These records explain the current priorities.
 
-[[decisions/adr-0016|ADR-0016]] · [[experiments/exp-0024|EXP-0024]] · [[experiments/exp-0025|EXP-0025]] · [[experiments/exp-0026|EXP-0026]] · [[experiments/exp-0022|EXP-0022]] · [[experiments/exp-0023|EXP-0023]] · [[experiments/exp-0021|EXP-0021]]
+[[experiments/exp-0028|EXP-0028]] · [[decisions/adr-0016|ADR-0016]] · [[experiments/exp-0027|EXP-0027]] · [[decisions/adr-0015|ADR-0015]] · [[experiments/exp-0024|EXP-0024]] · [[experiments/exp-0025|EXP-0025]] · [[experiments/exp-0026|EXP-0026]] · [[experiments/exp-0022|EXP-0022]] · [[experiments/exp-0023|EXP-0023]] · [[experiments/exp-0021|EXP-0021]]

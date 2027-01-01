@@ -54,4 +54,10 @@ A subject proposes a page. Within it, the topic is the specific heading. The pri
 
 The mirror keeps paths separate within each subject. Historical records with a single topic remain valid. Editing a heading has no effect on the source range or article approval.
 
-[Source at 4cfa87e8b4](https://github.com/wikip-co/research-pipeline/blob/4cfa87e8b4b5236b7261195f03770c56f5c061f0/lat.md/statements.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+## Auditing omissions
+
+Use `python3 evals/audit_empty.py "$RUN" "$NEW_AUDIT"` after the first pass with local Qwen ready. [[research-pipeline/evals/audit_empty.py#audit]] inspects only verified empty cases and writes to a new private directory.
+
+The diagnostic uses a separate instruction and up to three proposals per abstract. Inspect each proposal for subject relevance, fidelity, missing scope and counterevidence. Retain empty results in the original denominator. Do not add diagnostic entries to the masked sample or the live desk.
+
+[Source at a52112386b](https://github.com/wikip-co/research-pipeline/blob/a52112386b25ba66e04092c6df50c2bb0b688241/lat.md/statements.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)

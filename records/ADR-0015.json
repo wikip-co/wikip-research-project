@@ -1,0 +1,21 @@
+{
+  "id": "ADR-0015",
+  "date": "2027-01-01",
+  "title": "Test reading lists separately from article approval",
+  "status": "accepted",
+  "decision": "Keep current highlighting by default.\n\nOffer position, Clef, combined and cross-section reading lists for private batches. Preserve the full candidate pool, distinct evidence ranges and prior ratings. Treat wording cleanup, structured abstract recovery and heading suggestions as separate options. Keep masked trial ratings outside editorial decisions.",
+  "tradeoff": "Broader lists expose more material but require additional reading. A single list per paper avoids repeated exposure while allowing differences between papers to affect method comparisons. Timers estimate activity from the interface.",
+  "revisit": "Compare unchanged keeps, missed findings, factual flags and editorial time on independent reviews. Require separate evidence about article approvals before judging end-to-end productivity.",
+  "experiments": [
+    "EXP-0022",
+    "EXP-0023",
+    "EXP-0024",
+    "EXP-0025",
+    "EXP-0026",
+    "EXP-0027"
+  ],
+  "components": [
+    "research-pipeline",
+    "research-dashboard"
+  ]
+}

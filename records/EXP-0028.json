@@ -1,0 +1,28 @@
+{
+  "id": "EXP-0028",
+  "date": "2027-01-01",
+  "title": "What an empty abstract result can hide",
+  "status": "completed",
+  "question": "Which empty results warrant another look before attributing the gap to ranking?",
+  "method": "Use the 14 empty cases from [[experiments/exp-0027|the independent comparison]].\n\nVerify each original packet and regenerate only the abstract passages with structured recovery enabled. Ask for up to three results per abstract and validate their offsets. Keep the original lists and the diagnostic entirely separate.\n\nAn assistant screened the new proposals for topical relevance. Prioritize evidence about a natural item for wording review, including qualified observational context. Set aside food technology, aquaculture and indirect biomarker results for a scope decision. Exclude incidental mentions, unrelated materials, aims and generic disease background.",
+  "models": "Local Qwen4 35B A3B in a separate abstract-only pass after the ranking run. Assistant relevance screen.",
+  "input_sha256": "7aaad00b92a962af0b54aeadacf33095a7b529358ba2e64d8e7a861f7e45fcad",
+  "revisions": {
+    "research-pipeline": "a52112386b25ba66e04092c6df50c2bb0b688241",
+    "research-pipeline/extraction": "22ad6c87ac588c635470fd1c275f939985b30aa8"
+  },
+  "results": {
+    "empty_cases": 14,
+    "with_abstract": 14,
+    "with_proposals": 12,
+    "proposals": 31,
+    "invalid": 2,
+    "quote_matches": 31,
+    "candidates_for_wording_review": 11,
+    "papers_with_reading_candidates": 5,
+    "scope_decision_needed": 9,
+    "off_topic_or_aim_only": 11
+  },
+  "interpretation": "The second pass surfaced useful leads and also produced off-topic material. A source name can denote a study cohort or a component in industrial glass. Keep the recovery diagnostic private. Require explicit subject and scope checks before wider use.",
+  "limitations": "This is an exploratory review of failures selected after extraction. The assistant screened subject relevance only. No human approved these statements or verified their scientific accuracy. The input hash covers the full intake."
+}
