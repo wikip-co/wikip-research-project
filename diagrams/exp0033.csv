@@ -1,0 +1,7 @@
+method,metric,value
+Clef-2 (solo-GPU),Useful / hr,264.9
+Current highlights,Useful / hr,161.1
+Balanced (3-slot),Useful / hr,94.8
+Clef-2 (solo-GPU),Unchanged / hr,255.1
+Current highlights,Unchanged / hr,142.1
+Balanced (3-slot),Unchanged / hr,88.8

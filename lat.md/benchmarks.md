@@ -1,6 +1,35 @@
 # Reading the benchmarks
 
-The unit of measurement changed from a page draft to a statement. Compare like units and keep the original first outcome when a later diagnostic recovers an article.
+The unit of measurement changed from a page draft to a statement and now to verified multi-paper contributions. Compare like units and keep the original first outcome when a later check recovers an article.
+
+## EXP-0033 three-method ranking comparison
+
+One editor completed 33 masked screens across 96 statements on unseen articles in 1,354.78 active seconds. Solo-GPU Clef-2 delivered the highest throughput and fewest skips with zero quality flags.
+
+![EXP-0033 statements per active editorial hour by ranking method](assets/exp0033.png)
+
+![EXP-0033 editorial ratings across 96 statements](assets/exp0033-outcomes.png)
+
+| Method | Papers (abs / full) | Unchanged | Edited usable | Skipped | Flags | Active sec | Source check sec (papers) | Useful / active hr |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Clef-2 (solo-GPU)** | 11 (7 / 4) | 26 | 1 | 6 | 0 | 366.98 | 62.21 (4) | **264.9** |
+| **Current highlights** | 11 (7 / 4) | 15 | 2 | 13 | 0 | 379.90 | 0.00 (0) | **161.1** |
+| **Balanced (3-slot)** | 11 (4 / 7) | 15 | 1 | 17 | 3 | 607.90 | 255.93 (5) | **94.8** |
+
+Intake screened 60 unseen papers, producing 34 suggestions, 19 empty extractions, 4 identity holds, and 3 unavailable abstracts. Prompt fixes recovered **58 `Limitation` statements out of 729 (8.0%)**, up from `0 / 2,381` in [[experiments/exp-0027|EXP-0027]].
+
+Read [[experiments/exp-0033|EXP-0033]] for confidence intervals and caveats (11 papers/method vs 20 target, full-text mix in `balanced`, single reviewer) and [[decisions/adr-0020|ADR-0020]] for the production ranking decision.
+
+## EXP-0034 destination placement benchmark
+
+Offline catalog-first resolution matched catalog plus EmbeddingGemma Biomed on every decision across 24 catalog-derived cases over 248 live wiki pages.
+
+| Matcher | Top-1 | Top-3 | Wrong auto-routes | Unresolved | Chosen-page changes | Scoring time | Peak RSS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Catalog-only** | 1.00 | 1.00 | 0 | 11 | — | 0.004 s | baseline |
+| **Catalog + EmbeddingGemma Biomed** | 1.00 | 1.00 | 0 | 11 | 0 | 2.004 s (+2.536 s load) | 989.5 MiB |
+
+Embeddings remain optional behind a flag per [[decisions/adr-0019|ADR-0019]] until independently labeled human destination cases demonstrate measurable gain.
 
 ## Drafts and holds
 
@@ -51,8 +80,7 @@ One editor kept 46 of 50 guided highlights. Only four were unchanged. The 168 su
 
 ![Edited, unchanged and skipped decisions across three reviews](assets/decisions.png)
 
-Use [[experiments/exp-0008|the calibration record]] to interpret the chart. The [[experiments/exp-0012|abstract pilot]] used two preselected reference passages per verified source. [Chart inputs and specifications](https://github.com/wikip-co/wikip-research-project/tree/main/diagrams) accompany both charts.
-
+Use [[experiments/exp-0008|the calibration record]] to interpret the chart. The [[experiments/exp-0012|abstract pilot]] used two preselected reference passages per verified source. [Chart inputs and specifications](https://github.com/wikip-co/wikip-research-project/tree/main/diagrams) accompany all charts.
 
 ## Timed editorial comparisons
 
@@ -65,11 +93,11 @@ One editor completed [[experiments/exp-0022|31 wording screens]] and [[experimen
 | Clef ranking and standalone wording | 22 | 2 | 0 | 0 | 29.5 | 11 |
 | Position and verbatim wording | 2 | 16 | 5 | 1 | 143.5 | 11 |
 
-The position rows isolate wording on the same ordered selections. One long review can dominate an hourly rate. The median gives each screen equal weight. A keep means the reviewer would leave the wording unchanged. Independent checks of factual accuracy and omissions are still needed.
+The position rows isolate wording on the same ordered selections. One long review can dominate an hourly rate. The median gives each screen equal weight. A keep means the reviewer would leave the wording unchanged.
 
-## Independent editorial comparison
+## Prior five-method comparison (EXP-0029)
 
-The [[experiments/exp-0027|100-paper intake]] yielded 84 verified sources and 2,381 suggestions. One editor completed [[experiments/exp-0029|20 independent screens]] across five methods. Each method received two abstracts and two full texts.
+The [[experiments/exp-0027|100-paper intake]] yielded 84 verified sources and 2,381 suggestions. One editor completed [[experiments/exp-0029|20 independent screens]] across five methods, keeping 57 of 72 unchanged in 1,668.68 active seconds.
 
 | Method | Unchanged | Edited | Skipped | Active seconds |
 | --- | ---: | ---: | ---: | ---: |
@@ -79,8 +107,4 @@ The [[experiments/exp-0027|100-paper intake]] yielded 84 verified sources and 2,
 | Hybrid | 13 | 3 | 1 | 275.18 |
 | Coverage | 13 | 4 | 3 | 751.26 |
 
-The reviewer kept 57 of 72 unchanged in 1,668.68 active seconds. Different papers and one long screen limit comparisons. These decisions measure wording preference. They do not authorize an article edit.
-
-The [[experiments/exp-0030|matched replay]] measured selection on frozen inputs. In the [[experiments/exp-0032|rating overlap analysis]], 25 of 57 Balanced selections at three places had never been rated. The [[experiments/exp-0031|abstract recovery audit]] repeated 18 additions across 12 papers. These are separate diagnostics.
-
-See [[experiments/exp-0033|the proposed independent trial]] and the [[roadmap|development priorities]] before preparing another comparison.
+The [[experiments/exp-0030|matched replay]], [[experiments/exp-0031|abstract recovery audit]], and [[experiments/exp-0032|rating overlap analysis]] motivated the larger unseen [[experiments/exp-0033|EXP-0033]] comparison above.

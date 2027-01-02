@@ -1,9 +1,18 @@
 stateDiagram-v2
-    [*] --> Discovered
-    Discovered --> Captured : Article retrieved
-    Captured --> Review : Evidence verified
-    Captured --> Held : Identity unresolved
-    Review --> Review : Save changes
-    Review --> Proposed : Publication requested
-    Proposed --> Published : Merge and build
-    Proposed --> Closed : Decline
+    [*] --> Incoming : Alert or URL
+    Incoming --> Retrieved : SSRF-safe fetch
+    Incoming --> Held : Duplicate or retracted
+    Retrieved --> Archived : SHA-256 verified
+    Retrieved --> Held : Challenge or mismatch
+    Archived --> Extracted : Qwen4 + Glossary + Clef-2
+    Extracted --> StatementKept : Editor keeps or edits
+    StatementKept --> Composed : Multi-paper draft saved
+    Composed --> Composed : Reorder, merge, undo
+    Composed --> Stale : Page or keep changed
+    Stale --> Composed : Refresh & re-review
+    Composed --> DiffApproved : Explicit diff-SHA approval
+    DiffApproved --> Proposed : Mock or PR receipt
+    Proposed --> Merged : PR merged + lint passed
+    Merged --> Deployed : Hexo site build ok
+    Deployed --> ReaderVisible : Live page verified
+    Proposed --> Closed : Rejected or superseded

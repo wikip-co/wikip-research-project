@@ -1,40 +1,40 @@
 # System maps
 
-Follow the same article through six views. The diagrams describe the December 31, 2026 system. The [[repositories|component directory]] links to detailed implementation maps at locked revisions.
+Follow the same article through six views updated on January 1, 2027. The [[repositories|component directory]] links to detailed implementation maps at locked revisions.
 
 ## Architecture
 
-A Scholar message or an independent URL begins the process. Capture and verification supply the text. An editor reviews a proposed statement or page change before any publication decision.
+A Scholar message or URL enters an eight-stage production conveyor while masked trials feed prompt and ranking updates back through a separate tuning loop.
 
-![Source acquisition through the publication boundary](assets/architecture.png)
+![Source acquisition through the publication boundary and tuning loop](assets/architecture.png)
 
 ## Component dependencies
 
-Look up a tool here when an upstream change affects multiple consumers. A new normalizer, for example, can change quote offsets in the controller and dashboard even if the archive bytes stay the same.
+Look up a tool here when an upstream change affects multiple consumers. `research-dashboard` now imports publisher delta validation directly, and `content` runs the PR lint workflow from `markdown-wiki-tools`.
 
 ![Dependencies across the thirteen components](assets/modules.png)
 
 ## Command entry points
 
-Operators can enter through the web desk, controller or a standalone tool. The controller coordinates multiple operations. A single-tool check isolates a problem without repeating publication work.
+Operators enter through the web desk, `scholar-alerts`, `research-test`, or `research-autopilot`. Every path converges on the pipeline engine and diff-SHA composition gate before any PR is proposed.
 
 ![CLI and dashboard entry points](assets/cli.png)
 
 ## Article flow
 
-Identity and evidence checks may stop a record even when retrieval succeeded. Private extraction can still be useful before a page is ready. Reuse verified captures for comparisons.
+Four visual zones separate intake safety gates, solo-GPU models plus deterministic helpers, the human editorial control plane, and the isolated tuning loop.
 
-![Article flow and editorial decisions](assets/flow.png)
+![Article flow across intake gates, solo-GPU models, human desk, and tuning loop](assets/flow.png)
 
 ## State machine
 
-A held article can reenter review after the source or destination is resolved. Track the article decision independently from individual keeps, an open pull request and a deployed page.
+The lifecycle tracks all twelve telemetry stages from incoming alert to reader-visible page, including the `Stale` refresh loop when a keep or wiki page changes after approval.
 
-![Article lifecycle](assets/lifecycle.png)
+![Twelve-stage article lifecycle](assets/lifecycle.png)
 
 ## Editorial statechart
 
-The bounded model requires prior approval and a successful final check. TLC reached nine states and twelve steps. The drawing omits three steps that stay in the same displayed state.
+The bounded TLA+ model requires prior approval and a successful final check before publication. TLC reached nine states and twelve steps; the drawing omits three self-loop steps.
 
 ![Bounded editorial model](assets/statechart.png)
 
@@ -42,6 +42,6 @@ The [model, configuration, view, diagram sources and verification report](https:
 
 ## Persistent records
 
-The mail store distinguishes message IDs from article records and paper identities. An archive stores bytes and a receipt. A normalized packet supplies offsets for a particular text. The desk stores versions of choices against that packet.
+Each stage keeps its own immutable identity so retries, edits, and mock tests cannot corrupt live metrics or attribution.
 
-A publisher consumes a page plan. A pull request records a proposed content change. Site delivery has its own result. The proposed [[experiments/exp-0013|statement index]] must retain those separate identities, including when one passage informs more than one subject.
+The mail store separates message IDs from normalized paper identities (`repair-dois` strips `/full`, `/abstract`, and `.pdf`). Archives bind bytes to SHA-256 digests while preserving newlines. The desk stores versioned keeps, multi-paper composition drafts, diff-SHA approvals, and split genuine-vs-simulated `workflow_events`.

@@ -1,25 +1,33 @@
 # research-skills
 
-Distribute agent instructions that invoke the independently installed research tools.
+Distribute hardened agent instructions and symlink tooling for the standalone research CLI workflow.
 
 ## Operating rule
 
-Inspect the link target and active tool versions before installation. A skill documents a workflow and cannot grant publication authority.
+Inspect symlink targets, active CLI versions, and policy guardrails before linking or invoking a skill. A skill documents safe workflows and never grants publication authority.
 
-Start at [[research-skills/scripts/install-links.sh]]. See the [system handbook](https://wikip-co.github.io/wikip-research-project/) for handoffs and [component diagrams](https://github.com/wikip-co/research-skills/tree/55727e9643d57d868b77f38e7e1d667adeaf13bf/docs/diagrams) for the local flow.
+- **Inputs:** Skill directories under `skills/*/` (`SKILL.md` + `references/`) and discovered agent profile directories.
+- **Entry point:** Start at [[research-skills/scripts/install-links.sh]] to install, inspect (`--status`), or remove (`--uninstall`) owned symlinks without overwriting real files.
+- **Hardened workflow boundaries ([[research-skills-playbook|skills/research-pipeline/SKILL.md]]):**
+  - **No CAPTCHA solving or anti-bot bypass:** Fall back only to `--oa-pdf-fallback` or `scholar-scraper registry-abstract`, or stop and report the block.
+  - **Private workspaces:** Use `umask 077` with `mktemp -d` per article (never hardcoded shared temp paths).
+  - **Diff-bound publishing:** Author flat `SourcePacket` + `DraftPlan`, run `validate-plan` and `draft --check-open-pr`, and pass `--expected-diff-sha256` to `publish` only after explicit user authorization.
+  - **Production context:** Documents `research-dashboard`, `section_batch`, and bounded controller runs alongside manual CLI steps.
+- **References:** See the [system handbook](https://wikip-co.github.io/wikip-research-project/) and [component diagrams](https://github.com/wikip-co/research-skills/tree/d724ad7458633df74c4de0d3369659d864785686/docs/diagrams).
 
 ## Verification
 
-Check that the resolved skill points into this checkout. Validate each executable separately before submitting a job.
+Run the contract test suite and verify resolved symlinks point into the intended checkout before dispatching work.
 
-Follow [[research-skills-playbook|skills/research-pipeline/SKILL.md]] for the corresponding check or workflow.
+- Run `python3 -m unittest discover -s tests` ([[research-skills/tests/test_skill_docs.py]]) to enforce no-CAPTCHA wording, no hardcoded temp paths, full `SourcePacket`/`DraftPlan` schemas, valid `cloudinary-uploader` flags, and CLI `--help` parity.
+- Inspect active links with `./scripts/install-links.sh --status` and check [[research-skills-playbook|skills/research-pipeline/SKILL.md]] against installed executables.
 
 ## Explore
 
-Trace one operation across the commands and the component diagrams.
+Trace skill installation, workflow boundaries, and contract tests across the guide and diagrams.
 
 - [[research-skills-operation|Resolve an agent instruction]]
 - [[research-skills-diagrams|Architecture and behavior]]
 - [All components](https://wikip-co.github.io/wikip-research-project/repositories/)
 
-[Source at 55727e9643](https://github.com/wikip-co/research-skills/blob/55727e9643d57d868b77f38e7e1d667adeaf13bf/lat.md/lat.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+[Source at d724ad7458](https://github.com/wikip-co/research-skills/blob/d724ad7458633df74c4de0d3369659d864785686/lat.md/lat.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)

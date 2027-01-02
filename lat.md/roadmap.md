@@ -1,68 +1,61 @@
 # Development roadmap
 
-The goal is reliable, useful contributions with a manageable editorial workload. Start with the [[sessions|audit and implementation briefs]] and check [[status|current evidence]] before choosing work.
+All five development priorities are implemented, verified locally, and pushed to `main`. Live encyclopedia publication remains gated behind explicit operator authorization.
 
-## What is already available
+## Current status at a glance
 
-The desk can preview verified keeps across papers, reuse hierarchical headings and accept explicit page choices. [[decisions/adr-0017|The preview decision]] keeps comparison ratings, statement choices and article approval separate.
+Start with [[how-it-works|How it works end-to-end]] and [[status|Current work]] to see how the completed priorities fit together.
 
-The [[experiments/exp-0029|completed comparison]] measured wording and inspection effort. One editor kept 57 of 72 statements unchanged. Four papers per method cannot establish a winner. Keep current highlights as the baseline. Balanced ranking, cleanup and extra abstract recovery remain optional.
-
-The five priorities below describe future work. Each has a testable stopping point. Address a reproduced data loss, evidence integrity or approval bug before building on the affected behavior.
+| Priority | Status | Core capability | Governing evidence |
+| --- | --- | --- | --- |
+| 1. Article composition | **Complete** | Multi-paper drafts, merge/undo, exact diff, delta validation, `git apply --check`, diff-SHA approval | [[decisions/adr-0018]] |
+| 2. Paper glossary & context | **Complete** | Deterministic glossary with source spans, ambiguity flags, opt-in desk apply button | [[experiments/exp-0032]] |
+| 3. Three-method ranking | **Complete** | 33 unseen papers rated masked; solo-GPU Clef-2 selected (264.9 useful/hr) | [[experiments/exp-0033]], [[decisions/adr-0020]] |
+| 4. Destination & taxonomy | **Complete** | Catalog-first matching, confirmed mappings, stale-page detection, optional embeddings benchmarked | [[experiments/exp-0034]], [[decisions/adr-0019]] |
+| 5. 12-stage telemetry | **Complete** | Split genuine vs simulated receipts in `#system/workflow` from intake to reader-visible page | [[decisions/adr-0010]], [[decisions/adr-0007]] |
 
 ## 1. Complete article composition
 
-Start in research-dashboard and research-pipeline. Inspect the preview, existing outline code and evidence export. Reuse markdown-wiki-tools and the publisher’s validation rules for article changes.
+Implemented across `research-dashboard`, `research-pipeline`, `markdown-wiki-tools`, and `wiki-research-publisher` under [[decisions/adr-0018|ADR-0018]].
 
-- Load the latest keeps for one destination and capture the base content revision. Let the editor reorder statements and move them between headings. Preserve specific subjects and the ordered parent path.
-- Combine genuinely equivalent claims only after editorial confirmation. Retain every contributing source, range, archive digest and attribution. Keep distinct interventions, formulations, populations, outcomes and contradictory findings separate.
-- Reuse duplicate DOI references. Compare existing page text and render an exact Markdown diff in an isolated checkout. Bind the approval to the reviewed diff and evidence versions. Invalidate it after any relevant change.
-- Prepare one proposed change per approved page. Exercise pull request preparation with a mock transport. Live submission and publication require separate authorization.
-
-**Done when** an isolated two-paper test can save, reopen, reorder, merge and undo a merge without losing a source. A repeated export gives the same diff. A stale save or changed article blocks submission. An ordinary keep cannot publish.
+- Loads latest keeps per destination, captures the base content revision, and supports reordering, heading edits, merge/unmerge, and undo while preserving every source digest, quote range, and attribution.
+- Reuses duplicate DOI references with exact-token matching, runs publisher delta validation (charging only errors the draft introduces), and proves every mock proposal with `git apply --check`.
+- Binds approval to `expected-diff-sha256` and returns HTTP 409 on stale keeps or mutated wiki pages. Mock transport stays simulated until live PR publication is separately authorized.
 
 ## 2. Resolve context and abbreviations
 
-Build a paper-specific glossary in research-pipeline. Surface definitions and relevant excerpts in research-dashboard. Follow the [[editorial|editorial guide]] and inspect [[experiments/exp-0032|the cleanup replay]] before changing a rule.
+Implemented as a deterministic paper-specific glossary in `research-pipeline` with an opt-in editor control in `research-dashboard`.
 
-Track named substances, abbreviations, intervention formulations, combination ingredients, animal and cell models, experimental group labels, comparator groups, populations, units and outcomes. Associate each definition with its evidence span. Respect scope when the same abbreviation has multiple meanings.
-
-Prefer the abstract thesis, useful cited background in introductions, discussion and conclusions. Consult results and methods for missing context. Retain useful verified abstract-only claims with their coverage label. Avoid repetitive author framing. Keep uncertainty, negative findings, overall results alongside subgroups and clinically relevant sample sizes.
-
-**Done when** fixtures cover undefined and conflicting abbreviations, combination treatments and group codes. Ambiguity remains visible for review. Compare wording against the original, report changes to previously unchanged keeps and test on fresh material before changing defaults.
+- Tracks named substances, abbreviations, formulations, experimental models, group codes, comparators, units, and outcomes with exact character offsets back to the archived source.
+- Flags conflicting or multi-meaning abbreviations (such as `PANSS`) rather than guessing. Clicking **Apply glossary suggestion** populates the editor without auto-saving and refuses edits exceeding 1,200 characters.
+- Preserved `0 / 60` (EXP-0022) and `0 / 57` (EXP-0029) previously unchanged human keeps while recovering `58 / 729` `Limitation` statements in [[experiments/exp-0033|EXP-0033]].
 
 ## 3. Compare three ranking methods on unseen papers
 
-Follow [[experiments/exp-0033|the proposed comparison]]. Target 60 different papers, 20 per method, with up to three suggestions each. Use current highlights, Clef and Balanced. Keep the previous five-method schedule and ballots intact.
+Completed under [[experiments/exp-0033|EXP-0033]] on a frozen 60-article unseen manifest (33 completed masked screens, 96 ratings, separate rating store preserving [[experiments/exp-0029|EXP-0029]]).
 
-The [[experiments/exp-0030|matched replay]] reached background in 40 papers versus 24 at three places. At four, Balanced missed eight closing spans relative to current. Inspect the actual thesis and missing qualifications independently of keyword counts.
-
-Inspect the 18 [[experiments/exp-0031|recovered suggestions]] separately, especially the four formerly empty papers. Preserve the frozen first pass and measure added value, errors and cost. Never count a recovered passage as a human keep.
-
-**Done when** a reproducible masked schedule passes isolation and replay checks, and the report accounts for every input. Distinguish a prepared trial from a completed human evaluation. Leave unavailable judgments pending. Report uncertainty and article mix alongside throughput.
+- Solo-GPU Clef-2 reached **264.9 useful statements per active hour** (78.8% unchanged, 0 quality flags, 4/11 papers source-checked), beating `current` (161.1) and `balanced` (94.8, 3 omission flags).
+- [[decisions/adr-0020|ADR-0020]] adopts sequential solo-GPU Clef-2 at three places when available, keeps `current` as the deterministic fallback, and retires `balanced` from default recommendations.
 
 ## 4. Improve destination and taxonomy resolution
 
-Start with markdown-wiki-tools, research-dashboard and research-pipeline. Follow [[decisions/adr-0016|the subject and heading decision]]. Use editor-confirmed relationships, aliases and the current content catalog.
+Implemented with catalog-first matching, editor-confirmed mappings, and stale-destination protection in `markdown-wiki-tools`, `research-pipeline`, and `research-dashboard`.
 
-Distinguish constituents, extracts, mixtures, derivatives and parent substances. Suggest likely pages and reusable heading paths, keeping the exact substance in the evidence record. Allow an explicit override, correction or unresolved choice. Record why each suggestion appeared.
-
-Compare catalog matching with optional EmbeddingGemma Biomed reranking on independently labeled placement cases. Measure correct first choices, top-three coverage, wrong destinations, unresolved cases, latency and memory. [[experiments/exp-0007|Passage retrieval]] answers a separate question.
-
-**Done when** an ambiguous or removed page cannot silently redirect evidence. Test corrected aliases, unexpected near matches and mixtures. Keep a working catalog-only path. Require measured placement benefits before enabling another model by default.
+- Distinguishes constituents, extracts, formulations, and combinations while preserving the exact investigated substance in the evidence record.
+- [[experiments/exp-0034|EXP-0034]] benchmarked optional EmbeddingGemma Biomed offline across 24 catalog-derived cases over 248 live pages: 0 wrong auto-routes and 0 chosen-page changes vs catalog-only, so embeddings remain opt-in ([[decisions/adr-0019|ADR-0019]]).
 
 ## 5. Measure the full publication workflow
 
-Trace an incoming article through capture, archive verification, extraction, statement decisions, composition, page approval, proposed change, merge and verified delivery. Follow [[decisions/adr-0010|editorial effort]] and [[decisions/adr-0007|publication controls]].
+Implemented as a twelve-stage ledger (`workflow_events`) and `#system/workflow` telemetry view in `research-dashboard`.
 
-Count unique approved page contributions per active editorial hour. Include reading, source checks, corrections, skips, assembly, repeated saves and final approval. Deduplicate shared intervals. Track verified published contributions separately, along with omissions, material errors, correction rates, time to delivery and operational failures.
+- Tracks incoming, retrieved, archived, extracted, kept, composed, approved, proposed, pull request, merged, verified deployment, and reader-visible stages independently with idempotent deduplication.
+- Separates genuine from simulated receipts so mock tests never inflate live reader-visible counts (which stay at `0` until live PR publication is authorized and verified).
 
-Start with synthetic publication receipts. Preserve links between many papers and one page. Record missing timing as unknown. A commit, approval or successful build alone cannot establish that the intended page reached readers.
+## Next steps for production launch
 
-**Done when** an isolated end-to-end run reconciles each stage and correctly handles a rejection, retry, duplicate receipt and failed deployment. Report real approval and delivery rates only from independently verified events.
+The codebase is ready for bounded production operation once you enable live publication and schedule your first real batch.
 
-## Constraints across all five priorities
-
-Retain the authoritative desk until the [[experiments/exp-0021|index recovery checks]] support a reversible migration and a measured operational benefit. Keep the earlier [[experiments/exp-0013|index experiment]] available for comparison.
-
-Before adding a service, compare the simpler path on identical inputs. Include model load time, memory, contention and failure behavior. Respect [[decisions/adr-0011|inference scheduling]]. Keep live state, scores, private evidence and credentials outside the handbook.
+1. Run one bounded production batch with Qwen4 extraction followed by solo-GPU Clef-2 ranking.
+2. Compose and approve your first real multi-paper diff in the desk, inspect the mock receipt, then authorize live `wiki-research-publisher` PR creation for that approved diff.
+3. Verify the `content` PR lint check passes, merge the PR, confirm `wikip.co` deploys cleanly, and record the real PR, merge, and deployment receipts into telemetry.
+4. Keep the authoritative SQLite desk until real production volume justifies migrating to the [[experiments/exp-0021|index recovery]] path.

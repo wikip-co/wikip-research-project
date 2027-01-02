@@ -1,9 +1,9 @@
 {
-  "title": "research-system · Command surface",
+  "title": "wikip-research-project · Operator Entry Points",
   "direction": "TB",
   "graph_attr": {
     "bgcolor": "#ffffff",
-    "pad": "0.32",
+    "pad": "0.34",
     "ranksep": "0.67",
     "nodesep": "0.44",
     "fontname": "DejaVu Sans Bold",
@@ -29,96 +29,72 @@
   "nodes": [
     {
       "id": "n0",
-      "label": "Operators",
+      "label": "Editor / Operator",
       "icon": "onprem.client.User",
-      "description": "Choose a run mode"
+      "description": "Review, tune, or approve"
     },
     {
       "id": "n1",
-      "label": "Dashboard",
+      "label": "Research Dashboard",
       "icon": "ibm.user.Browser",
-      "description": "Queue private work"
+      "description": "Review, compose, trials & telemetry"
     },
     {
       "id": "n2",
-      "label": "Scholar commands",
+      "label": "scholar-alerts CLI",
       "icon": "programming.language.Bash",
-      "description": "Inspect and select alerts"
+      "description": "Sync mail, triage & repair-dois"
     },
     {
       "id": "n3",
       "label": "research-test",
       "icon": "programming.language.Bash",
-      "description": "Test a single source"
+      "description": "Single-article bounded run"
     },
     {
       "id": "n4",
       "label": "research-autopilot",
       "icon": "programming.language.Bash",
-      "description": "Process a bounded batch"
+      "description": "Bounded batch with PR cap"
     },
     {
       "id": "n5",
-      "label": "Private jobs",
+      "label": "Desk Jobs & Queue",
       "icon": "programming.flowchart.Database",
-      "description": "Store local run state"
+      "description": "SQLite WAL state & flock"
     },
     {
       "id": "n6",
-      "label": "Queue selection",
-      "icon": "custom.workflow.Collectors",
-      "description": "Pick eligible papers"
+      "label": "Pipeline Engine",
+      "icon": "programming.language.Python",
+      "description": "Controller, intake, glossary & exp0033"
     },
     {
       "id": "n7",
-      "label": "Controller",
-      "icon": "programming.language.Python",
-      "description": "Check evidence and scope"
+      "label": "Composition & Approval",
+      "icon": "custom.workflow.ReviewBundle",
+      "description": "Multi-paper diff + git apply --check"
     },
     {
       "id": "n8",
-      "label": "Draft or proposal",
-      "icon": "custom.workflow.ReviewBundle",
-      "description": "Inspect before delivery"
+      "label": "Mock or GitHub PR",
+      "icon": "onprem.vcs.Github",
+      "description": "Controlled publication proposal"
     }
   ],
   "edges": [
-    {
-      "from": "n0",
-      "to": "n1"
-    },
-    {
-      "from": "n0",
-      "to": "n2"
-    },
-    {
-      "from": "n0",
-      "to": "n3"
-    },
-    {
-      "from": "n0",
-      "to": "n4"
-    },
-    {
-      "from": "n1",
-      "to": "n5"
-    },
-    {
-      "from": "n2",
-      "to": "n6"
-    },
-    {
-      "from": "n3",
-      "to": "n7"
-    },
-    {
-      "from": "n4",
-      "to": "n7"
-    },
-    {
-      "from": "n7",
-      "to": "n8"
-    }
+    { "from": "n0", "to": "n1" },
+    { "from": "n0", "to": "n2" },
+    { "from": "n0", "to": "n3" },
+    { "from": "n0", "to": "n4" },
+    { "from": "n1", "to": "n5" },
+    { "from": "n2", "to": "n5", "label": "alerts.db" },
+    { "from": "n5", "to": "n6", "label": "queued batches" },
+    { "from": "n3", "to": "n6" },
+    { "from": "n4", "to": "n6" },
+    { "from": "n6", "to": "n7", "label": "verified keeps" },
+    { "from": "n1", "to": "n7", "label": "edit & approve" },
+    { "from": "n7", "to": "n8", "label": "approved diff SHA" }
   ],
   "wrap_width": 26,
   "icon_layout": "above",

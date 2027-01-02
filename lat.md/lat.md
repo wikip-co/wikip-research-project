@@ -6,21 +6,22 @@ Follow an article from a Scholar alert to a proposed encyclopedia edit. Thirteen
 
 ## Find your way
 
-Start with the workflow, trace a result back to its experiment or inspect a component at the revision used for this handbook.
+Start with the plain-English walkthrough, trace a result back to its experiment or inspect a component at the revision used for this handbook.
 
-- [[status|Current work]] — Recorded findings and outstanding editorial questions.
-- [[components|Component guides]] — Locked operating guides and galleries.
-- [[architecture|System maps]] — Six views of the whole research system.
+- [[how-it-works|How it works end-to-end]] — Start here: plain-English 8-stage walkthrough, tuning loop and daily cheat sheet.
+- [[status|Current work]] — Production readiness status, completed priorities and remaining authorizations.
+- [[components|Component guides]] — Locked operating guides and galleries for all thirteen repositories.
+- [[architecture|System maps]] — Six views of the whole research system and twelve-stage lifecycle.
 - [[repositories|Components]] — Source entry points, checks and galleries for all thirteen tools.
-- [[decisions|Decision register]] — Engineering choices, alternatives and triggers for reconsideration.
-- [[experiments|Experiment ledger]] — Frozen measurements, limitations and planned comparisons.
-- [[benchmarks|Evaluation results]] — What changed with section recovery and shorter reading lists.
+- [[decisions|Decision register]] — Engineering choices (ADR-0001 through ADR-0020), alternatives and triggers.
+- [[experiments|Experiment ledger]] — Frozen measurements (EXP-0001 through EXP-0034) and limitations.
+- [[benchmarks|Evaluation results]] — EXP-0033 three-method throughput, limitation recovery and placement results.
 - [[editorial|Editorial guide]] — Turn an excerpt into a useful, qualified statement.
-- [[models|Inference and retrieval]] — Tune selection, latency and evidence retrieval separately.
-- [[operations|Operating guide]] — Set up a workspace and diagnose a failed handoff.
+- [[models|Inference and retrieval]] — Solo-GPU scheduling, Qwen4 extraction, Clef-2 ranking and optional embeddings.
+- [[operations|Operating guide]] — Set up a workspace, check live readiness and diagnose a failed handoff.
 - [[history|Project history]] — What earlier systems taught us and what they no longer describe.
-- [[sessions|Agent sessions]] — Audit the entire project and hand verified findings to the implementation session.
-- [[roadmap|Five development priorities]] — Review the order, evidence and completion checks.
+- [[sessions|Agent sessions]] — Audit and implementation briefs that established the current baseline.
+- [[roadmap|Five development priorities]] — All five priorities implemented locally, with verification criteria.
 
 ## Trace an implementation
 
@@ -30,6 +31,6 @@ For example, follow [[research-dashboard/app.py#lifespan|dashboard startup]], [[
 
 ## Where to start
 
-The [[experiments/exp-0029|completed editorial comparison]] covered 20 papers and 72 statements. The reviewer kept 57 unchanged, edited ten and skipped five. The [[experiments/exp-0033|proposed next comparison]] requires fresh papers and separate ratings.
+Read [[how-it-works|How it works end-to-end]] first for a fast overview. All five roadmap priorities and all audit blockers are implemented and verified locally, and [[experiments/exp-0033|EXP-0033]] is complete.
 
-Start with the [[sessions|session briefs]] and [[roadmap|roadmap]]. The [project repository](https://github.com/wikip-co/wikip-research-project) owns the public handbook. The running review desk and private evidence stay separate.
+In [[experiments/exp-0033|EXP-0033]], solo-GPU Clef-2 reached **264.9 useful statements per active hour** (78.8% unchanged, 0 flags) versus 161.1 for `current` and 94.8 for `balanced`, leading to [[decisions/adr-0020|ADR-0020]]. Live encyclopedia publication stays gated until separately authorized.

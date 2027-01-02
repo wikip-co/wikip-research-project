@@ -1,23 +1,37 @@
 flowchart TB
-    n0(["Select article or URL"])
-    n1{"Source identifiable?"}
-    n2(["Record intake hold"])
-    n3["Verify full text or abstract"]
-    n4["Compose and review statements"]
-    n5{"Approved for publication?"}
-    n6(["Propose Markdown change"])
-    n7(["Keep private"])
-    n0 --> n1
-    n1 -->|No| n2
-    n1 -->|Yes| n3
-    n3 --> n4
-    n4 --> n5
-    n5 -->|Yes| n6
-    n5 -->|No| n7
+    subgraph S1["1. Intake & Safety Gates"]
+        A(["Gmail Scholar Alert or URL"]) --> B{"DOI already in wiki or retracted?"}
+        B -->|Yes| H1(["Stop early: duplicate or permanent hold"])
+        B -->|No| C["Scrape SSRF-safe + Archive SHA-256 + Classify"]
+        C --> D{"Identity & text verified?"}
+        D -->|No| H2(["Hold for review or registry abstract"])
+    end
+
+    subgraph S2["2. Solo-GPU AI + Deterministic Helpers"]
+        D -->|Yes| E["Qwen4-35B extracts quote-anchored statements & limitations"]
+        E --> F["Deterministic paper glossary + catalog-first taxonomy"]
+        F --> G["Stop Qwen4 -> Run Clef-2 solo-GPU top-3 ranking"]
+    end
+
+    subgraph S3["3. Human Editorial Control Plane"]
+        G --> I["Statement Desk: Keep / Edit / Skip + opt-in glossary"]
+        I --> J["Article Composition: Combine papers, merge/undo, exact diff"]
+        J --> K{"Explicit approval bound to diff SHA & clean git apply?"}
+        K -->|No| L(["Keep private draft; stale edits block publish"])
+        K -->|Yes| M["Mock proposal or authorized GitHub PR -> Content PR Lint -> Live wikip.co"]
+    end
+
+    subgraph S4["Tuning & Evaluation Loop (Strictly Separate)"]
+        G -.->|"Frozen unseen batch"| T1["Masked comparison (/comparisons?round=exp0033)"]
+        T1 -.->|"Paper-level metrics & CIs"| T2["Record EXP + ADR -> Dial in prompts & ranking"]
+        T2 -.->|"Next release"| E
+    end
+
     classDef pass fill:#d5f6e6,stroke:#17835e,color:#104f42
     classDef issue fill:#ffe7d8,stroke:#c95628,color:#81330a
     classDef check fill:#e4efff,stroke:#476fba,color:#103568
-    class n1 check
-    class n5 check
-    class n2 issue
-    class n6 pass
+    classDef tune fill:#f6f0ff,stroke:#734fb8,color:#341c63
+    class B,D,K check
+    class H1,H2 issue
+    class M pass
+    class T1,T2 tune

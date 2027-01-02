@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420" role="img" font-size="12">
+<title>Decisions by ranking method (33 unseen papers, 3-statement cap)</title>
+<desc>stacked-bar chart, titled &quot;Decisions by ranking method (33 unseen papers, 3-statement cap)&quot;, with 3 series, values from 1 to 26, across 3 method values.</desc>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .title { font-size: 15px; font-weight: 600; }
+  .subtitle { font-size: 12px; }
+  .axis-label { font-size: 11px; }
+  .tick { font-size: 11px; font-variant-numeric: tabular-nums; }
+  .value-label { font-size: 11px; font-weight: 500; }
+  .legend-label { font-size: 11px; }
+  .hero { font-size: 34px; font-weight: 600; }
+  .stat-label { font-size: 11px; }
+  .grid, .axis { stroke-width: 1; shape-rendering: crispEdges; }
+  .line-mark { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .ring { stroke-width: 2; }
+  .surface { fill: #fcfcfb; }
+  .ring { stroke: #fcfcfb; }
+  .grid { stroke: #e1e0d9; }
+  .axis { stroke: #c3c2b7; }
+  .ink { fill: #0b0b0b; }
+  .ink2 { fill: #52514e; }
+  .muted { fill: #898781; }
+  .deemph-fill { fill: #c3c2b7; }
+  .deemph-stroke { stroke: #c3c2b7; }
+  .positive { fill: #006300; }
+  .fill-s0 { fill: #2a78d6; }
+  .stroke-s0 { stroke: #2a78d6; }
+  .area-s0 { fill: #2a78d6; fill-opacity: 0.1; }
+  .fill-s1 { fill: #eb6834; }
+  .stroke-s1 { stroke: #eb6834; }
+  .area-s1 { fill: #eb6834; fill-opacity: 0.1; }
+  .fill-s2 { fill: #1baf7a; }
+  .stroke-s2 { stroke: #1baf7a; }
+  .area-s2 { fill: #1baf7a; fill-opacity: 0.1; }
+  .fill-s3 { fill: #eda100; }
+  .stroke-s3 { stroke: #eda100; }
+  .area-s3 { fill: #eda100; fill-opacity: 0.1; }
+  .fill-s4 { fill: #e87ba4; }
+  .stroke-s4 { stroke: #e87ba4; }
+  .area-s4 { fill: #e87ba4; fill-opacity: 0.1; }
+  .fill-s5 { fill: #008300; }
+  .stroke-s5 { stroke: #008300; }
+  .area-s5 { fill: #008300; fill-opacity: 0.1; }
+  .fill-s6 { fill: #4a3aa7; }
+  .stroke-s6 { stroke: #4a3aa7; }
+  .area-s6 { fill: #4a3aa7; fill-opacity: 0.1; }
+  .fill-s7 { fill: #e34948; }
+  .stroke-s7 { stroke: #e34948; }
+  .area-s7 { fill: #e34948; fill-opacity: 0.1; }
+  .fill-pos { fill: #d03b3b; }
+  .fill-neg { fill: #2a78d6; }
+  .fill-mid { fill: #f0efec; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+    .surface { fill: #1a1a19; }
+    .ring { stroke: #1a1a19; }
+    .grid { stroke: #2c2c2a; }
+    .axis { stroke: #383835; }
+    .ink { fill: #ffffff; }
+    .ink2 { fill: #c3c2b7; }
+    .muted { fill: #898781; }
+    .deemph-fill { fill: #52514e; }
+    .deemph-stroke { stroke: #52514e; }
+    .positive { fill: #0ca30c; }
+    .fill-s0 { fill: #3987e5; }
+    .stroke-s0 { stroke: #3987e5; }
+    .area-s0 { fill: #3987e5; fill-opacity: 0.1; }
+    .fill-s1 { fill: #d95926; }
+    .stroke-s1 { stroke: #d95926; }
+    .area-s1 { fill: #d95926; fill-opacity: 0.1; }
+    .fill-s2 { fill: #199e70; }
+    .stroke-s2 { stroke: #199e70; }
+    .area-s2 { fill: #199e70; fill-opacity: 0.1; }
+    .fill-s3 { fill: #c98500; }
+    .stroke-s3 { stroke: #c98500; }
+    .area-s3 { fill: #c98500; fill-opacity: 0.1; }
+    .fill-s4 { fill: #d55181; }
+    .stroke-s4 { stroke: #d55181; }
+    .area-s4 { fill: #d55181; fill-opacity: 0.1; }
+    .fill-s5 { fill: #008300; }
+    .stroke-s5 { stroke: #008300; }
+    .area-s5 { fill: #008300; fill-opacity: 0.1; }
+    .fill-s6 { fill: #9085e9; }
+    .stroke-s6 { stroke: #9085e9; }
+    .area-s6 { fill: #9085e9; fill-opacity: 0.1; }
+    .fill-s7 { fill: #e66767; }
+    .stroke-s7 { stroke: #e66767; }
+    .area-s7 { fill: #e66767; fill-opacity: 0.1; }
+    .fill-pos { fill: #e66767; }
+    .fill-neg { fill: #3987e5; }
+    .fill-mid { fill: #383835; }
+    }
+  }
+  :root[data-theme="dark"] {
+    .surface { fill: #1a1a19; }
+    .ring { stroke: #1a1a19; }
+    .grid { stroke: #2c2c2a; }
+    .axis { stroke: #383835; }
+    .ink { fill: #ffffff; }
+    .ink2 { fill: #c3c2b7; }
+    .muted { fill: #898781; }
+    .deemph-fill { fill: #52514e; }
+    .deemph-stroke { stroke: #52514e; }
+    .positive { fill: #0ca30c; }
+    .fill-s0 { fill: #3987e5; }
+    .stroke-s0 { stroke: #3987e5; }
+    .area-s0 { fill: #3987e5; fill-opacity: 0.1; }
+    .fill-s1 { fill: #d95926; }
+    .stroke-s1 { stroke: #d95926; }
+    .area-s1 { fill: #d95926; fill-opacity: 0.1; }
+    .fill-s2 { fill: #199e70; }
+    .stroke-s2 { stroke: #199e70; }
+    .area-s2 { fill: #199e70; fill-opacity: 0.1; }
+    .fill-s3 { fill: #c98500; }
+    .stroke-s3 { stroke: #c98500; }
+    .area-s3 { fill: #c98500; fill-opacity: 0.1; }
+    .fill-s4 { fill: #d55181; }
+    .stroke-s4 { stroke: #d55181; }
+    .area-s4 { fill: #d55181; fill-opacity: 0.1; }
+    .fill-s5 { fill: #008300; }
+    .stroke-s5 { stroke: #008300; }
+    .area-s5 { fill: #008300; fill-opacity: 0.1; }
+    .fill-s6 { fill: #9085e9; }
+    .stroke-s6 { stroke: #9085e9; }
+    .area-s6 { fill: #9085e9; fill-opacity: 0.1; }
+    .fill-s7 { fill: #e66767; }
+    .stroke-s7 { stroke: #e66767; }
+    .area-s7 { fill: #e66767; fill-opacity: 0.1; }
+    .fill-pos { fill: #e66767; }
+    .fill-neg { fill: #3987e5; }
+    .fill-mid { fill: #383835; }
+  }
+</style>
+<rect x="0" y="0" width="720" height="420" class="surface"/>
+<text x="16" y="31" class="title ink">Decisions by ranking method (33 unseen papers, 3-statement cap)</text>
+<rect x="16" y="45" width="10" height="10" rx="2" class="fill-s0"/>
+<text x="32" y="54" class="legend-label ink2">Kept unchanged</text>
+<rect x="139.32" y="45" width="10" height="10" rx="2" class="fill-s1"/>
+<text x="155.32" y="54" class="legend-label ink2">Edited and usable</text>
+<rect x="281.78" y="45" width="10" height="10" rx="2" class="fill-s2"/>
+<text x="297.78" y="54" class="legend-label ink2">Skipped</text>
+<line x1="142.84" y1="73" x2="142.84" y2="370" class="grid"/>
+<text x="142.84" y="386" class="tick muted" text-anchor="middle">0</text>
+<line x1="223.01" y1="73" x2="223.01" y2="370" class="grid"/>
+<text x="223.01" y="386" class="tick muted" text-anchor="middle">5</text>
+<line x1="303.17" y1="73" x2="303.17" y2="370" class="grid"/>
+<text x="303.17" y="386" class="tick muted" text-anchor="middle">10</text>
+<line x1="383.34" y1="73" x2="383.34" y2="370" class="grid"/>
+<text x="383.34" y="386" class="tick muted" text-anchor="middle">15</text>
+<line x1="463.5" y1="73" x2="463.5" y2="370" class="grid"/>
+<text x="463.5" y="386" class="tick muted" text-anchor="middle">20</text>
+<line x1="543.67" y1="73" x2="543.67" y2="370" class="grid"/>
+<text x="543.67" y="386" class="tick muted" text-anchor="middle">25</text>
+<line x1="623.83" y1="73" x2="623.83" y2="370" class="grid"/>
+<text x="623.83" y="386" class="tick muted" text-anchor="middle">30</text>
+<line x1="704" y1="73" x2="704" y2="370" class="grid"/>
+<text x="704" y="386" class="tick muted" text-anchor="middle">35</text>
+<line x1="142.84" y1="73" x2="142.84" y2="370" class="axis"/>
+<text x="134.84" y="126.5" class="tick muted" text-anchor="end">Clef-2 (solo-GPU)</text>
+<text x="134.84" y="225.5" class="tick muted" text-anchor="end">Current highlights</text>
+<text x="134.84" y="324.5" class="tick muted" text-anchor="end">Balanced (3-slot)</text>
+<rect x="142.84" y="110.5" width="414.86" height="24" class="fill-s0" data-value="26"><title>Kept unchanged - Clef-2 (solo-GPU): 26</title></rect>
+<rect x="559.7" y="110.5" width="14.03" height="24" class="fill-s1" data-value="1"><title>Edited and usable - Clef-2 (solo-GPU): 1</title></rect>
+<rect x="575.73" y="110.5" width="94.2" height="24" class="fill-s2" data-value="6"><title>Skipped - Clef-2 (solo-GPU): 6</title></rect>
+<rect x="142.84" y="209.5" width="238.5" height="24" class="fill-s0" data-value="15"><title>Kept unchanged - Current highlights: 15</title></rect>
+<rect x="383.34" y="209.5" width="30.07" height="24" class="fill-s1" data-value="2"><title>Edited and usable - Current highlights: 2</title></rect>
+<rect x="415.4" y="209.5" width="206.43" height="24" class="fill-s2" data-value="13"><title>Skipped - Current highlights: 13</title></rect>
+<rect x="142.84" y="308.5" width="238.5" height="24" class="fill-s0" data-value="15"><title>Kept unchanged - Balanced (3-slot): 15</title></rect>
+<rect x="383.34" y="308.5" width="14.03" height="24" class="fill-s1" data-value="1"><title>Edited and usable - Balanced (3-slot): 1</title></rect>
+<rect x="399.37" y="308.5" width="270.56" height="24" class="fill-s2" data-value="17"><title>Skipped - Balanced (3-slot): 17</title></rect>
+</svg>

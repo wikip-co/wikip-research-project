@@ -1,0 +1,10 @@
+title: EXP-0033 · Three-method throughput on 33 unseen papers
+data: exp0033.csv
+charts:
+  - name: exp0033
+    form: bar
+    x: method
+    y: value
+    series: metric
+    title: Statements per active editorial hour (11 papers per method)
+    subtitle: Clef-2 ran solo on the GPU after Qwen4 extraction (ADR-0011)

@@ -1,6 +1,6 @@
 # scholar-alerts diagrams
 
-Follow [[scholar-alerts-operation|the operating guide]] alongside these views. The [editable gallery](https://github.com/wikip-co/scholar-alerts/tree/5234ab24580dcc1cc724be4f08a2245b1977c7d2/docs/diagrams) includes the source models and verification notes.
+Follow [[scholar-alerts-operation|the operating guide]] alongside these views. The [editable gallery](https://github.com/wikip-co/scholar-alerts/tree/5ee442d1d5f35afb8ca8996cec8f948565cc8469/docs/diagrams) includes the source models and verification notes.
 
 ## Architecture
 
@@ -38,4 +38,4 @@ Inspect the modeled transitions alongside the bounded verification report.
 
 ![scholar-alerts Checked statechart](../assets/scholar-alerts-statechart.png)
 
-[Source at 5234ab2458](https://github.com/wikip-co/scholar-alerts/blob/5234ab24580dcc1cc724be4f08a2245b1977c7d2/lat.md/diagrams.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+[Source at 5ee442d1d5](https://github.com/wikip-co/scholar-alerts/blob/5ee442d1d5f35afb8ca8996cec8f948565cc8469/lat.md/diagrams.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)

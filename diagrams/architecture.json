@@ -1,11 +1,11 @@
 {
-  "title": "research-system · Architecture",
+  "title": "wikip-research-project · End-to-End Architecture & Tuning Loop",
   "direction": "TB",
   "graph_attr": {
     "bgcolor": "#ffffff",
-    "pad": "0.32",
-    "ranksep": "0.67",
-    "nodesep": "0.44",
+    "pad": "0.34",
+    "ranksep": "0.70",
+    "nodesep": "0.46",
     "fontname": "DejaVu Sans Bold",
     "fontsize": "16",
     "fontcolor": "#183652",
@@ -29,100 +29,79 @@
   "nodes": [
     {
       "id": "n0",
-      "label": "Scholar mail",
+      "label": "1. Mail & URL Intake",
       "icon": "oci.monitoring.Email",
-      "description": "Incoming research alerts"
+      "description": "scholar-alerts · DOI dedupe & triage"
     },
     {
       "id": "n1",
-      "label": "URL",
-      "icon": "digitalocean.network.Domain",
-      "description": "Direct article intake"
+      "label": "2. Scrape & Archive",
+      "icon": "programming.flowchart.MultipleDocuments",
+      "description": "scholar-scraper + source-archiver SHA-256"
     },
     {
       "id": "n2",
-      "label": "Alert queue",
-      "icon": "programming.flowchart.Database",
-      "description": "Deduplicate and triage"
+      "label": "3. Classify & Check Wiki",
+      "icon": "azure.general.Search",
+      "description": "study-type-classifier + markdown-wiki-tools"
     },
     {
       "id": "n3",
-      "label": "Research controller",
-      "icon": "programming.language.Python",
-      "description": "Coordinate one paper"
+      "label": "4. Solo-GPU Extract",
+      "icon": "azure.ml.CognitiveServices",
+      "description": "Qwen4-35B + deterministic paper glossary"
     },
     {
       "id": "n4",
-      "label": "Source capture",
-      "icon": "programming.flowchart.MultipleDocuments",
-      "description": "Preserve and verify"
+      "label": "5. Solo-GPU Rank",
+      "icon": "azure.general.ControlsHorizontal",
+      "description": "Clef-2 top-3 (fallback: current)"
     },
     {
       "id": "n5",
-      "label": "Local inference",
-      "icon": "azure.ml.CognitiveServices",
-      "description": "Assess and draft"
+      "label": "6. Editorial Desk & Compose",
+      "icon": "custom.workflow.ReviewBundle",
+      "description": "research-dashboard · multi-paper diffs"
     },
     {
       "id": "n6",
-      "label": "Editorial desk",
-      "icon": "custom.workflow.ReviewBundle",
-      "description": "Inspect evidence and edits"
+      "label": "7. Publisher & Content PR",
+      "icon": "onprem.vcs.Github",
+      "description": "wiki-research-publisher + content PR lint"
     },
     {
       "id": "n7",
-      "label": "Content proposal",
-      "icon": "onprem.vcs.Github",
-      "description": "Review a proposed diff"
+      "label": "8. Live Website",
+      "icon": "programming.language.NodeJS",
+      "description": "wikip.co · Hexo build & deploy"
     },
     {
       "id": "n8",
-      "label": "Site generation",
-      "icon": "programming.language.NodeJS",
-      "description": "Render accepted pages"
+      "label": "Tuning & Masked Trials",
+      "icon": "programming.flowchart.Database",
+      "description": "EXP-0029/0033/0034 · separate rating stores"
+    },
+    {
+      "id": "n9",
+      "label": "12-Stage Telemetry",
+      "icon": "programming.language.Python",
+      "description": "Genuine vs simulated receipts"
     }
   ],
   "edges": [
-    {
-      "from": "n0",
-      "to": "n2"
-    },
-    {
-      "from": "n2",
-      "to": "n3"
-    },
-    {
-      "from": "n1",
-      "to": "n3"
-    },
-    {
-      "from": "n3",
-      "to": "n4"
-    },
-    {
-      "from": "n3",
-      "to": "n5"
-    },
-    {
-      "from": "n3",
-      "to": "n6"
-    },
-    {
-      "from": "n3",
-      "to": "n7"
-    },
-    {
-      "from": "n7",
-      "to": "n8"
-    },
-    {
-      "from": "n6",
-      "to": "n7",
-      "label": "approved action",
-      "style": "dashed"
-    }
+    { "from": "n0", "to": "n1", "label": "selected URL/DOI" },
+    { "from": "n1", "to": "n2", "label": "verified text" },
+    { "from": "n2", "to": "n3", "label": "unseen & classified" },
+    { "from": "n3", "to": "n4", "label": "stop Qwen4, run Clef-2" },
+    { "from": "n4", "to": "n5", "label": "ranked candidates" },
+    { "from": "n5", "to": "n6", "label": "explicit diff-SHA approval" },
+    { "from": "n6", "to": "n7", "label": "merged Markdown" },
+    { "from": "n4", "to": "n8", "label": "frozen batch", "style": "dashed" },
+    { "from": "n8", "to": "n3", "label": "prompt & rank ADRs", "style": "dashed" },
+    { "from": "n5", "to": "n9", "label": "effort & approvals", "style": "dashed" },
+    { "from": "n7", "to": "n9", "label": "delivery receipt", "style": "dashed" }
   ],
-  "wrap_width": 26,
+  "wrap_width": 28,
   "icon_layout": "above",
   "icon_size": 52
 }

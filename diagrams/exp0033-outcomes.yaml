@@ -1,0 +1,9 @@
+title: EXP-0033 · Editorial ratings across 96 statements
+data: exp0033-outcomes.csv
+charts:
+  - name: exp0033-outcomes
+    form: stacked-bar
+    x: method
+    y: count
+    series: decision
+    title: Decisions by ranking method (33 unseen papers, 3-statement cap)

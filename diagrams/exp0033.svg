@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420" role="img" font-size="12">
+<title>Statements per active editorial hour (11 papers per method)</title>
+<desc>bar chart, titled &quot;Statements per active editorial hour (11 papers per method)&quot;, with 2 series, values from 89 to 265, across 3 method values.</desc>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .title { font-size: 15px; font-weight: 600; }
+  .subtitle { font-size: 12px; }
+  .axis-label { font-size: 11px; }
+  .tick { font-size: 11px; font-variant-numeric: tabular-nums; }
+  .value-label { font-size: 11px; font-weight: 500; }
+  .legend-label { font-size: 11px; }
+  .hero { font-size: 34px; font-weight: 600; }
+  .stat-label { font-size: 11px; }
+  .grid, .axis { stroke-width: 1; shape-rendering: crispEdges; }
+  .line-mark { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .ring { stroke-width: 2; }
+  .surface { fill: #fcfcfb; }
+  .ring { stroke: #fcfcfb; }
+  .grid { stroke: #e1e0d9; }
+  .axis { stroke: #c3c2b7; }
+  .ink { fill: #0b0b0b; }
+  .ink2 { fill: #52514e; }
+  .muted { fill: #898781; }
+  .deemph-fill { fill: #c3c2b7; }
+  .deemph-stroke { stroke: #c3c2b7; }
+  .positive { fill: #006300; }
+  .fill-s0 { fill: #2a78d6; }
+  .stroke-s0 { stroke: #2a78d6; }
+  .area-s0 { fill: #2a78d6; fill-opacity: 0.1; }
+  .fill-s1 { fill: #eb6834; }
+  .stroke-s1 { stroke: #eb6834; }
+  .area-s1 { fill: #eb6834; fill-opacity: 0.1; }
+  .fill-s2 { fill: #1baf7a; }
+  .stroke-s2 { stroke: #1baf7a; }
+  .area-s2 { fill: #1baf7a; fill-opacity: 0.1; }
+  .fill-s3 { fill: #eda100; }
+  .stroke-s3 { stroke: #eda100; }
+  .area-s3 { fill: #eda100; fill-opacity: 0.1; }
+  .fill-s4 { fill: #e87ba4; }
+  .stroke-s4 { stroke: #e87ba4; }
+  .area-s4 { fill: #e87ba4; fill-opacity: 0.1; }
+  .fill-s5 { fill: #008300; }
+  .stroke-s5 { stroke: #008300; }
+  .area-s5 { fill: #008300; fill-opacity: 0.1; }
+  .fill-s6 { fill: #4a3aa7; }
+  .stroke-s6 { stroke: #4a3aa7; }
+  .area-s6 { fill: #4a3aa7; fill-opacity: 0.1; }
+  .fill-s7 { fill: #e34948; }
+  .stroke-s7 { stroke: #e34948; }
+  .area-s7 { fill: #e34948; fill-opacity: 0.1; }
+  .fill-pos { fill: #d03b3b; }
+  .fill-neg { fill: #2a78d6; }
+  .fill-mid { fill: #f0efec; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+    .surface { fill: #1a1a19; }
+    .ring { stroke: #1a1a19; }
+    .grid { stroke: #2c2c2a; }
+    .axis { stroke: #383835; }
+    .ink { fill: #ffffff; }
+    .ink2 { fill: #c3c2b7; }
+    .muted { fill: #898781; }
+    .deemph-fill { fill: #52514e; }
+    .deemph-stroke { stroke: #52514e; }
+    .positive { fill: #0ca30c; }
+    .fill-s0 { fill: #3987e5; }
+    .stroke-s0 { stroke: #3987e5; }
+    .area-s0 { fill: #3987e5; fill-opacity: 0.1; }
+    .fill-s1 { fill: #d95926; }
+    .stroke-s1 { stroke: #d95926; }
+    .area-s1 { fill: #d95926; fill-opacity: 0.1; }
+    .fill-s2 { fill: #199e70; }
+    .stroke-s2 { stroke: #199e70; }
+    .area-s2 { fill: #199e70; fill-opacity: 0.1; }
+    .fill-s3 { fill: #c98500; }
+    .stroke-s3 { stroke: #c98500; }
+    .area-s3 { fill: #c98500; fill-opacity: 0.1; }
+    .fill-s4 { fill: #d55181; }
+    .stroke-s4 { stroke: #d55181; }
+    .area-s4 { fill: #d55181; fill-opacity: 0.1; }
+    .fill-s5 { fill: #008300; }
+    .stroke-s5 { stroke: #008300; }
+    .area-s5 { fill: #008300; fill-opacity: 0.1; }
+    .fill-s6 { fill: #9085e9; }
+    .stroke-s6 { stroke: #9085e9; }
+    .area-s6 { fill: #9085e9; fill-opacity: 0.1; }
+    .fill-s7 { fill: #e66767; }
+    .stroke-s7 { stroke: #e66767; }
+    .area-s7 { fill: #e66767; fill-opacity: 0.1; }
+    .fill-pos { fill: #e66767; }
+    .fill-neg { fill: #3987e5; }
+    .fill-mid { fill: #383835; }
+    }
+  }
+  :root[data-theme="dark"] {
+    .surface { fill: #1a1a19; }
+    .ring { stroke: #1a1a19; }
+    .grid { stroke: #2c2c2a; }
+    .axis { stroke: #383835; }
+    .ink { fill: #ffffff; }
+    .ink2 { fill: #c3c2b7; }
+    .muted { fill: #898781; }
+    .deemph-fill { fill: #52514e; }
+    .deemph-stroke { stroke: #52514e; }
+    .positive { fill: #0ca30c; }
+    .fill-s0 { fill: #3987e5; }
+    .stroke-s0 { stroke: #3987e5; }
+    .area-s0 { fill: #3987e5; fill-opacity: 0.1; }
+    .fill-s1 { fill: #d95926; }
+    .stroke-s1 { stroke: #d95926; }
+    .area-s1 { fill: #d95926; fill-opacity: 0.1; }
+    .fill-s2 { fill: #199e70; }
+    .stroke-s2 { stroke: #199e70; }
+    .area-s2 { fill: #199e70; fill-opacity: 0.1; }
+    .fill-s3 { fill: #c98500; }
+    .stroke-s3 { stroke: #c98500; }
+    .area-s3 { fill: #c98500; fill-opacity: 0.1; }
+    .fill-s4 { fill: #d55181; }
+    .stroke-s4 { stroke: #d55181; }
+    .area-s4 { fill: #d55181; fill-opacity: 0.1; }
+    .fill-s5 { fill: #008300; }
+    .stroke-s5 { stroke: #008300; }
+    .area-s5 { fill: #008300; fill-opacity: 0.1; }
+    .fill-s6 { fill: #9085e9; }
+    .stroke-s6 { stroke: #9085e9; }
+    .area-s6 { fill: #9085e9; fill-opacity: 0.1; }
+    .fill-s7 { fill: #e66767; }
+    .stroke-s7 { stroke: #e66767; }
+    .area-s7 { fill: #e66767; fill-opacity: 0.1; }
+    .fill-pos { fill: #e66767; }
+    .fill-neg { fill: #3987e5; }
+    .fill-mid { fill: #383835; }
+  }
+</style>
+<rect x="0" y="0" width="720" height="420" class="surface"/>
+<text x="16" y="31" class="title ink">Statements per active editorial hour (11 papers per method)</text>
+<text x="16" y="49" class="subtitle ink2">Clef-2 ran solo on the GPU after Qwen4 extraction (ADR-0011)</text>
+<rect x="16" y="61" width="10" height="10" rx="2" class="fill-s0"/>
+<text x="32" y="70" class="legend-label ink2">Useful / hr</text>
+<rect x="120.18" y="61" width="10" height="10" rx="2" class="fill-s1"/>
+<text x="136.18" y="70" class="legend-label ink2">Unchanged / hr</text>
+<line x1="142.84" y1="89" x2="142.84" y2="370" class="grid"/>
+<text x="142.84" y="386" class="tick muted" text-anchor="middle">0</text>
+<line x1="236.37" y1="89" x2="236.37" y2="370" class="grid"/>
+<text x="236.37" y="386" class="tick muted" text-anchor="middle">50</text>
+<line x1="329.89" y1="89" x2="329.89" y2="370" class="grid"/>
+<text x="329.89" y="386" class="tick muted" text-anchor="middle">100</text>
+<line x1="423.42" y1="89" x2="423.42" y2="370" class="grid"/>
+<text x="423.42" y="386" class="tick muted" text-anchor="middle">150</text>
+<line x1="516.95" y1="89" x2="516.95" y2="370" class="grid"/>
+<text x="516.95" y="386" class="tick muted" text-anchor="middle">200</text>
+<line x1="610.47" y1="89" x2="610.47" y2="370" class="grid"/>
+<text x="610.47" y="386" class="tick muted" text-anchor="middle">250</text>
+<line x1="704" y1="89" x2="704" y2="370" class="grid"/>
+<text x="704" y="386" class="tick muted" text-anchor="middle">300</text>
+<line x1="142.84" y1="89" x2="142.84" y2="370" class="axis"/>
+<text x="134.84" y="139.83" class="tick muted" text-anchor="end">Clef-2 (solo-GPU)</text>
+<text x="134.84" y="233.5" class="tick muted" text-anchor="end">Current highlights</text>
+<text x="134.84" y="327.17" class="tick muted" text-anchor="end">Balanced (3-slot)</text>
+<path d="M142.84,110.83H634.34a4,4 0 0 1 4,4v16a4,4 0 0 1 -4,4H142.84Z" class="fill-s0" data-value="264.9"><title>Useful / hr - Clef-2 (solo-GPU): 265</title></path>
+<path d="M142.84,204.5H440.18a4,4 0 0 1 4,4v16a4,4 0 0 1 -4,4H142.84Z" class="fill-s0" data-value="161.1"><title>Useful / hr - Current highlights: 161</title></path>
+<path d="M142.84,298.17H316.17a4,4 0 0 1 4,4v16a4,4 0 0 1 -4,4H142.84Z" class="fill-s0" data-value="94.8"><title>Useful / hr - Balanced (3-slot): 95</title></path>
+<path d="M142.84,136.83H616.01a4,4 0 0 1 4,4v16a4,4 0 0 1 -4,4H142.84Z" class="fill-s1" data-value="255.1"><title>Unchanged / hr - Clef-2 (solo-GPU): 255</title></path>
+<path d="M142.84,230.5H404.64a4,4 0 0 1 4,4v16a4,4 0 0 1 -4,4H142.84Z" class="fill-s1" data-value="142.1"><title>Unchanged / hr - Current highlights: 142</title></path>
+<path d="M142.84,324.17H304.94a4,4 0 0 1 4,4v16a4,4 0 0 1 -4,4H142.84Z" class="fill-s1" data-value="88.8"><title>Unchanged / hr - Balanced (3-slot): 89</title></path>
+</svg>

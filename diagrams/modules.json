@@ -1,10 +1,10 @@
 {
-  "title": "research-system · Selected dependencies",
+  "title": "wikip-research-project · Component Dependencies",
   "direction": "TB",
   "graph_attr": {
     "bgcolor": "#ffffff",
-    "pad": "0.32",
-    "ranksep": "0.67",
+    "pad": "0.34",
+    "ranksep": "0.68",
     "nodesep": "0.44",
     "fontname": "DejaVu Sans Bold",
     "fontsize": "16",
@@ -31,130 +31,104 @@
       "id": "n0",
       "label": "research-skills",
       "icon": "programming.flowchart.Document",
-      "description": "Guide the agent"
-    },
-    {
-      "id": "n1",
-      "label": "research-pipeline",
-      "icon": "programming.language.Python",
-      "description": "Coordinate intake to review"
-    },
-    {
-      "id": "n2",
-      "label": "scholar-alerts",
-      "icon": "oci.monitoring.Email",
-      "description": "Collect and deduplicate"
-    },
-    {
-      "id": "n3",
-      "label": "scholar-scraper",
-      "icon": "digitalocean.network.Domain",
-      "description": "Read article metadata"
-    },
-    {
-      "id": "n4",
-      "label": "source-archiver",
-      "icon": "programming.flowchart.MultipleDocuments",
-      "description": "Preserve evidence"
-    },
-    {
-      "id": "n5",
-      "label": "study-type-classifier",
-      "icon": "azure.general.ControlsHorizontal",
-      "description": "Identify study design"
-    },
-    {
-      "id": "n6",
-      "label": "markdown-wiki-tools",
-      "icon": "azure.general.Search",
-      "description": "Match existing articles"
-    },
-    {
-      "id": "n7",
-      "label": "wiki-research-publisher",
-      "icon": "onprem.vcs.Github",
-      "description": "Propose reviewed changes"
-    },
-    {
-      "id": "n8",
-      "label": "local-inference-setup",
-      "icon": "generic.os.LinuxGeneral",
-      "description": "Serve local models"
+      "description": "Agent playbook & CLI tests"
     },
     {
       "id": "n9",
       "label": "research-dashboard",
       "icon": "programming.framework.FastAPI",
-      "description": "Run the review desk"
+      "description": "Review desk, composition & telemetry"
+    },
+    {
+      "id": "n1",
+      "label": "research-pipeline",
+      "icon": "programming.language.Python",
+      "description": "Controller, glossary, taxonomy & exp0033"
+    },
+    {
+      "id": "n2",
+      "label": "scholar-alerts",
+      "icon": "oci.monitoring.Email",
+      "description": "Mail intake, triage & DOI repair"
+    },
+    {
+      "id": "n3",
+      "label": "scholar-scraper",
+      "icon": "digitalocean.network.Domain",
+      "description": "SSRF-safe fetch & registry abstract"
+    },
+    {
+      "id": "n4",
+      "label": "source-archiver",
+      "icon": "programming.flowchart.MultipleDocuments",
+      "description": "SHA-256 capture & newline verify"
+    },
+    {
+      "id": "n5",
+      "label": "study-type-classifier",
+      "icon": "azure.general.ControlsHorizontal",
+      "description": "Design & biological scope"
+    },
+    {
+      "id": "n6",
+      "label": "markdown-wiki-tools",
+      "icon": "azure.general.Search",
+      "description": "DOI dedupe, index & PR lint"
+    },
+    {
+      "id": "n7",
+      "label": "wiki-research-publisher",
+      "icon": "onprem.vcs.Github",
+      "description": "Delta validation, diffs & guarded PRs"
+    },
+    {
+      "id": "n8",
+      "label": "local-inference-setup",
+      "icon": "generic.os.LinuxGeneral",
+      "description": "Loopback Qwen4 & Clef-2 systemd"
     },
     {
       "id": "n10",
       "label": "cloudinary-uploader",
       "icon": "saas.media.Cloudinary",
-      "description": "Deliver selected media"
+      "description": "Optional standalone media CLI"
     },
     {
       "id": "n11",
       "label": "content",
       "icon": "onprem.vcs.Git",
-      "description": "Store article Markdown"
+      "description": "Encyclopedia Markdown + PR lint CI"
     },
     {
       "id": "n12",
       "label": "wikip.co",
       "icon": "programming.language.NodeJS",
-      "description": "Build the website"
+      "description": "Hexo build & live website"
     }
   ],
   "edges": [
-    {
-      "from": "n0",
-      "to": "n1"
-    },
-    {
-      "from": "n1",
-      "to": "n2"
-    },
-    {
-      "from": "n1",
-      "to": "n3"
-    },
-    {
-      "from": "n1",
-      "to": "n4"
-    },
-    {
-      "from": "n1",
-      "to": "n5"
-    },
-    {
-      "from": "n1",
-      "to": "n6"
-    },
-    {
-      "from": "n1",
-      "to": "n7"
-    },
-    {
-      "from": "n1",
-      "to": "n8"
-    },
-    {
-      "from": "n9",
-      "to": "n1"
-    },
-    {
-      "from": "n7",
-      "to": "n11"
-    },
-    {
-      "from": "n11",
-      "to": "n12"
-    },
-    {
-      "from": "n0",
-      "to": "n10"
-    }
+    { "from": "n0", "to": "n1" },
+    { "from": "n0", "to": "n2" },
+    { "from": "n0", "to": "n3" },
+    { "from": "n0", "to": "n4" },
+    { "from": "n0", "to": "n6" },
+    { "from": "n0", "to": "n7" },
+    { "from": "n0", "to": "n10", "style": "dashed" },
+    { "from": "n9", "to": "n1", "label": "evals libs" },
+    { "from": "n9", "to": "n2", "label": "read-only alerts.db" },
+    { "from": "n9", "to": "n7", "label": "render & validate" },
+    { "from": "n9", "to": "n8", "label": "service health" },
+    { "from": "n9", "to": "n11", "label": "catalog & git check" },
+    { "from": "n1", "to": "n2" },
+    { "from": "n1", "to": "n3" },
+    { "from": "n1", "to": "n4" },
+    { "from": "n1", "to": "n5" },
+    { "from": "n1", "to": "n6" },
+    { "from": "n1", "to": "n7" },
+    { "from": "n1", "to": "n8" },
+    { "from": "n6", "to": "n11", "label": "index & PR lint" },
+    { "from": "n7", "to": "n11", "label": "isolated PR" },
+    { "from": "n11", "to": "n12", "label": "dispatch rebuild" }
   ],
   "wrap_width": 26,
   "icon_layout": "above",

@@ -1,15 +1,15 @@
 {
-  "cloudinary-uploader": "6f5422fd4885e79177d09dba9642feb6bf572d89",
+  "cloudinary-uploader": "c246b929e43c804bea00e38ef215b2c1df8e303d",
   "content": "726647a246348e5e66a0becdd626f8a33d2b59d6",
-  "local-inference-setup": "e5686cc4ca1ca631b2e17ec78e331ffa01a8ca76",
-  "markdown-wiki-tools": "bca9b24bfd2a161c0140bcbe410cd105b07336e3",
-  "research-dashboard": "cf6df16eb5cd624a7aa17c8b59ed6cdfdbbf2915",
-  "research-pipeline": "f6aa253d1fd09ff855527254db7758898661fbb0",
-  "research-skills": "55727e9643d57d868b77f38e7e1d667adeaf13bf",
-  "scholar-alerts": "5234ab24580dcc1cc724be4f08a2245b1977c7d2",
-  "scholar-scraper": "89f3f30729ac4c5531a870f53db196bc0996c55f",
-  "source-archiver": "eb480c555c4cc42a160cf5246e7a4b4fadd07a64",
-  "study-type-classifier": "e14418f9c5617bc510403ea6331af41987daba17",
-  "wiki-research-publisher": "bedf68d74dd2491c7201ac9652d468c89eb1eb6b",
-  "wikip.co": "805b1ece9585545cbf83b71d0aa787b4df8ee6ee"
+  "local-inference-setup": "6a4ab734378da06c4f52e1787c7e3d7247415f2c",
+  "markdown-wiki-tools": "965ab54423664eb8163a4437319c0b5341e4d013",
+  "research-dashboard": "69b926a7bfed1770841f0a9e7b01362a280f1ffa",
+  "research-pipeline": "d3cc4fc3168303a909c1808743d816a9d732ef9d",
+  "research-skills": "d724ad7458633df74c4de0d3369659d864785686",
+  "scholar-alerts": "5ee442d1d5f35afb8ca8996cec8f948565cc8469",
+  "scholar-scraper": "5720e045003bec1d370ff2c787aebb9806eb66ab",
+  "source-archiver": "ab688ffc4785d7a1e8e0fd2d7a630c7b56a50a7d",
+  "study-type-classifier": "334102c96d0dbaabfab9da4b129f6cd5e80d6081",
+  "wiki-research-publisher": "3d01c1cbb1861a39fd3c1495e6356379b297abf3",
+  "wikip.co": "eec5911565403d209b59137e469b3a45251e8fff"
 }

@@ -1,19 +1,22 @@
 # From inbox to queue
 
-Start in [[scholar-alerts/src/scholar_alerts/cli.py]].
+Start in [[scholar-alerts/src/scholar_alerts/cli.py]] to route mail sync, offline import, queue queries, triage, backups, and DOI repairs.
 
-The sync command uses the mail transport. For a saved fixture, use parse to inspect markup without writing SQLite or import-eml against an isolated database to exercise ingestion. Keep mailbox access separate from parser tests.
-
-[[scholar-alerts/src/scholar_alerts/parser.py]] identifies the alert topic and candidate links. [[scholar-alerts/src/scholar_alerts/identity.py]] supplies the keys used to compare records. The same paper may appear in multiple messages. An article queue row and the incoming message that mentioned it have different lifetimes.
+- **Inputs**: Gmail via `gws` (`sync`, requiring `--days-back >= 1`), local `.eml`/`.mbox` files (`import-eml`), or saved alert HTML (`parse` without touching SQLite).
+- **Extraction**: [[scholar-alerts/src/scholar_alerts/parser.py]] extracts the alert topic, unwrapped candidate URLs, snippets, and format tags.
+- **Identity**: [[scholar-alerts/src/scholar_alerts/identity.py#normalize_doi]] strips tracking params and trailing publisher DOI suffixes (`/full`, `/abstract`, `/pdf`, `.pdf`, `.full`, `/epdf`, `/html`) while preserving balanced parentheses so repeated alerts share one `paper_key`.
+- **Storage**: [[scholar-alerts/src/scholar_alerts/store.py#AlertStore]] strips large MIME/HTML blobs via `sanitize_raw_metadata`, commits in batches of 20, preserves manual triage on `--rescan` with non-regressing `last_seen_at`, and closes connections via `closing()`.
+- **Auth fallback**: `SCHOLAR_ALERTS_GWS_FALLBACK` (from env or `--env-file`) retries `gws_auth_required` on the initial ID listing only and never switches accounts mid-sync.
 
 ## Troubleshooting and verification
 
-Use [[scholar-alerts/src/scholar_alerts/store.py#AlertStore]] to trace existing_message_ids, ingest_messages and query_articles in order.
+Trace `existing_message_ids`, `ingest_messages`, `list_alerts`, `stats`, and `query_articles` in [[scholar-alerts/src/scholar_alerts/store.py#AlertStore]] in order.
 
-Compare stats before and after replaying one message. If counts rise twice, inspect transport filtering and key normalization before changing scoring.
-
-Triage records an editorial preference. A later alert should retain it. Marking a paper processed can affect sibling alerts. Check the DOI and disposition first. A completed capture alone does not establish publication.
+- **Duplicate counts**: Replay one message and compare `stats` before and after; inspect transport filtering and `normalize_doi` before altering scoring rules.
+- **Sibling processed mismatch**: Check `paper_key` equality — `stats()`, `list_alerts()`, and `query_articles(unprocessed_only=True)` all exclude rows when any sibling sharing `paper_key` has `processed_at IS NOT NULL`.
+- **Suffixed DOI cleanup**: Run `repair-dois` (dry run) in [[scholar-alerts/src/scholar_alerts/repair.py#repair_doi_suffixes]] first; pass `--apply-with-backup NEW_PATH` for an atomic `0600` verified backup before transactional merge. Held groups indicate title mismatches or conflicting manual triage.
+- **DB bloat check**: Confirm `messages.raw_metadata_json` stores only compact Gmail headers/fields rather than raw MIME payloads; `--rescan` refreshes stored metadata in-place.
 
 See [[scholar-alerts-diagrams|the system views]] and [[scholar-alerts|the component overview]].
 
-[Source at 5234ab2458](https://github.com/wikip-co/scholar-alerts/blob/5234ab24580dcc1cc724be4f08a2245b1977c7d2/lat.md/operation.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+[Source at 5ee442d1d5](https://github.com/wikip-co/scholar-alerts/blob/5ee442d1d5f35afb8ca8996cec8f948565cc8469/lat.md/operation.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)

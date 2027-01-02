@@ -1,0 +1,20 @@
+{
+  "id": "ADR-0020",
+  "date": "2027-01-01",
+  "title": "Prefer sequential Clef-2 ranking at three places and retire Balanced from default recommendations",
+  "status": "accepted",
+  "decision": "Recommend sequential solo-GPU Clef-2 ranking at three statements per paper when Clef-2 is available, fall back cleanly to current highlights when Clef-2 is off, and retire Balanced from default recommendations.\n\nIn EXP-0033 across 33 unseen articles, Clef-2 achieved 78.8% unchanged acceptance and 264.9 useful statements/hr with zero flags and 4/11 source-checked screens, versus 50.0% (161.1/hr) for current and 45.5% (94.8/hr, 3 omission flags) for Balanced. Running Clef-2 solo-GPU after Qwen4 extraction took 296.7s across 696 quotes (~8.7s/paper) with zero tandem contention.\n\nKeep the updated Limitation prompt enabled so caveats remain inspectable in the full statement pool without forcing off-topic limitations into a three-item shortlist.",
+  "tradeoff": "Using Clef-2 adds a second sequential model service (~37 GiB on disk, ~9s/paper solo-GPU) and requires stopping Qwen4 before scoring.\n\nKeeping current as the deterministic fallback ensures the desk remains fully usable when Clef-2 is stopped, while tightening natural-substance subject filtering in statements.py should narrow the gap without extra model cost.",
+  "revisit": "Revisit Clef-2 if a tighter subject filter brings current highlights within 10% of Clef-2 useful throughput, or if a sequential Nemotron Decision 8B benchmark matches Clef-2 quality with lower disk and maintenance overhead.",
+  "experiments": [
+    "EXP-0029",
+    "EXP-0030",
+    "EXP-0032",
+    "EXP-0033"
+  ],
+  "components": [
+    "research-pipeline",
+    "research-dashboard",
+    "local-inference-setup"
+  ]
+}

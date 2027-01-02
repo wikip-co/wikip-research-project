@@ -30,7 +30,7 @@ out=$(mktemp -d "$root/rendered.XXXXXXXX")
   mkdir -p output
   job=$(mktemp -d output/handbook.XXXXXXXX)
   cp "$root"/diagrams/*.{csv,yaml} "$job"
-  for name in decisions coverage; do
+  for name in decisions coverage exp0033 exp0033-outcomes; do
     scripts/run-container.sh spec "$job/$name.yaml" --out-dir "$job/rendered"
   done
   cp -R "$job/rendered" "$out/charts"

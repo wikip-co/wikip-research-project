@@ -1,11 +1,12 @@
 {
   "as_of": "2027-01-01",
-  "phase": "Session 2 verified locally. Composition now uses publisher delta checks, opt-in glossary apply, and split workflow telemetry. EXP-0033 intake and live host reconciliation are still awaiting authorization.",
+  "phase": "Production-ready codebase: all 5 roadmap priorities, audit blockers, live host reconciliation, and EXP-0033 (ADR-0020) are complete; live PR publication awaits explicit first-batch authorization.",
   "recent": [
+    "ADR-0020",
+    "EXP-0033",
     "ADR-0019",
     "EXP-0034",
     "ADR-0018",
-    "EXP-0033",
     "ADR-0017",
     "EXP-0029",
     "EXP-0030",
@@ -25,8 +26,8 @@
         "markdown-wiki-tools",
         "wiki-research-publisher"
       ],
-      "state": "1 · Reversible composition verified, with publisher delta checks and git apply --check on mock proposals",
-      "next": "Authorize a live publication transport separately. Mock proposals stay simulated and unpublished."
+      "state": "1 · Complete — reversible multi-paper composition with publisher delta checks, git apply --check, and diff-SHA approval",
+      "next": "Compose and approve the first real multi-paper diff, then authorize live GitHub PR creation separately."
     },
     {
       "record": "EXP-0032",
@@ -34,27 +35,28 @@
         "research-pipeline",
         "research-dashboard"
       ],
-      "state": "2 · Glossary suggestions remain opt-in, with an editor control that fills the statement and does not save it",
-      "next": "Review surfaced glossary suggestions in the statement desk. Keep default p-value stripping off."
+      "state": "2 · Complete — deterministic paper glossary with opt-in desk apply and 58/729 Limitation statements recovered in EXP-0033",
+      "next": "Use opt-in glossary suggestions during routine statement review while keeping default p-value stripping off."
     },
     {
-      "record": "EXP-0033",
+      "record": "ADR-0020",
       "owners": [
         "research-pipeline",
-        "research-dashboard"
+        "research-dashboard",
+        "local-inference-setup"
       ],
-      "state": "3 · Three-method runner built and 60 unseen articles frozen privately",
-      "next": "Run intake and staging on the frozen private manifest when GPU services are started, then collect independent human ratings at /comparisons?round=exp0033."
+      "state": "3 · Complete — EXP-0033 finished (33 unseen papers); solo-GPU Clef-2 reached 264.9 useful/hr (78.8% unchanged, 0 flags)",
+      "next": "Run Qwen4 extraction followed by solo-GPU Clef-2 ranking on production batches, with deterministic fallback to current highlights."
     },
     {
-      "record": "ADR-0016",
+      "record": "ADR-0019",
       "owners": [
         "markdown-wiki-tools",
         "research-dashboard",
         "research-pipeline"
       ],
-      "state": "4 · EXP-0034 catalog-derived placement measured offline",
-      "next": "Keep biomedical embeddings optional. EXP-0034 found 0 wrong auto-routes and 0 decision changes versus catalog-only on 24 catalog-derived cases. That run does not replace an earlier percentage that has no committed case list."
+      "state": "4 · Complete — catalog-first destination resolution, confirmed mappings, stale checks, and EXP-0034 offline embedding benchmark",
+      "next": "Keep biomedical embeddings optional until independently labeled human destination cases show measurable improvement."
     },
     {
       "record": "ADR-0010",
@@ -65,8 +67,8 @@
         "content",
         "wikip.co"
       ],
-      "state": "5 · Workflow telemetry view separates genuine and simulated stage counts",
-      "next": "Feed real pull request, merge, and deployment receipts into workflow_events once live publication is separately authorized. Genuine published pages stay at 0 until then."
+      "state": "5 · Complete — 12-stage #system/workflow telemetry separates genuine and simulated receipts; content PR lint and wikip.co link fixes deployed",
+      "next": "Feed real pull request, merge, and Cloudflare deployment receipts into workflow_events once live publication starts."
     },
     {
       "record": "EXP-0021",
@@ -74,7 +76,7 @@
         "research-pipeline"
       ],
       "state": "offline restore and competing writes verified",
-      "next": "Keep the live desk authoritative. Plan reversible cutover only if production scale warrants it."
+      "next": "Keep the live SQLite desk authoritative until production volume justifies a reversible index migration."
     },
     {
       "record": "EXP-0007",
@@ -83,20 +85,19 @@
         "research-pipeline"
       ],
       "state": "passage judgments incomplete",
-      "next": "Complete independent judgments before changing retrieval defaults."
+      "next": "Complete independent judgments before changing passage-retrieval defaults."
     }
   ],
   "issues": [
-    "Live host systemd units still carry legacy 98-qwen4-dd6b0fa.conf (--host 0.0.0.0); run local-inference-setup/scripts/install-systemd.sh --profile qwen4-35b-a3b --reconcile after confirming loopback-only binding.",
-    "Live alerts.db still contains historical /full and /abstract DOI suffixes and raw_metadata_json body payloads; back up and run scholar-alerts repair-dois before vacuuming.",
-    "EXP-0033 human ratings remain pending until the frozen 60-paper manifest is extracted and reviewed.",
-    "Exact source matches do not establish paraphrase fidelity; independent fact-checking remains necessary."
+    "Live GitHub PR publication remains intentionally gated behind explicit authorization; genuine reader-visible count stays 0 until the first live PR merges and deploys.",
+    "EXP-0033 completed 11 papers/method (33 total vs 60 target) with a single editor and a full-text imbalance in balanced (7 full / 4 abs); monitor real-world omission and source-check rates during early production batches.",
+    "Exact source matches do not establish paraphrase fidelity; independent fact-checking remains mandatory before approving any Markdown diff."
   ],
   "entry_points": [
+    "lat.md/how-it-works.md",
     "HANDOFF.md",
-    "lat.md/sessions.md",
-    "lat.md/roadmap.md",
     "lat.md/status.md",
+    "lat.md/roadmap.md",
     "lat.md/operations.md",
     "lat.md/repositories.md",
     "lat.md/benchmarks.md",

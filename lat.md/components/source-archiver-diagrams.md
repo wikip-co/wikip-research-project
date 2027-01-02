@@ -1,6 +1,6 @@
 # source-archiver diagrams
 
-Follow [[source-archiver-operation|the operating guide]] alongside these views. The [editable gallery](https://github.com/wikip-co/source-archiver/tree/eb480c555c4cc42a160cf5246e7a4b4fadd07a64/docs/diagrams) includes the source models and verification notes.
+Follow [[source-archiver-operation|the operating guide]] alongside these views. The [editable gallery](https://github.com/wikip-co/source-archiver/tree/ab688ffc4785d7a1e8e0fd2d7a630c7b56a50a7d/docs/diagrams) includes the source models and verification notes.
 
 ## Architecture
 
@@ -38,4 +38,4 @@ Inspect the modeled transitions alongside the bounded verification report.
 
 ![source-archiver Checked statechart](../assets/source-archiver-statechart.png)
 
-[Source at eb480c555c](https://github.com/wikip-co/source-archiver/blob/eb480c555c4cc42a160cf5246e7a4b4fadd07a64/lat.md/diagrams.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+[Source at ab688ffc47](https://github.com/wikip-co/source-archiver/blob/ab688ffc4785d7a1e8e0fd2d7a630c7b56a50a7d/lat.md/diagrams.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
