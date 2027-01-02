@@ -82,7 +82,7 @@ Check the source digest and latest edit version before appending. Export only cu
 
 Inspect the original wording, quotation and surrounding context. Compare evidence JSON with the grouped outline. The running application has no user authentication and belongs on a trusted network.
 
-[[research-dashboard/extracts.py#save|Editorial review entry]] · [Diagrams](https://github.com/wikip-co/research-dashboard/tree/5a9f8e4fc052e18841d8dfbe2a6941d15a0dec90/docs/diagrams) · [Latest source](https://github.com/wikip-co/research-dashboard)
+[[research-dashboard/extracts.py#save|Editorial review entry]] · [Diagrams](https://github.com/wikip-co/research-dashboard/tree/a30039dd98b51f67d49d18c3ce8232395c700539/docs/diagrams) · [Latest source](https://github.com/wikip-co/research-dashboard)
 
 [[components/research-dashboard|Integrated guide]] · [Standalone documentation](https://wikip-co.github.io/research-dashboard/)
 

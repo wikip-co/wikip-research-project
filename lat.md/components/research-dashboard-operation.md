@@ -51,4 +51,4 @@ Start with a verified private sample via [[research-dashboard/samples.py#registe
 
 See [[research-dashboard-diagrams|the system views]] and [[research-dashboard|the component overview]].
 
-[Source at 5a9f8e4fc0](https://github.com/wikip-co/research-dashboard/blob/5a9f8e4fc052e18841d8dfbe2a6941d15a0dec90/lat.md/operation.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+[Source at a30039dd98](https://github.com/wikip-co/research-dashboard/blob/a30039dd98b51f67d49d18c3ce8232395c700539/lat.md/operation.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
