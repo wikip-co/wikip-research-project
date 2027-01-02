@@ -30,4 +30,4 @@ Run offline contract tests and inspect resolved symlinks whenever a skill or CLI
 - **Privacy boundary:** Keep credentials, private packets, and editorial review notes out of tracked skill files.
 - See [[research-skills-diagrams|the system views]] and [[research-skills|the component overview]].
 
-[Source at d724ad7458](https://github.com/wikip-co/research-skills/blob/d724ad7458633df74c4de0d3369659d864785686/lat.md/operation.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+[Source at 24162dc454](https://github.com/wikip-co/research-skills/blob/24162dc454afaedad29907aa1ca42daf80452568/lat.md/operation.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)

@@ -130,7 +130,7 @@ Inspect the link target and active tool versions before installation. A skill do
 
 Check that the resolved skill points into this checkout. Validate each executable separately before submitting a job.
 
-[[research-skills/scripts/install-links.sh|Automation entry]] · [Diagrams](https://github.com/wikip-co/research-skills/tree/d724ad7458633df74c4de0d3369659d864785686/docs/diagrams) · [Latest source](https://github.com/wikip-co/research-skills)
+[[research-skills/scripts/install-links.sh|Automation entry]] · [Diagrams](https://github.com/wikip-co/research-skills/tree/24162dc454afaedad29907aa1ca42daf80452568/docs/diagrams) · [Latest source](https://github.com/wikip-co/research-skills)
 
 [[components/research-skills|Integrated guide]] · [Standalone documentation](https://wikip-co.github.io/research-skills/)
 
@@ -142,7 +142,7 @@ A Markdown change on main dispatches a site rebuild. Keep operational guides and
 
 Verify the page path, citation and destination branch. Check the downstream deployment before treating a merge as reader-visible.
 
-[Publishing input entry](https://github.com/wikip-co/content/blob/726647a246348e5e66a0becdd626f8a33d2b59d6/.github/workflows/trigger-sites.yml) · [Diagrams](https://github.com/wikip-co/content/tree/726647a246348e5e66a0becdd626f8a33d2b59d6/.github/diagrams) · [Latest source](https://github.com/wikip-co/content)
+[Publishing input entry](https://github.com/wikip-co/content/blob/34f1c3f64c4442ca86501e5f30363e1a07eedb80/.github/workflows/trigger-sites.yml) · [Diagrams](https://github.com/wikip-co/content/tree/34f1c3f64c4442ca86501e5f30363e1a07eedb80/.github/diagrams) · [Latest source](https://github.com/wikip-co/content)
 
 ## wikip.co
 

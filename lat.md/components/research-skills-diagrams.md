@@ -2,7 +2,7 @@
 
 Visual architecture, symlink CLI surface, install flow, and lifecycle for distributing hardened agent skills.
 
-Follow [[research-skills-operation|the operating guide]] alongside these views. The [editable gallery](https://github.com/wikip-co/research-skills/tree/d724ad7458633df74c4de0d3369659d864785686/docs/diagrams) includes the source models and verification notes.
+Follow [[research-skills-operation|the operating guide]] alongside these views. The [editable gallery](https://github.com/wikip-co/research-skills/tree/24162dc454afaedad29907aa1ca42daf80452568/docs/diagrams) includes the source models and verification notes.
 
 ## Architecture
 
@@ -40,4 +40,4 @@ Bounded TLA+ verification of the owned-symlink removal path and refusal exits.
 
 ![research-skills Checked statechart](../assets/research-skills-statechart.png)
 
-[Source at d724ad7458](https://github.com/wikip-co/research-skills/blob/d724ad7458633df74c4de0d3369659d864785686/lat.md/diagrams.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+[Source at 24162dc454](https://github.com/wikip-co/research-skills/blob/24162dc454afaedad29907aa1ca42daf80452568/lat.md/diagrams.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)

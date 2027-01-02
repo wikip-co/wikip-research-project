@@ -5,9 +5,9 @@ Follow a paper from intake to a proposed article change.
 Use this skill for either the full research-to-wiki-PR workflow or any individual step using the 7 standalone CLIs on `PATH` (`scholar-alerts`, `scholar-scraper`, `study-type-classifier`, `source-archiver`, `markdown-wiki-tools`, `wiki-research-publisher`, `cloudinary-uploader`).
 
 Read detailed reference docs on demand:
-- Scraping backends, validation issues & study classification → [`references/scraping.md`](https://github.com/wikip-co/research-skills/blob/d724ad7458633df74c4de0d3369659d864785686/skills/research-pipeline/references/scraping.md)
-- Wiki search, matching, linting, tag audits & citation checks → [`references/wiki-tools.md`](https://github.com/wikip-co/research-skills/blob/d724ad7458633df74c4de0d3369659d864785686/skills/research-pipeline/references/wiki-tools.md)
-- Immutable PDF/HTML/PNG archival, Proton Drive & Cloudinary uploads → [`references/archival.md`](https://github.com/wikip-co/research-skills/blob/d724ad7458633df74c4de0d3369659d864785686/skills/research-pipeline/references/archival.md)
+- Scraping backends, validation issues & study classification → [`references/scraping.md`](https://github.com/wikip-co/research-skills/blob/24162dc454afaedad29907aa1ca42daf80452568/skills/research-pipeline/references/scraping.md)
+- Wiki search, matching, linting, tag audits & citation checks → [`references/wiki-tools.md`](https://github.com/wikip-co/research-skills/blob/24162dc454afaedad29907aa1ca42daf80452568/skills/research-pipeline/references/wiki-tools.md)
+- Immutable PDF/HTML/PNG archival, Proton Drive & Cloudinary uploads → [`references/archival.md`](https://github.com/wikip-co/research-skills/blob/24162dc454afaedad29907aa1ca42daf80452568/skills/research-pipeline/references/archival.md)
 
 ## Required Inputs & Environment
 
@@ -71,7 +71,7 @@ Verify `"ok": true` and zero fatal `retrieval_issues` (`challenge_page`, `robot_
      --title "$TITLE" \
      --url "$URL" > "$ARTICLE_DIR/registry-abstract.json"
    ```
-3. If sanctioned fallbacks fail, stop and report the block to the user (the user can supply a local PDF or HTML snapshot via `--html-file`). See [`references/scraping.md`](https://github.com/wikip-co/research-skills/blob/d724ad7458633df74c4de0d3369659d864785686/skills/research-pipeline/references/scraping.md).
+3. If sanctioned fallbacks fail, stop and report the block to the user (the user can supply a local PDF or HTML snapshot via `--html-file`). See [`references/scraping.md`](https://github.com/wikip-co/research-skills/blob/24162dc454afaedad29907aa1ca42daf80452568/skills/research-pipeline/references/scraping.md).
 
 Before drafting, check the publication status and look for a journal version of any preprint.
 For Natural Healing, identify the studied intervention and the outcome attributable to it.
@@ -101,7 +101,7 @@ source-archiver capture "$URL" \
   ${DOI:+--doi "$DOI"} \
   ${TITLE:+--title "$TITLE"} > "$ARTICLE_DIR/archive.json"
 ```
-Add `--upload-proton` only when configured and requested. See [`references/archival.md`](https://github.com/wikip-co/research-skills/blob/d724ad7458633df74c4de0d3369659d864785686/skills/research-pipeline/references/archival.md).
+Add `--upload-proton` only when configured and requested. See [`references/archival.md`](https://github.com/wikip-co/research-skills/blob/24162dc454afaedad29907aa1ca42daf80452568/skills/research-pipeline/references/archival.md).
 
 Use `METADATA_PATH="$(jq -er .result.metadata_path "$ARTICLE_DIR/archive.json")"`.
 Run `source-archiver verify "$METADATA_PATH" --text-out "$ARTICLE_DIR/verified.txt"`.
@@ -120,7 +120,7 @@ markdown-wiki-tools --repo "$RESEARCH_WIKI_REPO" \
   ${RESEARCH_WIKI_CACHE:+--cache "$RESEARCH_WIKI_CACHE"} \
   match --title "$TITLE" --text-file "$ARTICLE_DIR/article.md" --limit 5 > "$ARTICLE_DIR/candidates.json"
 ```
-See [`references/wiki-tools.md`](https://github.com/wikip-co/research-skills/blob/d724ad7458633df74c4de0d3369659d864785686/skills/research-pipeline/references/wiki-tools.md) for `search`, `lint`, `tags`, and `audit-tags`.
+See [`references/wiki-tools.md`](https://github.com/wikip-co/research-skills/blob/24162dc454afaedad29907aa1ca42daf80452568/skills/research-pipeline/references/wiki-tools.md) for `search`, `lint`, `tags`, and `audit-tags`.
 
 ### 7. Assemble Packet, Author Plan, Dry-Run Draft & Publish Draft PR
 
@@ -181,7 +181,7 @@ Construct `"$ARTICLE_DIR/packet.json"` as a **flat `SourcePacket` JSON object** 
 
 For scheduled runs use the controller. Leave every PR in draft for human review.
 
-For figure/image hosting, see `cloudinary-uploader` in [`references/archival.md`](https://github.com/wikip-co/research-skills/blob/d724ad7458633df74c4de0d3369659d864785686/skills/research-pipeline/references/archival.md).
+For figure/image hosting, see `cloudinary-uploader` in [`references/archival.md`](https://github.com/wikip-co/research-skills/blob/24162dc454afaedad29907aa1ca42daf80452568/skills/research-pipeline/references/archival.md).
 
 ### 8. Mark Processed
 Only after the paper is published or explicitly dispositioned:
@@ -193,4 +193,4 @@ scholar-alerts mark-processed --article-key "$ARTICLE_KEY"
 - Apply human PR review feedback in an isolated worktree: `wiki-research-publisher revise-pr ...`
 - Distill durable rules with regression gating: `wiki-research-publisher distill-pr ...`
 
-[Original playbook](https://github.com/wikip-co/research-skills/blob/d724ad7458633df74c4de0d3369659d864785686/skills/research-pipeline/SKILL.md)
+[Original playbook](https://github.com/wikip-co/research-skills/blob/24162dc454afaedad29907aa1ca42daf80452568/skills/research-pipeline/SKILL.md)
