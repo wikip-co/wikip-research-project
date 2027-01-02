@@ -15,7 +15,7 @@ Turns verified `research-pipeline` outputs into versioned private editorial stat
 | **Jobs & scheduling** | [[research-dashboard/jobs.py#queue_once]], [[research-dashboard/jobs.py#worker]], [[research-dashboard/selection.py#choose]], [[research-dashboard/daily.py#enqueue]] | Lock-free `sync`, cancellable `systemctl start`, partial-batch recovery in `finally:` |
 | **Trials & telemetry** | [[research-dashboard/trials.py#schedule]], [[research-dashboard/study.py#prepare]], [[research-dashboard/metrics.py#workflow_report]] | Isolated `pilot`/`replication`/`exp0033` WAL rounds and 12-stage telemetry separating genuine vs simulated receipts |
 
-See the [system handbook](https://wikip-co.github.io/wikip-research-project/) for handoffs and [component diagrams](https://github.com/wikip-co/research-dashboard/tree/69b926a7bfed1770841f0a9e7b01362a280f1ffa/docs/diagrams) for visual maps.
+See the [system handbook](https://wikip-co.github.io/wikip-research-project/) for handoffs and [component diagrams](https://github.com/wikip-co/research-dashboard/tree/5a9f8e4fc052e18841d8dfbe2a6941d15a0dec90/docs/diagrams) for visual maps.
 
 ## Operating rule
 
@@ -39,4 +39,4 @@ Follow the desk startup, composition workflow, and trial procedures or inspect t
 - [[research-dashboard-diagrams|Architecture and behavior]]
 - [All components](https://wikip-co.github.io/wikip-research-project/repositories/)
 
-[Source at 69b926a7bf](https://github.com/wikip-co/research-dashboard/blob/69b926a7bfed1770841f0a9e7b01362a280f1ffa/lat.md/lat.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+[Source at 5a9f8e4fc0](https://github.com/wikip-co/research-dashboard/blob/5a9f8e4fc052e18841d8dfbe2a6941d15a0dec90/lat.md/lat.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)

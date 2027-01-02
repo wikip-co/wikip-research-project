@@ -2,7 +2,7 @@
 
 Visual maps of the desk architecture, statement review, multi-paper composition, job queue, and telemetry alongside [[research-dashboard-operation|the operating guide]].
 
-The [editable gallery](https://github.com/wikip-co/research-dashboard/tree/69b926a7bfed1770841f0a9e7b01362a280f1ffa/docs/diagrams) holds editable specs, Mermaid sources, and the TLA+ edit-path verification report.
+The [editable gallery](https://github.com/wikip-co/research-dashboard/tree/5a9f8e4fc052e18841d8dfbe2a6941d15a0dec90/docs/diagrams) holds editable specs, Mermaid sources, and the TLA+ edit-path verification report.
 
 ## Architecture
 
@@ -46,4 +46,4 @@ Trace a verified statement from private review to grouped Markdown outline and e
 
 ![research-dashboard Review and export](../assets/research-dashboard-decisions.png)
 
-[Source at 69b926a7bf](https://github.com/wikip-co/research-dashboard/blob/69b926a7bfed1770841f0a9e7b01362a280f1ffa/lat.md/diagrams.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
+[Source at 5a9f8e4fc0](https://github.com/wikip-co/research-dashboard/blob/5a9f8e4fc052e18841d8dfbe2a6941d15a0dec90/lat.md/diagrams.md) · [Project directory](https://wikip-co.github.io/wikip-research-project/repositories/)
