@@ -142,7 +142,7 @@ A Markdown change on main dispatches a site rebuild. Keep operational guides and
 
 Verify the page path, citation and destination branch. Check the downstream deployment before treating a merge as reader-visible.
 
-[Publishing input entry](https://github.com/wikip-co/content/blob/09f001def42608ebe6a6a7cc674aba1a1c387299/.github/workflows/trigger-sites.yml) · [Diagrams](https://github.com/wikip-co/content/tree/09f001def42608ebe6a6a7cc674aba1a1c387299/.github/diagrams) · [Latest source](https://github.com/wikip-co/content)
+[Publishing input entry](https://github.com/wikip-co/content/blob/726647a246348e5e66a0becdd626f8a33d2b59d6/.github/workflows/trigger-sites.yml) · [Diagrams](https://github.com/wikip-co/content/tree/726647a246348e5e66a0becdd626f8a33d2b59d6/.github/diagrams) · [Latest source](https://github.com/wikip-co/content)
 
 ## wikip.co
 
