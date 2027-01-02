@@ -1,0 +1,17 @@
+{
+  "id": "ADR-0019",
+  "date": "2027-01-01",
+  "title": "Publisher validation on composition deltas and opt-in glossary application",
+  "status": "accepted",
+  "decision": "Composition checks use the publisher's footnote identity and rendered-Markdown rules. A draft is blocked only by problems it introduces.\n\nPre-existing empty headings, missing titles, and similar legacy findings on the current encyclopedia page do not by themselves invalidate a new diff. Every mock publication proposal must pass git apply --check against the content checkout before a receipt is stored. The check does not write the worktree. The mock transport remains simulated and unpublished.\n\nGlossary suggestions stay opt-in. An editor can apply one suggestion into the statement editor and still has to save it. Unchanged keeps are not rewritten. Workflow telemetry stays split into genuine and simulated counts.",
+  "tradeoff": "Delta validation avoids blocking ordinary article work on hundreds of legacy heading stubs.\n\nA new draft can still add a heading beside an existing stub of the same text without a new error string. git apply --check depends on the content worktree matching the approved base.",
+  "revisit": "Revisit full-page publisher validation if the encyclopedia is cleaned of empty heading stubs. Authorize a live publication transport only after mock proposals, human EXP-0033 review, and an explicit publication approval.",
+  "experiments": [
+    "EXP-0034"
+  ],
+  "components": [
+    "research-dashboard",
+    "wiki-research-publisher",
+    "markdown-wiki-tools"
+  ]
+}

@@ -58,7 +58,7 @@ The index follows the content checkout. Refresh it after page changes. A similar
 
 Compare a cached lookup with a fresh parse and inspect the matching reference. Keep ambiguous names for an editor.
 
-[[markdown-wiki-tools/src/markdown_wiki_tools/index.py#load_articles|Placement entry]] · [Diagrams](https://github.com/wikip-co/markdown-wiki-tools/tree/909f94dab3aab6614e296804b8975059a757809a/docs/diagrams) · [Latest source](https://github.com/wikip-co/markdown-wiki-tools)
+[[markdown-wiki-tools/src/markdown_wiki_tools/index.py#load_articles|Placement entry]] · [Diagrams](https://github.com/wikip-co/markdown-wiki-tools/tree/bca9b24bfd2a161c0140bcbe410cd105b07336e3/docs/diagrams) · [Latest source](https://github.com/wikip-co/markdown-wiki-tools)
 
 [[components/markdown-wiki-tools|Integrated guide]] · [Standalone documentation](https://wikip-co.github.io/markdown-wiki-tools/)
 
@@ -82,7 +82,7 @@ Check the source digest and latest edit version before appending. Export only cu
 
 Inspect the original wording, quotation and surrounding context. Compare evidence JSON with the grouped outline. The running application has no user authentication and belongs on a trusted network.
 
-[[research-dashboard/extracts.py#save|Editorial review entry]] · [Diagrams](https://github.com/wikip-co/research-dashboard/tree/208b3695b3d35d7028183e181395e904e1cb31a9/docs/diagrams) · [Latest source](https://github.com/wikip-co/research-dashboard)
+[[research-dashboard/extracts.py#save|Editorial review entry]] · [Diagrams](https://github.com/wikip-co/research-dashboard/tree/6e0cd99da7f7778ba117bbf934284b174c1f2b37/docs/diagrams) · [Latest source](https://github.com/wikip-co/research-dashboard)
 
 [[components/research-dashboard|Integrated guide]] · [Standalone documentation](https://wikip-co.github.io/research-dashboard/)
 

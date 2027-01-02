@@ -1,0 +1,32 @@
+{
+  "id": "EXP-0034",
+  "date": "2027-01-01",
+  "title": "Catalog-derived placement with optional EmbeddingGemma",
+  "status": "completed",
+  "question": "On catalog-derived placement cases, does cached EmbeddingGemma Biomed change the chosen page or the top suggestion relative to catalog-only matching?",
+  "method": "Score 24 offline Natural Healing placement cases with the locked catalog, then again with cached EmbeddingGemma.\n\nBuild the catalog from the locked content checkout. Assemble the cases without a network download: 8 unambiguous exact titles, 4 singular forms that the catalog plural rule already resolves, 8 phytosomal-prefixed titles that must stay unresolved, 1 confirmed grape-seed mapping, 1 stale confirmed mapping, 1 combination, and 1 stale explicit destination. Score top-1 and top-3 from the chosen page or the ordered candidates. Count wrong_auto when a page is chosen and it is not the labeled page. Count unresolved when no page is chosen. Run catalog-only first, then the same cases with an encode function backed by the cached encoder. Cache repeated label vectors so the catalog is embedded once.",
+  "models": "google/embeddinggemma-biomed at a25d1dc4e8aa30d1c18f0dec5562e8fdeb08ef56 on CPU, torch 2.16.0+cpu, transformers 5.27.1, local files only, mean pooling. No packages or model files were downloaded. Peak RSS 989.5 MiB. Model load 2.536 s. Catalog-only scoring 0.004 s. Embedding scoring 2.004 s after loading, 257 unique texts.",
+  "input_sha256": "f038849dbec8e28be99fb6c4b068ebf988350ca86a7f264b9e548d54cc7a2871",
+  "revisions": {
+    "content": "09f001def42608ebe6a6a7cc674aba1a1c387299",
+    "research-pipeline": "f6aa253d1fd09ff855527254db7758898661fbb0",
+    "research-dashboard": "208b3695b3d35d7028183e181395e904e1cb31a9"
+  },
+  "results": {
+    "cases": 24,
+    "catalog_pages": 248,
+    "catalog_keys": 261,
+    "catalog_only_top1": 1.0,
+    "catalog_only_top3": 1.0,
+    "catalog_only_wrong_auto": 0,
+    "catalog_only_unresolved": 11,
+    "embedding_top1": 1.0,
+    "embedding_top3": 1.0,
+    "embedding_wrong_auto": 0,
+    "embedding_unresolved": 11,
+    "decision_changes": 0,
+    "formulation_cases_with_more_candidates": 7
+  },
+  "interpretation": "Both modes kept the labeled page as the top suggestion on all 24 cases and chose no wrong page.\n\nEmbeddings left every chosen page unchanged. On 7 of 8 formulation cases they added semantic candidates while the base page stayed first and the destination stayed unset. Keep embeddings optional.",
+  "limitations": "Labels come from the catalog and the resolver's own rules, not from independent human destinations.\n\nThey do not measure paraphrase retrieval. Formulation top-1 means the expected base page was the first candidate, not that the resolver auto-routed it. This run does not reproduce or replace any earlier placement percentage that has no committed case list. Similarity cannot resolve dose, population, or opposing findings."
+}

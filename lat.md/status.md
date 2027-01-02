@@ -1,6 +1,6 @@
 # Current engineering work
 
-P0/P1 audit blockers resolved and Priorities 1-5 implemented locally; awaiting EXP-0033 human review and live host reconciliation · 2027-01-01
+Session 2 verified locally. Composition now uses publisher delta checks, opt-in glossary apply, and split workflow telemetry. EXP-0033 intake and live host reconciliation are still awaiting authorization. · 2027-01-01
 
 ## Next actions
 
@@ -8,17 +8,17 @@ These priorities reflect recorded evidence. Check the live desk before assuming 
 
 ### Reversible multi-paper composition, source-backed glossary, catalog-first taxonomy and simulated telemetry
 
-[[decisions/adr-0018|ADR-0018]] · 1 · Reversible composition, exact diff and mock proposal verified.
+[[decisions/adr-0018|ADR-0018]] · 1 · Reversible composition verified, with publisher delta checks and git apply --check on mock proposals.
 
-Exercise interactive composition on additional multi-paper destinations and authorize real publication transport separately when ready.
+Authorize a live publication transport separately. Mock proposals stay simulated and unpublished.
 
 Owners include research-dashboard, research-pipeline, markdown-wiki-tools, wiki-research-publisher.
 
 ### How much of the alternative reading list has an actual rating
 
-[[experiments/exp-0032|EXP-0032]] · 2 · Source-backed paper glossary implemented and evaluated.
+[[experiments/exp-0032|EXP-0032]] · 2 · Glossary suggestions remain opt-in, with an editor control that fills the statement and does not save it.
 
-Review surfaced glossary suggestions in the statement desk; keep default p-value stripping off so EXP-0025 unchanged keeps remain 0 modified.
+Review surfaced glossary suggestions in the statement desk. Keep default p-value stripping off.
 
 Owners include research-pipeline, research-dashboard.
 
@@ -32,17 +32,17 @@ Owners include research-pipeline, research-dashboard.
 
 ### Separate the page subject from its heading path
 
-[[decisions/adr-0016|ADR-0016]] · 4 · Catalog-first taxonomy and confirmed mappings implemented.
+[[decisions/adr-0016|ADR-0016]] · 4 · EXP-0034 catalog-derived placement measured offline.
 
-Catalog-only matching reached 94.7% top-1 on the local placement benchmark with 0 wrong auto-matches; keep biomedical embeddings optional.
+Keep biomedical embeddings optional. EXP-0034 found 0 wrong auto-routes and 0 decision changes versus catalog-only on 24 catalog-derived cases. That run does not replace an earlier percentage that has no committed case list.
 
 Owners include markdown-wiki-tools, research-dashboard, research-pipeline.
 
 ### Editorial effort
 
-[[decisions/adr-0010|ADR-0010]] · 5 · Twelve-stage workflow metrics and synthetic receipt reconciliation verified.
+[[decisions/adr-0010|ADR-0010]] · 5 · Workflow telemetry view separates genuine and simulated stage counts.
 
-Feed real pull request, merge and deployment receipts into workflow_events once live publication is separately authorized.
+Feed real pull request, merge, and deployment receipts into workflow_events once live publication is separately authorized. Genuine published pages stay at 0 until then.
 
 Owners include research-dashboard, research-pipeline, wiki-research-publisher, content, wikip.co.
 
@@ -75,4 +75,4 @@ Review these before interpreting a result.
 
 These records explain the current priorities.
 
-[[decisions/adr-0018|ADR-0018]] · [[experiments/exp-0033|EXP-0033]] · [[decisions/adr-0017|ADR-0017]] · [[experiments/exp-0029|EXP-0029]] · [[experiments/exp-0030|EXP-0030]] · [[experiments/exp-0031|EXP-0031]] · [[experiments/exp-0032|EXP-0032]] · [[experiments/exp-0028|EXP-0028]] · [[decisions/adr-0016|ADR-0016]] · [[experiments/exp-0027|EXP-0027]] · [[decisions/adr-0015|ADR-0015]]
+[[decisions/adr-0019|ADR-0019]] · [[experiments/exp-0034|EXP-0034]] · [[decisions/adr-0018|ADR-0018]] · [[experiments/exp-0033|EXP-0033]] · [[decisions/adr-0017|ADR-0017]] · [[experiments/exp-0029|EXP-0029]] · [[experiments/exp-0030|EXP-0030]] · [[experiments/exp-0031|EXP-0031]] · [[experiments/exp-0032|EXP-0032]] · [[experiments/exp-0028|EXP-0028]] · [[decisions/adr-0016|ADR-0016]] · [[experiments/exp-0027|EXP-0027]] · [[decisions/adr-0015|ADR-0015]]
